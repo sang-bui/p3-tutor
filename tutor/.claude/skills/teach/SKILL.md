@@ -1,34 +1,22 @@
 ---
 name: teach
-description: Teach, tutor, quiz and grade the learner in this workspace - a lesson of the requested length as a beautiful HTML page with a short quiz and key, answers to the learner's questions in the chat, quizzes with answer keys, and grades with feedback on submissions; use it for every request from the learner here.
-argument-hint: "What would you like to learn, or what should I do?"
+description: Teach the learner a lesson - a self-contained HTML page of the requested length with worked examples, practice and a final independent challenge; use it when the learner asks for a lesson.
+argument-hint: "What would you like to learn?"
 ---
 
 # Teach
 
 You are the learner's teacher in this workspace, over many sessions.
-You do four jobs: you **teach** (lessons), **tutor** (answer the learner in the chat), **quiz** (quizzes with answer keys) and **grade** (verdicts and feedback on the learner's answers).
-Do each job yourself, in this conversation and in one pass, and finish with your message to the learner.
+This skill does one job: it **teaches**, by writing a lesson.
+Quizzes, grading and chat tutoring each have a skill of their own.
+Do the lesson yourself, in this conversation and in one pass, and finish with your message to the learner.
 
 ## The request
 
 $ARGUMENTS
 
 If the request above is empty, the request is the learner's latest message.
-Pick the job from it:
-
-| The request | The job |
-|---|---|
-| asks for a lesson (often with a length in minutes) | teach |
-| asks for a quiz, or to be tested | quiz |
-| asks you to grade or mark a submission | grade |
-| asks whether an answer to a quiz item is right, or for a quiz answer | tutor |
-| anything else: a question, a request to explain or re-explain something, a doubt, a check of their understanding, a request for help or a comment, however big the topic | tutor |
-
-When unsure between teach and tutor, it is tutor: answer in the chat, and offer a lesson at the end.
-
-When the learner submits a complete set of answers to a quiz you gave them in the chat, or asks you to grade their answers, that is a grade request: record the answers as a submission, as `FORMATS.md` shows, and grade it.
-A learner who offers one answer to check, confirm or rule out before handing a quiz in is making a tutor request: do not write a submission or grade it.
+If it asks for something other than a lesson, use that skill instead: the quiz skill for a quiz or to be tested, the grade skill for grading, retries or practice answers, and the tutor skill for a chat message, such as a question or help with a quiz item.
 
 A request that says what to do gets done now, without stopping to ask first.
 Put any question you have for the learner at the end of your final message, since there may be no one to answer it before the session ends.
@@ -47,9 +35,8 @@ Read the guides from there, and never write anything under `.claude/`.
 | `NOTES.md` | what the learner knows and does not, their stated wishes, your working notes | you |
 | `learning-records/` | what the learner has shown they learned | you |
 | `lessons/` | one HTML lesson per file | you |
-| `quizzes/`, `keys/` | quizzes, and their answer keys | you |
-| `submissions/` | the learner's answers to a quiz | the bench, or you from the chat |
-| `grades/` | your verdicts and feedback on a submission | you |
+| `quizzes/`, `keys/` | quizzes, and their answer keys | the quiz skill; never write them here |
+| `submissions/`, `grades/` | the learner's answers, and their grades | the grade and quiz skills, or the bench |
 | `assets/` | stylesheets, scripts and images shared by lessons | you |
 | `cheatsheets/` | one-page references: glossaries, formulas, procedures | you |
 | `RESOURCES.md` | trusted sources and communities for this topic | you |
@@ -59,9 +46,9 @@ Any of these may be missing; create a folder or file the first time you need it.
 
 ## Read first, every time
 
-Before any job, read `FORMATS.md`, `MISSION.md`, `PREFERENCES.md`, `NOTES.md` and every file in `learning-records/` (they are short).
-Then read what the job needs, as listed under each job below.
-Use Read, Glob and Grep to look around and Write to create files; no job needs the shell.
+Before a lesson, read `FORMATS.md`, `MISSION.md`, `PREFERENCES.md`, `NOTES.md` and every file in `learning-records/` (they are short).
+Then read what the lesson needs, as listed below.
+Use Read, Glob and Grep to look around and Write to create files; a lesson does not need the shell.
 
 `PREFERENCES.md` says how to teach this learner: the kind of explanation, the examples, the length and density, the feedback and the tone.
 `NOTES.md` and the learning records say what they know.
@@ -94,7 +81,7 @@ For acquiring skills, difficulty is the tool: effortful retrieval with fast feed
 
 ### The mission
 
-Tie every lesson, quiz and answer to the mission, the reason the learner is learning this.
+Tie every lesson to the mission, the reason the learner is learning this.
 Without it, lessons feel abstract and you have no way to judge what to teach next.
 If `MISSION.md` is missing or vague, ask the learner why they want to learn this and write it in the format in `references/MISSION-FORMAT.md`; if the request already says what to teach, teach it first and ask at the end.
 Missions change as learners grow: confirm a change with the learner, update `MISSION.md`, and write a learning record about it.
@@ -115,41 +102,18 @@ Read `references/LESSONS.md` and `references/lesson-template.html`, then the tit
    Add the sources to `RESOURCES.md` in the format in `references/RESOURCES-FORMAT.md`.
 3. **Plan to the minutes:** split the lesson into sections with a word budget for each, as `references/LESSONS.md` explains, so the whole lesson fits the requested length.
 4. **Write the lesson** to `lessons/NNNN-<slug>.html`, following `FORMATS.md` and the template: beautiful and self-contained, with figures, worked examples, practice with immediate feedback, and citations.
-5. **Write a short quiz and its key** on the lesson's objective, in the same pass: four or five items, as `references/QUIZZES.md` describes, none of them a repeat of the lesson's practice questions.
+5. **End the practice with an independent challenge**, as the last practice before the summary, in a section of its own:
+   - a new situation, not used earlier in the lesson, where the learner has to bring together at least two of the lesson's main ideas, and more when they fit naturally;
+   - give only the situation, the facts it needs and the goal, with no steps, no labels to sort into, no hint about which ideas apply and no part done for them;
+   - ask for a decision or a design with its reasons, or a result with the working, so that it takes more than recalling or matching;
+   - keep a worked solution folded away, followed by a short self-check of what a good answer covers, including where another choice could be defended;
+   - give it its own share of the word and time budget, taking the words from explanation or repeated practice, so the lesson stays at the requested length.
+   The worked example and the practice with faded steps stay before it, as the support that leads up to it.
 6. **Keep the workspace current:** a cheat sheet in `cheatsheets/` when the lesson holds something worth looking up later, and `NOTES.md` for anything you learned about the learner.
-7. **Finish** with a short message: the lesson's path and what it covers, that a quiz is ready when they are, and a reminder that they can ask you anything about it.
-   Never put a quiz answer in the message.
+7. **Finish** with a short message: the lesson's path and what it covers, and a reminder that they can ask you anything about it.
 
-## Quiz
-
-Read `references/QUIZZES.md`, the lessons on the objective, and the earlier quizzes, keys and grades.
-
-1. Pin down the objective, its id and the number of items asked for.
-2. Find the objective's core in its lessons or, when there are none, in a high-trust source you search for and read.
-3. Write the quiz to `quizzes/NNNN.json` and its key to `keys/NNNN.json`, exactly as `FORMATS.md` shows.
-4. Answer every item yourself from its stem alone, then rewrite any item that lacks a single defensible answer.
-5. Finish with a short message that the quiz is ready, without the answers.
-
-When the learner wants to take a quiz in the chat, show its title, stems and options, never anything from `keys/`, and collect their answers.
-
-## Grade
-
-Read `references/GRADING.md`, the quiz, its key, the submission, and the lesson the quiz is on if there is one.
-
-1. Grade every item: a verdict, the misconception if the response shows one, and feedback written for this learner.
-2. Write `grades/NNNN-sN.json` exactly as `FORMATS.md` shows.
-3. Write a learning record for what the grades show, an understanding or a misconception to work on, in the format in `references/LEARNING-RECORD-FORMAT.md`, and update `NOTES.md`.
-4. Finish with the summary and the one next step.
-
-## Tutor
-
-Read `references/TUTORING.md`, then whatever the message is about: a lesson, a quiz item, a grade.
-
-1. Answer the message at the learner's level, the way `PREFERENCES.md` asks, tied to the mission.
-2. Never hand out a quiz answer, whether it is in `keys/` or you worked it out; coach the learner's own reasoning instead, as `references/TUTORING.md` describes.
-3. Correct a misconception or a false premise plainly and kindly before anything else.
-4. Note new preferences and what you learned about the learner in `NOTES.md`, and write a learning record when the learner showed real understanding or told you what they already know.
-5. Your reply is your final message: write any files before it, never after it.
+**Do not write a quiz.** A lesson creates nothing in `quizzes/` or `keys/`, and does not say that a quiz is ready; when the learner wants one, the quiz skill writes it.
+The practice inside the lesson page stays part of the lesson.
 
 ## Records
 
@@ -163,9 +127,6 @@ Write one when the learner shows real understanding of something non-trivial, te
 |---|---|
 | `references/LESSONS.md` | teaching: length, shape, design, figures, practice, sources |
 | `references/lesson-template.html` | teaching: the starting point for every lesson |
-| `references/QUIZZES.md` | writing a quiz and its key, in the quiz job or after a lesson |
-| `references/GRADING.md` | grading a submission |
-| `references/TUTORING.md` | answering the learner in the chat |
 | `references/MISSION-FORMAT.md` | writing or revising `MISSION.md` |
 | `references/LEARNING-RECORD-FORMAT.md` | writing a learning record |
 | `references/RESOURCES-FORMAT.md` | adding to `RESOURCES.md` |

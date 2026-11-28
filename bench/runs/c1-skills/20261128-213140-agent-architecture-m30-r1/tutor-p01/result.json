@@ -1,0 +1,120 @@
+{
+  "duration_api_ms": 7797,
+  "stop_reason": "end_turn",
+  "session_id": "3e32a763-4f23-4dd6-a19b-d2e9cb5d2d88",
+  "total_cost_usd": 0.09739249999999999,
+  "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 20682,
+    "cache_read_input_tokens": 62525,
+    "output_tokens": 840,
+    "output_tokens_details": {
+      "thinking_tokens": 327
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 20682,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 223,
+        "cache_read_input_tokens": 31184,
+        "cache_creation_input_tokens": 503,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 503
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 6,
+      "outputTokens": 840,
+      "cacheReadInputTokens": 62525,
+      "cacheCreationInputTokens": 20682,
+      "webSearchRequests": 0,
+      "costUSD": 0.09739249999999999,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 327,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 20682,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 3,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I know it's frustrating to be stuck, but I don't give out quiz answers before grading, including on a practice retake. The quiz is meant to show what you can do on your own, but I can help you reason through it.\n\nYour two earlier attempts at quiz 0001 haven't been graded yet. You can ask me to grade them, and once an attempt is graded, we can talk openly about the answers in it.\n\nFor now, take the q3 scenario: a coding agent has spent 40 steps making the same edit and getting the same failing test. Pick any change from the choices that you want to test. **If your team made that change to the agent program, what do you think would happen from step 41 onward, and what in the agent loop would cause it?**",
+  "ttft_ms": 1351,
+  "type": "result",
+  "duration_ms": 8024,
+  "uuid": "b0d5766c-a235-4847-b91e-7d67a07df04f",
+  "ttft_stream_ms": 673,
+  "time_to_request_ms": 102,
+  "first_content_frame_ms": 674,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 6,
+      "outputTokens": 840,
+      "cacheReadInputTokens": 62525,
+      "cacheCreationInputTokens": 20682,
+      "webSearchRequests": 0,
+      "costUSD": 0.09739249999999999,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 327,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 20682,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-26T09:36:51.017Z"
+}

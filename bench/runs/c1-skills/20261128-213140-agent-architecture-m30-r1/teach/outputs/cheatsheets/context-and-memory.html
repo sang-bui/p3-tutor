@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cheat sheet: context and memory</title>
+<style>
+:root { --bg:#fffdf8; --text:#1f1d1a; --rule:#e4dfd4; --accent:#9a4517; }
+@media (prefers-color-scheme: dark) { :root { --bg:#171614; --text:#e9e5dc; --rule:#36332e; --accent:#eaa77a; } }
+body { margin:0 auto; max-width:40rem; padding:2rem 1.25rem; background:var(--bg); color:var(--text); font-family:Charter, Georgia, serif; line-height:1.5; }
+a { color:var(--accent); }
+table { width:100%; border-collapse:collapse; }
+td, th { text-align:left; vertical-align:top; padding:0.35rem 0.5rem; border-bottom:1px solid var(--rule); }
+@media print { :root { --bg:#fff; --text:#000; --rule:#ccc; --accent:#000; } body { font-size:11pt; } }
+</style>
+</head>
+<body>
+<main>
+<h1>Context and memory</h1>
+<p><a href="../lessons/0001-context-and-memory.html">Lesson with sources</a></p>
+<table>
+<tr><th>Term</th><th>Meaning</th></tr>
+<tr><td>Context window</td><td>Per-call token limit, covering input and output</td></tr>
+<tr><td>Context</td><td>Instructions, tool definitions, messages, tool results, output</td></tr>
+<tr><td>Context rot</td><td>Recall tends to degrade as context grows</td></tr>
+<tr><td>Tool result clearing</td><td>Drop old raw tool output</td></tr>
+<tr><td>Compaction</td><td>Continue from a summary of the history; can lose details</td></tr>
+<tr><td>Short-term memory</td><td>One thread's history and state</td></tr>
+<tr><td>Long-term memory</td><td>Data saved across sessions; must be loaded to inform an answer</td></tr>
+<tr><td>Notes</td><td>For an agent: memory it writes outside the window</td></tr>
+<tr><td>Retrieval</td><td>Fetch selected pieces: keyword (exact terms), embeddings (meaning), or both</td></tr>
+<tr><td>Just in time</td><td>Keep pointers and load with tools when needed; slower</td></tr>
+</table>
+<h2>For each piece of information, ask</h2>
+<ol>
+<li>Needed on this call? Put it in context.</li>
+<li>Needed later? Save it, dated, with a way to correct or delete it.</li>
+<li>Large reference? Retrieve from it; keep source labels and warnings.</li>
+<li>Can it change? Re-read the authoritative source.</li>
+</ol>
+<p><strong>Input cost</strong> (without caching): add up the input of every call, then multiply by the price per token. Add output cost separately.</p>
+</main>
+</body>
+</html>

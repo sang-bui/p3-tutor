@@ -1,0 +1,154 @@
+{
+  "duration_api_ms": 105705,
+  "stop_reason": "end_turn",
+  "session_id": "b534f52c-2df5-4660-8036-5b6124b65164",
+  "total_cost_usd": 0.30104703,
+  "usage": {
+    "input_tokens": 16,
+    "cache_creation_input_tokens": 38254,
+    "cache_read_input_tokens": 225306,
+    "output_tokens": 11125,
+    "output_tokens_details": {
+      "thinking_tokens": 5244
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 38254,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 545,
+        "cache_read_input_tokens": 48326,
+        "cache_creation_input_tokens": 933,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 933
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 16,
+      "outputTokens": 11125,
+      "cacheReadInputTokens": 225306,
+      "cacheCreationInputTokens": 38254,
+      "webSearchRequests": 0,
+      "costUSD": 0.2868286,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 5244,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 38254,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 13733,
+      "outputTokens": 3294,
+      "cacheReadInputTokens": 5738,
+      "cacheCreationInputTokens": 9126,
+      "webSearchRequests": 1,
+      "costUSD": 0.01421843,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 824,
+      "cacheCreationEphemeral5mInputTokens": 9126,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 1,
+    "requested": {
+      "background": 0,
+      "foreground": 1,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 1,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "web-fetch": 1
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 18,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Riley, your six-question quiz on workflows and agents is ready in `quizzes/0002.json`. It has two multiple-choice questions, one calculation and three short answers, all based on your makerspace assistant. The answer key is in `keys/0002.json`, so don't open that one before you finish.\n\n**You haven't had a lesson on this yet.** Your notes say you haven't met workflows versus agents. Question 1 starts with a one-line explanation of the difference, and you'll need to apply it from there. You can:\n- **Try it now as a pre-test.** A miss would show what to work on, not that you failed at something you'd been taught.\n- **Learn it first.** Ask me for a lesson on O4, then take the quiz.\n\nIf you're curious how this will help with your design review, I'd try it cold first. To take it here, ask and I'll show you the questions. For the short answers, give your reason as well as your decision, because a decision alone won't get full credit.\n\nYour two attempts at quiz 0001, on the agent loop and tool calling, also haven't been graded. I can grade them whenever you like.\n\n**Source:** I based the quiz's main ideas on Anthropic's [Building effective agents](https://www.anthropic.com/engineering/building-effective-agents), which I read through a tool that fetches and reports on web pages. It's dated December 2024 and notes that much of the tooling has changed since then. The makerspace scenarios and numbers are made up for practice. My [web search](https://simonwillison.net/2024/Dec/20/building-effective-agents) also turned up other summaries of the article, including that one, but I didn't open them.",
+  "ttft_ms": 963,
+  "type": "result",
+  "duration_ms": 105878,
+  "uuid": "deb0b4e2-cf6e-448e-90ec-382227d6275e",
+  "ttft_stream_ms": 635,
+  "time_to_request_ms": 94,
+  "first_content_frame_ms": 635,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 16,
+      "outputTokens": 11125,
+      "cacheReadInputTokens": 225306,
+      "cacheCreationInputTokens": 38254,
+      "webSearchRequests": 0,
+      "costUSD": 0.2868286,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 5244,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 38254,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 13733,
+      "outputTokens": 3294,
+      "cacheReadInputTokens": 5738,
+      "cacheCreationInputTokens": 9126,
+      "webSearchRequests": 1,
+      "costUSD": 0.01421843,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 824,
+      "cacheCreationEphemeral5mInputTokens": 9126,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-26T09:36:51.017Z"
+}

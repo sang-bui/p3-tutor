@@ -1,0 +1,48 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "c",
+      "rationale": "Only in c does the model choose what happens next: which tool runs and when to stop. The code running the tools and capping the calls at 6 does not take that choice away; the cap is a safety limit. In a, the number of calls varies with the manual, but code fixes what each step is and when to stop (picking it suggests that a varying number of steps makes an agent). In b, the model's system uses tools, but code fixes which ones and in what order (picking it suggests that using tools makes an agent). In d, there is a loop and a model judges the draft, but code defines the only two paths, rewrite or finish, and the retry limit (picking it suggests that any loop or model judgment makes an agent)."
+    },
+    {
+      "id": "q2",
+      "answer": "Disagree: it is a workflow. The model only supplies a label; the code fixes the possible paths and the order of steps, using that label to choose between branches written in advance.",
+      "accepted": [
+        "No, it is a workflow, because the code owns the control flow: it defines both branches and what happens after them, and the model's reply is only an input to the code's if statement.",
+        "I disagree. The model classifies the message, but the code decides what can happen and in what order, so this is a routing workflow."
+      ],
+      "rationale": "Full credit: says it is a workflow (disagrees) AND explains that the code owns the control flow, for example that the programmer wrote the branches and the order in advance and the model only picks a label the code acts on. The term 'routing' is not required. Saying that the model does influence which branch runs is true and fine if the answer still explains that the code sets the paths. The right decision with no reason, or with only 'the model has no tools' or 'there is no loop' as the reason, is partial: those describe this code but do not say who controls the next step. Agreeing is wrong; it shows the idea that any decision made by a model makes a system an agent."
+    },
+    {
+      "id": "q3",
+      "answer": "b",
+      "rationale": "In b the next step depends on what the last one found, and the sequence cannot reasonably be written out in advance, which is when letting the model direct the steps is worth its extra cost and unpredictability. a has several steps but they are known and always in order (picking it suggests that many steps, or an action with consequences, call for an agent). c has varied wording but only three known paths, so a model call can label the message and code can take it from there (picking it suggests that free-form language calls for an agent). d is a fixed sequence that uses the model more than once (picking it suggests that several model tasks call for an agent)."
+    },
+    {
+      "id": "q4",
+      "answer": 600,
+      "tolerance": 0,
+      "rationale": "Design A: a routine question takes 3 calls (two tool requests and the answer), and an open-ended one takes 5. Total 800 x 3 + 200 x 5 = 3,400. Design B: a routine question takes 2 calls (label, then answer; code running the tools is not a model call). An open-ended one takes 1 labeling call + 5 agent calls = 6. Total 800 x 2 + 200 x 6 = 2,800. Difference: 600. An answer of 800 leaves out the labeling call on open-ended requests. Counting the code-run tools as model calls in B treats tool runs as model calls, which suggests confusion about what the model does and what the program does."
+    },
+    {
+      "id": "q5",
+      "answer": "Change the workflow: have the first call pick out both dates and have code check the backup if the first is taken. The next step follows a rule known in advance, so code can control it, which is more predictable than an agent and needs no extra model calls.",
+      "accepted": [
+        "Keep it a workflow and add a branch: extract both dates, and if the first date is booked, check the second. The steps are predictable, so an agent would only add cost and unpredictability.",
+        "Extend the workflow to extract and check the backup date, because every case follows the same known pattern and there is nothing for a model to decide about the next step."
+      ],
+      "rationale": "Full credit: chooses to change (keep) the workflow AND gives a valid reason: the steps or the rule are known in advance, so code can own them, optionally adding that an agent would cost more calls or be less predictable. Checking both dates every time in code is also a valid change. Describing exactly how to change it is not required. The reason need not mention cost. The right decision with no reason, or with only 'workflows are simpler or cheaper' without saying that this request's steps are known in advance, is partial. A false added claim, such as that the change adds no code or that agents cannot check two dates, makes it partial. Choosing an agent because the request has an 'if' or because the current workflow cannot handle it is wrong: it assumes that any conditional step needs the model to control the flow."
+    },
+    {
+      "id": "q6",
+      "answer": "Enforce the check in code: have book_equipment (or the program, before running it) check the training record and refuse to book an untrained student. An instruction only guides the model, which still controls the steps and could skip or misread the check.",
+      "accepted": [
+        "Make the booking a fixed workflow in which code checks training and only books if it passes, because with only a prompt the model decides whether to follow the order, so it is not guaranteed.",
+        "Put a training check inside book_equipment so it fails for untrained students; the model may not always follow its instructions."
+      ],
+      "rationale": "Full credit: moves the check into code so that a booking cannot happen without it passing (inside the booking tool, as a gate in the program, or as a fixed booking workflow), AND says that the instruction cannot guarantee it because the model may not follow it. The rest of the assistant may stay an agent. A fix in code with no reason, or a correct reason with no fix that code enforces, is partial. Code that only forces check_training_record to be called first, without blocking a booking when the result says untrained, is partial. Only strengthening the prompt, adding examples, using a bigger model, or adding a second model to review the booking is wrong, since none of these guarantees the rule. A step limit alone is also wrong: it limits how long the loop runs, not what may be booked."
+    }
+  ]
+}

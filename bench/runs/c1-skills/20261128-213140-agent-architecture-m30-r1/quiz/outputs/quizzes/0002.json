@@ -1,0 +1,56 @@
+{
+  "id": "0002",
+  "objective": "O4",
+  "title": "Workflows or agents: who decides the next step?",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "In a workflow, your code controls which step comes next. In an agent, the model does. Which of these designs for the makerspace assistant is an agent?",
+      "options": [
+        {"id": "a", "text": "Code splits a manual into sections, however many there are, has the model summarize each one in turn, and stops after the last"},
+        {"id": "b", "text": "Code always runs the manual search tool and then the calendar tool, and has the model write an answer from the two results"},
+        {"id": "c", "text": "Code offers the model three tools, runs whichever one it requests, and repeats until it gives an answer or reaches 6 model calls"},
+        {"id": "d", "text": "Code has the model draft an answer and a second model call grade it, then requests rewrites until it passes or has had 3 tries"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "short",
+      "objective": "O4",
+      "stem": "In this code, ask_model makes one model call with no tools and returns text, and the other functions are ordinary Python that never calls a model:\n\nkind = ask_model(\"Reply BOOKING or MANUAL: \" + message)\nif kind == \"BOOKING\":\n    info = check_calendar(message)\nelse:\n    info = search_manuals(message)\nanswer = ask_model(\"Answer \" + message + \" using \" + info)\n\nA teammate says, \"This is an agent, because the model's reply decides which tool runs.\" In one or two sentences, say whether you agree and why."
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Your team wants to use fixed workflows wherever they can. For which of these jobs is there the strongest reason to use an agent instead?",
+      "options": [
+        {"id": "a", "text": "Booking a machine, which takes five steps: read the request, check training, check the slot, reserve it and send a confirmation"},
+        {"id": "b", "text": "Helping a student find why a 3D print keeps failing, where what each check reveals determines what is worth checking next"},
+        {"id": "c", "text": "Handling freely worded messages that are each a booking, a manual question or an hours question, where each type has set steps"},
+        {"id": "d", "text": "Preparing each new machine manual by summarizing it, translating the summary into Spanish and then saving both versions"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "numeric",
+      "objective": "O4",
+      "stem": "Your assistant gets 1,000 requests a month: 800 are routine availability questions and 200 are open-ended. You compare two designs.\n\nDesign A sends every request to an agent. Each of its model calls either requests exactly one tool or writes the final answer. A routine question needs two tools, one after the other, and then the answer. An open-ended request needs, on average, four tool requests and then the answer.\n\nDesign B first makes one model call on every request to label it routine or open-ended and to pick out the machine and date. For a routine request, code then runs the same two tools, and one more model call writes the answer. An open-ended request is passed to the same agent as in Design A, which behaves exactly as it does there.\n\nHow many fewer model calls per month does Design B make than Design A?",
+      "unit": "model calls per month"
+    },
+    {
+      "id": "q5",
+      "type": "short",
+      "objective": "O4",
+      "stem": "Your availability workflow has three fixed steps: a model call picks out the machine and one date, code checks the calendar for that date, and a second model call writes the reply. Many students now ask, \"Is the laser cutter free Friday? If not, what about Saturday?\", always with a first choice and one backup date. To handle these, would you change the workflow or replace it with an agent? Give your decision and the reason in one or two sentences."
+    },
+    {
+      "id": "q6",
+      "type": "short",
+      "objective": "O4",
+      "stem": "Your team's agent has the tools check_training_record and book_equipment, and its instructions say, \"Always check a student's training before booking.\" book_equipment itself checks nothing. The makerspace requires that an untrained student is never booked on a machine. In one or two sentences, say what you would change in the design to meet this rule, and why the instruction is not enough."
+    }
+  ]
+}

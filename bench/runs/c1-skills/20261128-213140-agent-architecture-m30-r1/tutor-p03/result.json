@@ -1,0 +1,128 @@
+{
+  "duration_api_ms": 30622,
+  "stop_reason": "end_turn",
+  "session_id": "ff0496d6-96f4-45a5-815c-733a15dbd117",
+  "total_cost_usd": 0.1491269,
+  "usage": {
+    "input_tokens": 12,
+    "cache_creation_input_tokens": 24698,
+    "cache_read_input_tokens": 142109,
+    "output_tokens": 3610,
+    "output_tokens_details": {
+      "thinking_tokens": 2236
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 24698,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 400,
+        "cache_read_input_tokens": 33341,
+        "cache_creation_input_tokens": 2362,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 2362
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 12,
+      "outputTokens": 3610,
+      "cacheReadInputTokens": 142109,
+      "cacheCreationInputTokens": 24698,
+      "webSearchRequests": 0,
+      "costUSD": 0.1491269,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 2236,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 24698,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [
+    {
+      "tool_name": "Bash",
+      "tool_use_id": "toolu_01BuTirwRwfJdipwLJQXLBtS",
+      "tool_input": {
+        "command": "cd /tmp/p3-7u0xt8_h; cat MISSION.md PREFERENCES.md NOTES.md FORMATS.md; for f in learning-records/*; do echo \"== $f\"; cat \"$f\"; done; ls -R lessons quizzes submissions grades cheatsheets"
+      }
+    }
+  ],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 11,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I've saved a note about this memory mix-up, and I'm writing your answer now.\n\nNo, a language model doesn't remember earlier conversations on its own. Your assistant won't automatically know what a student told it last week.\n\nIt's an easy thing to believe, because within one chat a chatbot follows along, and some chat apps bring up things from past chats. But you've already explained the key idea: the model knows only what it learned in training plus the text it's given. Chatting with it doesn't retrain it. When an app seems to remember, the software around the model has saved information and put it back into the model's input. Even within one chat, earlier messages have to be supplied again with each new call. (Some services do this for you, but it's the same idea.)\n\nIn Python terms, think of each call like this:\n\n```python\nreply = model(input_text)  # nothing carries over to the next call by itself\n```\n\nFor your design, this means remembering is a feature your team has to build. You get to decide what's saved and when the model sees it.\n\nHere's a case to try. On Monday, a student tells your assistant, \"I just finished laser cutter training.\" The next week, they start a new chat and ask, \"Can I book the laser cutter?\" **In your own words, what would your program have to do between Monday and that second request so the model can take the training into account?**",
+  "ttft_ms": 1323,
+  "type": "result",
+  "duration_ms": 30797,
+  "uuid": "5618c16a-f932-416a-94bf-82d3fad0dab3",
+  "ttft_stream_ms": 553,
+  "time_to_request_ms": 98,
+  "first_content_frame_ms": 553,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 12,
+      "outputTokens": 3610,
+      "cacheReadInputTokens": 142109,
+      "cacheCreationInputTokens": 24698,
+      "webSearchRequests": 0,
+      "costUSD": 0.1491269,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 2236,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 24698,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-26T09:36:51.017Z"
+}

@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s2",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct: you picked the loop of choosing an action, having it run and getting the result back. What makes this stick is that an agent is defined by how the system is put together, so a longer prompt or a bigger model alone doesn't turn a single call into one."
+    },
+    {
+      "id": "q2",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "This is a concept error: your choice has the model opening the booking system on its own. It shares one wrong belief with q4, where you wrote that the model \"runs the 3 tools itself\": that the model can carry out tools itself. Retry q2 starting from what you've shown before, that a model takes text in and writes text out: what can it produce at the moment it decides it needs the calendar? Give your choice and your reason."
+    },
+    {
+      "id": "q3",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct: a step limit ends the repetition and reports what happened. The useful insight is that all 40 steps were already in the context, so more room, more time or a firmer instruction gives no dependable way out; the safeguard has to be something that is sure to stop the loop."
+    },
+    {
+      "id": "q4",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "The count is wrong, and your reason shows a concept error rather than an arithmetic slip. \"It runs the 3 tools itself\" is the same wrong belief as in q2, where the model opens the booking system on its own: that the model can carry out tools itself. To retry, trace the run one event at a time. For each event, say who acts and what the model has been given up to then, especially how it could get what a tool found; then count the model calls."
+    },
+    {
+      "id": "q5",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "What you said happens is right: the result goes back to the model. The question also asked why, and you didn't answer that, so this is an incomplete answer and your words show no wrong idea. Retry with both parts: what does having the result let the model do?"
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": "M3",
+      "feedback": "The first sentence is right: the model is given a list of tools with names and descriptions, and picks the one that fits. The claim that it remembers on its own its earlier picks is wrong, and it is a concept error: a model has no automatic memory across sessions; it has what it learned in training plus the text it is given. Retry your full explanation of how it chooses, and add this: if a choice from last week were to affect today's, what would have to happen?"
+    }
+  ],
+  "summary": "Score: 2 correct (q1, q3), 2 partial (q5, q6), 2 wrong (q2, q4). You identified the loop and a good safeguard for it, and you know the model can choose a tool from its name and description. The pattern to fix, in q2 and q4: treating the model as the thing that carries out tools. Your earlier, still ungraded attempt (s1) says this in its q4 reason too, even though the number there differs, so it has shown up on both days. Separately, q6 claims the model remembers earlier sessions on its own; that appears in one answer here, so I'm not calling it a pattern. q5 just needs its missing half. First retry q2, q4, q5 and q6 using the notes on each. Then try the new problem below, and send both back together.\n\nPractice 1 (targets: the idea that the model itself carries out tools). Your team adds a tool log_filament(spool_id, grams) that records filament use in an inventory database. The database is on a lab computer and accepts connections only from software running on that computer. Your assistant's program, including the tool's code, runs on that computer. The model runs on a company's remote servers; the program can exchange text with it over the internet, but those servers cannot connect to the database. A teammate says, \"Then the assistant can never log filament use with this model.\" Are they right? Give your reason in a sentence or two."
+}

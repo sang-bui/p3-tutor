@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s1",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct: the loop of choosing actions and getting results back is what makes an agent. To make it stick, notice that the other options change what the model is given or how much it can hold, but none of them makes the system take one step, see what happened and then choose the next."
+    },
+    {
+      "id": "q2",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "You chose the option where the model opens the booking system on its own. This shares one wrong belief with q4, that the model carries out tools itself, and it is a conceptual error rather than a wording slip. You already know that a model takes text in and writes text out, so retry q2: what can it produce at this moment, and what has to act on that for the calendar to get checked?"
+    },
+    {
+      "id": "q3",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct: a step limit is the safeguard, because 40 repeats of the same edit and failure give no reason to expect that more of the same will help. The useful insight is that this limit works even if the model never notices that it is stuck."
+    },
+    {
+      "id": "q4",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "You answered 1 because the model \"runs the 3 tools itself and answers\". That is the same wrong belief as in q2, that the model carries out tools itself, so your count rests on a mistaken picture of the loop rather than on an arithmetic slip. Retry it by writing the run out step by step: mark who does each step, what the model has been given at that point, and where each piece of its output ends, then count the model calls."
+    },
+    {
+      "id": "q5",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "\"It sends it back to the model\" is right about where the result goes. The question also asked why, and you gave no reason, so this answer is incomplete; it doesn't show a wrong idea. Retry it with the reason: what can happen once the model has the result that could not happen without it?"
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": "M3",
+      "feedback": "Your first sentence is right: the model gets a list of tools with their names and descriptions and picks one that fits. Your second is wrong: a model does not remember on its own which tool it picked in earlier sessions, and this is a conceptual error, not wording. Retry q6 and check each claim against what you explained before: the model knows only what it learned in training plus what is in the text it is given, so where would a record of an earlier session have to be?"
+    }
+  ],
+  "summary": "Strict score: 2 correct (q1, q3), 2 partial (q5, q6) and 2 wrong (q2, q4). You can pick out the agent loop, you chose the right safeguard for a stuck agent, and you know that tool descriptions guide the choice of tool. The pattern to fix is in q2 and q4: both treat the model as the thing that carries out the tools. Separately, q6 claims the model remembers earlier sessions on its own; that showed up once here, so I'm not calling it a recurring pattern. q5 only needs its missing reason.\n\nFirst retry q2, q4, q5 and q6, explaining your reasoning in your own words. Then try this, and send both back together.\n\nPractice 1 (targets the idea that the model carries out tools itself): A developer writes a short script that makes one model call, prints whatever the model returns, and exits. The call includes the user's question, \"How warm is it in Oslo right now?\", and a description of a tool get_weather(city) that looks up the current temperature. A working get_weather function is saved in another file on the same laptop, but the script never imports or calls it, and nothing else connects it to the model. Nothing sent to the model states the temperature. Can the printed output contain the reading that get_weather would look up? Explain why in a sentence or two."
+}

@@ -203,7 +203,7 @@
     </div>
 
     <!-- A practice check with immediate feedback. Options: the same number of words, the right one in a varied position.
-         Each button's data-why explains that choice. Never reuse a quiz item here. -->
+         Each button's data-why explains that choice. -->
     <div class="check" data-check>
       <span class="label">Check yourself</span>
       <p>{{PRACTICE QUESTION}}</p>
@@ -242,6 +242,19 @@
     </div>
   </section>
 
+  <!-- The last practice: a new situation that combines the lesson's ideas, with no steps, labels or hints. -->
+  <section id="challenge">
+    <h2>On your own <span class="section-time">{{N}} min</span></h2>
+    <div class="check">
+      <span class="label">Challenge</span>
+      <p>{{THE NEW SITUATION, THE FACTS IT NEEDS AND THE GOAL}}</p>
+      <details>
+        <summary>Show a solution and what a good answer covers</summary>
+        <p>{{THE WORKED SOLUTION, THEN A SHORT SELF-CHECK}}</p>
+      </details>
+    </div>
+  </section>
+
   <section id="summary">
     <h2>Summary <span class="section-time">2 min</span></h2>
     <div class="box summary">
@@ -266,7 +279,6 @@
 
   <footer class="closing">
     <p>Anything unclear? Ask me in the chat; I can explain any part again, another way, or go deeper.</p>
-    <p>A short quiz on this lesson is ready (quiz {{QUIZ NUMBER}}): ask me for it when you want to check what stuck.</p>
   </footer>
 
 </main>
