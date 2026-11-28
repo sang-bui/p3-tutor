@@ -26,7 +26,7 @@ They are about what you chose and what you saw, and the Builder and the Guide ne
 Of everything you changed while building `c1-skills`, which one change to a skill made the biggest difference, and how do you know?
 Name the round, and give the evidence: a rating that moved, a check in `REPORT.md` that moved, or a quote from an output before and after.
 
-TODO: your answer to prompt 1.
+I think the change that made the biggest difference was introducing the dedicated tutor skill in Round 1, particularly having it ask one question at a time. The responses in p01 and p02 went from 242 and 266 words to 110 and 81 words respectively, making the interactions a lot more digestible despite the behavior score remaining at 0.50. Interestingly, the full benchmark showed an improvement in tutor behavior from 0.44 to 0.67 while using nearly half the tutor tokens and maintaining zero answer leaks. Though I can't attribute all of that improvement to this one skill since the full comparison also includes the other skill changes and my personal preferences.
 
 ---
 
