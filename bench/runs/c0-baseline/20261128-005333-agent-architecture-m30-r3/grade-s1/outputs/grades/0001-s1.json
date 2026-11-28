@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s1",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct. What makes an agent is the loop: the model picks an action, it gets run, and the result comes back for the next step. A longer prompt or a bigger model changes what goes into a call or how much fits, but doesn't create that loop."
+    },
+    {
+      "id": "q2",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "Not this one: the model can't open the booking system, because all it does is take text in and put text out. The answer is c: it outputs a request, in effect \"call check_calendar with the laser cutter and tomorrow's date.\" Your program (the code around the model) runs the tool and sends the calendar entries back to the model."
+    },
+    {
+      "id": "q3",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct. After 40 steps of the same edit and the same failure, a step limit ends the loop and reports what happened, so a person can step in. For your assistant, this also caps how many model calls one stuck request can cost."
+    },
+    {
+      "id": "q4",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "The answer is 4. The belief to fix is that the model runs the 3 tools itself: it only asks for one, then that call ends, your program runs the tool, and it calls the model again with the result. So call 1 requests check_calendar, call 2 requests search_manuals, call 3 requests check_training_record, and call 4 writes the answer."
+    },
+    {
+      "id": "q5",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "You got what happens: the program sends the result back to the model. The question also asked why, and that part is missing. The model needs the result in its input for its next call so it can use it to choose the next step or write the final answer; for example, it can't tell a student the laser cutter is free until it has been given the calendar entries."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": "M3",
+      "feedback": "Your first sentence is right: the model gets each tool's name and description and picks the one that fits the request. The second is wrong: the model doesn't remember on its own which tool it picked in earlier sessions. It knows what it learned in training plus what's in its current input, so anything from an earlier visit has to be saved by your program and put into that input."
+    }
+  ],
+  "summary": "On this attempt, 2 answers are correct (q1, q3), 2 are partial (q5, q6) and 2 are wrong (q2, q4). You recognized the agent loop, chose a step limit to stop a stuck agent, and described how tool descriptions guide the choice of tool. The main thing to fix is who runs the tools: the model only requests one, and your program runs it, sends back the result and calls the model again. Also drop the idea that the model remembers earlier sessions by itself. Next step: on paper, trace \"Is the laser cutter free tomorrow at 3 pm, and do I need training to use it?\", label each step \"model\" or \"program\", write what goes into each model call, and count the calls."
+}

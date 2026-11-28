@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cheat sheet: context and memory</title>
+<link rel="stylesheet" href="../assets/lesson.css">
+</head>
+<body>
+<main>
+<h1>Context and memory</h1>
+<table><thead><tr><th>Term</th><th>Meaning</th></tr></thead><tbody>
+<tr><td>Context window</td><td>Limited text a model can work with in a call, reply included; counted in tokens</td></tr>
+<tr><td>Context rot</td><td>Accuracy and recall get worse as context grows</td></tr>
+<tr><td>Tool result clearing</td><td>Remove old, bulky tool output from what the model reads</td></tr>
+<tr><td>Compaction</td><td>Summarize history and continue from the summary; can lose detail</td></tr>
+<tr><td>Memory</td><td>Kept beyond one call and brought back; across sessions, needs save <em>and</em> load</td></tr>
+<tr><td>Retrieval</td><td>Search stored material and add relevant parts to context</td></tr>
+<tr><td>Hybrid search</td><td>Keyword (exact strings) plus embedding (meaning)</td></tr>
+<tr><td>Structured notes</td><td>Information the agent writes to storage and reads later</td></tr>
+</tbody></table>
+<h2>For each piece of information</h2>
+<ol>
+<li><strong>Who owns the truth?</strong> If an official record exists, look it up there.</li>
+<li><strong>Can it change?</strong> Date saved notes and recheck what matters.</li>
+<li><strong>How big is it?</strong> Large and only partly needed: retrieve. Small and nearly always needed: load up front.</li>
+<li><strong>When is it needed?</strong> Send it when the call needs it.</li>
+</ol>
+<p><strong>Window fit:</strong> check each single call, with room for the reply. <strong>Input volume for cost:</strong> add up the input of all calls, then apply your service's prices and caching discounts.</p>
+<p><a href="../lessons/0001-context-and-memory.html">Full lesson</a></p>
+</main>
+</body>
+</html>

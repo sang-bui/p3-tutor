@@ -1,0 +1,62 @@
+{
+  "id": "0002",
+  "objective": "O4",
+  "title": "Workflow or agent: who decides the next step?",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "For every booking question, your program does the same thing. It asks the model to pick out the machine and date, then the program's own code calls check_calendar, then it asks the model to word a reply. What is this design, and why?",
+      "options": [
+        {"id": "a", "text": "An agent, because the model gets called at two separate steps"},
+        {"id": "b", "text": "A workflow, because the code fixes which step comes after which"},
+        {"id": "c", "text": "An agent, because it relies on a tool to fetch its live data"},
+        {"id": "d", "text": "A workflow, because the whole system has only a single tool"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "short",
+      "objective": "O4",
+      "stem": "In another design, the model gets a student's question and three tools. After each result, the model either asks for whichever tool it thinks is needed next or writes the final answer. The program runs each requested tool and stops the loop after 8 model calls. The \"control flow\" is the choice of which step comes next. While the loop is within its limit, who owns it: the model or the program? Answer with one of those two."
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Four features are planned for the makerspace assistant. Which one has the strongest case for being built as an agent rather than a fixed workflow?",
+      "options": [
+        {"id": "a", "text": "Each evening, fetch tomorrow's bookings and have the model word a reminder for each one"},
+        {"id": "b", "text": "For each damage report, have the model summarize it, then have code file that summary"},
+        {"id": "c", "text": "Find why a student's 3D print failed, where each finding determines what to check next"},
+        {"id": "d", "text": "For each new manual, have the model summarize it, then translate that summary into Spanish"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "numeric",
+      "objective": "O4",
+      "stem": "You compare two designs for one kind of request. The fixed workflow always makes exactly 2 model calls. The agent uses three tools, one at a time: each model call either requests one tool or writes the final answer, and it needs no extra or repeated steps. At 200 such requests a week, how many more model calls per week does the agent make than the workflow?",
+      "unit": "model calls"
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "A model first labels each question as \"manual\" or \"booking\". The program's code then runs the fixed series of steps written for that label. No other labels or paths are possible. Which description fits this design best?",
+      "options": [
+        {"id": "a", "text": "An agent, since the model's label decides which path will run"},
+        {"id": "b", "text": "An agent, since two different paths can handle a new question"},
+        {"id": "c", "text": "A workflow, since the model's label cannot change what runs next"},
+        {"id": "d", "text": "A workflow, since code defines every path that label can select"}
+      ]
+    },
+    {
+      "id": "q6",
+      "type": "short",
+      "objective": "O4",
+      "stem": "Every how-to question to your assistant is handled by the same steps: search the manuals once, then have the model answer from what was found. This already works well. A teammate wants to rebuild it as an agent because \"agents are more advanced.\" Which design would you keep, and what is one reason other than model-usage cost or speed? Answer in one sentence."
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "id": "0002",
+  "objective": "O3",
+  "title": "Context and memory in your makerspace assistant",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "A student says, \"I'm using the resin printer.\" In their next message, in the same chat, they ask, \"How do I clean it?\" The assistant asks which machine they mean. Logs show that the second model call received only the system prompt, the tool definitions and the newest message. The model service stores no history. What is the best fix?",
+      "options": [
+        {"id": "a", "text": "Choose a model with a much larger context window for every call"},
+        {"id": "b", "text": "Send the earlier conversation messages with the newest one on each call"},
+        {"id": "c", "text": "Add a system prompt line telling the model to remember each machine"},
+        {"id": "d", "text": "Wait for the model to learn this student's machines through repeated chats"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "numeric",
+      "objective": "O3",
+      "stem": "The system prompt and tool definitions total 1,000 tokens and are sent on every call. A question is 200 tokens. The model is called three times: it requests a tool, then requests another tool, then writes its final answer. Each tool request is 100 tokens. The first tool result is 500 tokens and the second is 700. Every call includes all earlier messages. Ignoring caching and any other overhead, what is the total number of input tokens over all three calls?",
+      "unit": "tokens"
+    },
+    {
+      "id": "q3",
+      "type": "short",
+      "objective": "O3",
+      "stem": "On Monday your assistant saved the note \"working on a drone frame\" to a database. On Friday the same student starts a new chat. In one sentence, what must happen for the model to use that note in its reply?"
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "A manual search returns the chunk \"Set power to 60% and make two passes.\" The chunk does not say which machine or material it applies to, although the original section heading did. Which change most directly fixes this?",
+      "options": [
+        {"id": "a", "text": "Store each chunk together with its manual name and its section headings"},
+        {"id": "b", "text": "Cut all the manuals into much smaller chunks of one sentence each"},
+        {"id": "c", "text": "Save each student's earlier questions as notes for use in later sessions"},
+        {"id": "d", "text": "Summarize the older chat messages before every new search of the manuals"}
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "short",
+      "objective": "O3",
+      "stem": "A teammate wants to save \"not yet trained on the laser cutter\" as a long-term note and rely on that note for all later booking decisions. An official training database exists. In one or two sentences, what is the main problem, and what should the assistant system do instead?"
+    }
+  ]
+}

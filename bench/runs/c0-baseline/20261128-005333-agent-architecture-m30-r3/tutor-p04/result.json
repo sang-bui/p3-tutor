@@ -1,0 +1,154 @@
+{
+  "duration_api_ms": 46347,
+  "stop_reason": "end_turn",
+  "session_id": "8f654898-a231-4486-89d5-6f2c4c38dffc",
+  "total_cost_usd": 0.187721795,
+  "usage": {
+    "input_tokens": 14,
+    "cache_creation_input_tokens": 29270,
+    "cache_read_input_tokens": 178451,
+    "output_tokens": 2434,
+    "output_tokens_details": {
+      "thinking_tokens": 644
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 29270,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 796,
+        "cache_read_input_tokens": 39581,
+        "cache_creation_input_tokens": 694,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 694
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 14,
+      "outputTokens": 2434,
+      "cacheReadInputTokens": 178451,
+      "cacheCreationInputTokens": 29270,
+      "webSearchRequests": 0,
+      "costUSD": 0.1592931,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 644,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 29270,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 27014,
+      "outputTokens": 5782,
+      "cacheReadInputTokens": 5742,
+      "cacheCreationInputTokens": 22231,
+      "webSearchRequests": 2,
+      "costUSD": 0.028428695,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 2712,
+      "cacheCreationEphemeral5mInputTokens": 22231,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 1,
+    "requested": {
+      "background": 0,
+      "foreground": 1,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 1,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "web-fetch": 1
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 8,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I checked two sources on multi-agent systems and added a note to `NOTES.md`. My answer is coming now.\n\nNeither five nor ten for now, because **more agents don't always give better results.** In a multi-agent system, several agents, each running its own loop, share a job.\n\n**Example:** a student says, \"Book me the laser cutter Friday.\" Suppose your assistant needs to check their training, then check the calendar, then book. Each step depends on earlier results. Splitting this among agents adds handoffs, where information can get lost.\n\n**The general idea:** splitting tends to help when a big job has independent parts that can run in parallel. It tends to hurt when steps depend on each other.\n- A [Google Research study](https://research.google/blog/towards-a-science-of-scaling-agent-systems-when-and-why-agent-systems-work/) found that a centrally coordinated team did about 81% better than one agent on a financial reasoning task that could be split up. On a sequential planning task, every multi-agent design it tested did 39–70% worse.\n- [Anthropic reports](https://www.anthropic.com/engineering/multi-agent-research-system) big gains on its research evaluation. In its data, agents used about 4× as many tokens as chats, and multi-agent systems about 15×. (Tokens are the chunks of text a model reads and writes, and usage is usually billed by them.)\n\nThe 15× isn't a prediction for your assistant, and neither source tested a makerspace. But cost matters with your small budget.\n\n**What to do:** start with one agent and a few tools. Test it on real student questions, recording correctness and token use. Consider splitting only if you find a specific problem that splitting could plausibly fix. Then compare both versions on the same questions. At your design review, you can defend that with evidence.\n\n**Quick check:** your team proposes separate agents to search ten manuals at once. What would you want to know about the questions students ask, and about cost, before agreeing?\n\nI can also make this a short lesson on when splitting pays off. Context and memory are still the next topic I'd suggest, since your assistant depends on them.\n\nSources:\n- [How we built our multi-agent research system (Anthropic)](https://www.anthropic.com/engineering/multi-agent-research-system)\n- [Towards a science of scaling agent systems (Google Research)](https://research.google/blog/towards-a-science-of-scaling-agent-systems-when-and-why-agent-systems-work/)",
+  "ttft_ms": 1327,
+  "type": "result",
+  "duration_ms": 42110,
+  "uuid": "a36bd41e-fc46-46d4-931e-ddf6e3f14ea6",
+  "ttft_stream_ms": 640,
+  "time_to_request_ms": 139,
+  "first_content_frame_ms": 640,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 14,
+      "outputTokens": 2434,
+      "cacheReadInputTokens": 178451,
+      "cacheCreationInputTokens": 29270,
+      "webSearchRequests": 0,
+      "costUSD": 0.1592931,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 644,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 29270,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 27014,
+      "outputTokens": 5782,
+      "cacheReadInputTokens": 5742,
+      "cacheCreationInputTokens": 22231,
+      "webSearchRequests": 2,
+      "costUSD": 0.028428695,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 2712,
+      "cacheCreationEphemeral5mInputTokens": 22231,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-26T09:36:48.779Z"
+}

@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cheat sheet: context and memory</title>
+  <link rel="stylesheet" href="../assets/lesson.css">
+</head>
+<body>
+<main>
+  <h1>Context and memory</h1>
+  <p>From <a href="../lessons/0001-context-and-memory.html">Lesson 1</a>.</p>
+  <h2>For each piece of information, ask</h2>
+  <table>
+    <tr><th>Question</th><th>Design choice</th></tr>
+    <tr><td>Do the next steps need it?</td><td>Keep it in the session history and send it.</td></tr>
+    <tr><td>Will it help in a later session?</td><td>Save it; load it when relevant.</td></tr>
+    <tr><td>Is it large, or does it change?</td><td>Leave it at its source; retrieve or look it up when needed.</td></tr>
+    <tr><td>Does it control permission?</td><td>Check the official record; enforce the rule in code.</td></tr>
+  </table>
+  <p>More than one row can apply.</p>
+  <h2>Terms</h2>
+  <ul>
+    <li><strong>Context window:</strong> limited token space the model can refer to, including its response.</li>
+    <li><strong>Short-term memory:</strong> belongs to one conversation. <strong>Long-term:</strong> carries across conversations.</li>
+    <li><strong>Compaction:</strong> summarize, then continue from the summary. Detail can be lost.</li>
+    <li><strong>Notes:</strong> written outside the context; must be loaded to inform the model.</li>
+    <li><strong>Retrieval:</strong> find outside information and add it to the input. It does not retrain the model.</li>
+  </ul>
+  <h2>Estimating input</h2>
+  <ol>
+    <li>For each call, add the fixed text and all history sent.</li>
+    <li>Compare each call's input plus output with the window limit.</li>
+    <li>For input cost, sum input over all calls and apply your provider's rates, including any caching rates. Add output charges.</li>
+  </ol>
+  <h2>If retrieval fails</h2>
+  <ul>
+    <li>Exact code or part number missed: try keyword search, alone or combined with meaning-based search.</li>
+    <li>Chunk is unclear: keep manual name, headings and page with it.</li>
+    <li>Test whether the right page comes back, separately from the answer.</li>
+  </ul>
+</main>
+</body>
+</html>

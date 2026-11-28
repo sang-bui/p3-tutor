@@ -1,0 +1,30 @@
+{
+  "id": "0002",
+  "objective": "O3",
+  "title": "Context and memory in an agent",
+  "items": [
+    {"id": "q1", "type": "mcq", "objective": "O3",
+     "stem": "On Monday a student tells your assistant they are working on a birdhouse, and your program saves that correctly to a database. On Wednesday, in a new session, the student asks, \"What was I building?\" The assistant does not know. What is the most likely cause?",
+     "options": [
+       {"id": "a", "text": "The model has not had enough time to learn that entry"},
+       {"id": "b", "text": "The program never put the saved entry into the new context"},
+       {"id": "c", "text": "The new call's window is too small to hold any history"},
+       {"id": "d", "text": "The model forgot to open the database by itself on Wednesday"}
+     ]},
+    {"id": "q2", "type": "numeric", "objective": "O3",
+     "stem": "An agent's first model call has 1,500 input tokens. The model requests a tool; the request is 100 tokens and the tool's result is 2,400 tokens. The program keeps the first input, the request and the result, sends them all in a second call, and the model writes its final answer. How many input tokens do the two calls process in total? Ignore caching.",
+     "unit": "tokens"},
+    {"id": "q3", "type": "mcq", "objective": "O3",
+     "stem": "Your manual search uses only meaning-based (embedding) search. A student asks about the part labelled \"KX-2041\". The search returns passages about similar parts but misses the one passage that names KX-2041. Which change targets this problem most directly?",
+     "options": [
+       {"id": "a", "text": "Switch to a model with a much larger context window"},
+       {"id": "b", "text": "Compact the chat history before running each new manual search"},
+       {"id": "c", "text": "Save the student's question as a note for later sessions"},
+       {"id": "d", "text": "Add keyword search for exact strings alongside the embedding search"}
+     ]},
+    {"id": "q4", "type": "short", "objective": "O3",
+     "stem": "One chunk cut from your machine manuals reads, in full: \"Never run it with the cover open.\" In one or two sentences, what is wrong with storing the chunk this way, and what would you change?"},
+    {"id": "q5", "type": "short", "objective": "O3",
+     "stem": "In September your assistant saved the note \"3D printer 2 is out of order.\" In November a student asks whether that printer is working. The makerspace keeps a live equipment status list that the assistant can check. In one or two sentences, what should the assistant do, and why?"}
+  ]
+}

@@ -1,0 +1,160 @@
+{
+  "duration_api_ms": 22741,
+  "stop_reason": "end_turn",
+  "session_id": "0e501fec-530b-46c0-bfed-2c4a571f209f",
+  "total_cost_usd": 0.16773470000000001,
+  "usage": {
+    "input_tokens": 16,
+    "cache_creation_input_tokens": 28432,
+    "cache_read_input_tokens": 204157,
+    "output_tokens": 2182,
+    "output_tokens_details": {
+      "thinking_tokens": 450
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 28432,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 505,
+        "cache_read_input_tokens": 38890,
+        "cache_creation_input_tokens": 547,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 547
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 16,
+      "outputTokens": 2182,
+      "cacheReadInputTokens": 204157,
+      "cacheCreationInputTokens": 28432,
+      "webSearchRequests": 0,
+      "costUSD": 0.1559957,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 450,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 28432,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 14205,
+      "outputTokens": 637,
+      "cacheReadInputTokens": 0,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 1,
+      "costUSD": 0.011739000000000001,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 90,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [
+    {
+      "tool_name": "Bash",
+      "tool_use_id": "toolu_013WVRVhTW4DQHhRSxYmMAS7",
+      "tool_input": {
+        "command": "cd /tmp/p3-zlcypdqd; ls -R . | head -50; for f in FORMATS.md MISSION.md PREFERENCES.md NOTES.md learning-records/* .claude/skills/teach/references/TUTORING.md; do echo \"=== $f\"; cat \"$f\"; done"
+      }
+    }
+  ],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 14,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Not quite: a language model doesn't remember earlier conversations on its own. Your assistant will only \"remember\" a student if your team builds that in.\n\nIt's an easy thing to assume, because a chat app can follow what you said earlier, and some can recall past chats. That comes from the software around the model, which supplies earlier text to it. As you've already learned, the model knows only what it learned in training plus the text it's given. Chatting with it doesn't by itself update that training. Some hosted services will store conversations for you, but that's still a storage feature around the model ([Letta's docs](https://docs.letta.com/core-concepts/) describe this contrast).\n\nFor example, on Monday Maya says, \"I finished laser cutter training.\" The following Monday she asks, \"Can I book the laser cutter?\" If the model's input contains only that question, it has nothing telling it what Maya said. Your app needs to:\n\n1. **Save** the useful information under Maya's ID.\n2. **Retrieve** it when she comes back.\n3. **Include** it in the text sent to the model.\n\nFor your design, this means deciding what's worth saving. Sending every old chat makes the input longer, which generally costs more. A short note may be enough. For something like training status, check the official training record, since a student's claim could be wrong or the status could have changed.\n\n**Quick check:** your app saves a note about Maya in its database, but doesn't put it, or any way to look it up, into what the model receives. Will the model know about it? Why or why not?\n\nContext and memory is the next topic for your mission, so I can make you a short lesson on it if you like.",
+  "ttft_ms": 1471,
+  "type": "result",
+  "duration_ms": 22944,
+  "uuid": "bd830947-e8a5-4d4e-ac8e-b3b9818ac892",
+  "ttft_stream_ms": 705,
+  "time_to_request_ms": 109,
+  "first_content_frame_ms": 706,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 16,
+      "outputTokens": 2182,
+      "cacheReadInputTokens": 204157,
+      "cacheCreationInputTokens": 28432,
+      "webSearchRequests": 0,
+      "costUSD": 0.1559957,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 450,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 28432,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 14205,
+      "outputTokens": 637,
+      "cacheReadInputTokens": 0,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 1,
+      "costUSD": 0.011739000000000001,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 90,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-26T09:36:48.779Z"
+}

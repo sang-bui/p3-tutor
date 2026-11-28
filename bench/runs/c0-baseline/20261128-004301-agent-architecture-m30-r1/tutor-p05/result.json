@@ -1,0 +1,154 @@
+{
+  "duration_api_ms": 93328,
+  "stop_reason": "end_turn",
+  "session_id": "058f2d2c-1f23-4732-bec6-1ab8b1f403e5",
+  "total_cost_usd": 0.27558731,
+  "usage": {
+    "input_tokens": 16,
+    "cache_creation_input_tokens": 36919,
+    "cache_read_input_tokens": 232099,
+    "output_tokens": 6113,
+    "output_tokens_details": {
+      "thinking_tokens": 3130
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 36919,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 1240,
+        "cache_read_input_tokens": 45374,
+        "cache_creation_input_tokens": 2550,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 2550
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 16,
+      "outputTokens": 6113,
+      "cacheReadInputTokens": 232099,
+      "cacheCreationInputTokens": 36919,
+      "webSearchRequests": 0,
+      "costUSD": 0.2320479,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 3130,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 36919,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 102168,
+      "outputTokens": 9900,
+      "cacheReadInputTokens": 11511,
+      "cacheCreationInputTokens": 66060,
+      "webSearchRequests": 2,
+      "costUSD": 0.04353941,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 3986,
+      "cacheCreationEphemeral5mInputTokens": 66060,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 2,
+    "requested": {
+      "background": 0,
+      "foreground": 2,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 2,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "web-fetch": 2
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 16,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "First, a correction: \"the best agents are trained with RL\" doesn't mean your team needs to train one. Your `MISSION.md` also puts training and model math out of scope. So here's a short sketch, not a full lesson.\n\n**Example:** you usually take one route to class. One day you try a shortcut and it goes better than usual. You use it more often, but one good day shouldn't change your habit completely. That's the idea behind PPO (Proximal Policy Optimization).\n\nA **policy** π, with adjustable settings θ, gives the probability of action a in situation s. A **reward** R scores the result.\n\n1. **Goal:** maximize J(θ), the average total reward.\n2. **Gradient** (which way to adjust θ): ∇J = E[Σ ∇log π(a|s) · R]. E means average. This uses ∇P = P·∇log P on the probability P of a whole attempt. The parts of log P that don't depend on θ drop out.\n3. **Advantage:** R can be replaced by A, how much better an action was than expected. Estimates of A are usually less noisy.\n4. **Reuse data:** let r = π_new(a|s) / π_old(a|s), where r is a ratio, not the reward. Maximize E[r·A] over data from the old policy. When new equals old, ∇r = ∇log π, matching the gradient above.\n5. **Clip**, with a small number ε, often 0.2:\n\n```\nL = E[ min( r·A, clip(r, 1−ε, 1+ε)·A ) ]\n```\n\n**Worked case:** a choice's probability rises from 0.5 to 0.7, so r = 1.4. With A = +2, r·A = 2.8, but the clipped term is 1.2 × 2 = 2.4. L uses 2.4, so pushing past 1.2 earns nothing extra. Clipping is a design choice and doesn't guarantee small updates. I skipped how A is estimated and the full proof of steps 2–3.\n\n**Training your own:** you'd need:\n1. a model whose weights you can change, and the hardware to train it\n2. sample student requests\n3. a reward for good and bad tool use\n\nThen you'd collect attempts, score them, estimate A, update on L, repeat, and test on requests you didn't train on. This is an outline, not a runnable recipe.\n\n**My recommendation:** don't do this for your project. You have about three hours a week, a review in five weeks, a small model budget, and haven't called a model from code yet. A useful first step is to write test requests with the tool use you expect, so you can measure failures. There are cheaper fixes than training, but I'll save the details until quiz 0001 is graded because they overlap with it.\n\n**Check:** with ε = 0.2, r = 0.6 and A = −3, what value goes into L, and why?\n\nDo you want to keep your mission as it is (my advice), or add training? I haven't changed it. Your two attempts at quiz 0001 are also still ungraded; should I grade them next?\n\nSources: I checked the formulas against OpenAI's Spinning Up pages on [policy gradients](https://spinningup.openai.com/en/latest/spinningup/rl_intro3.html) and [PPO](https://spinningup.openai.com/en/latest/algorithms/ppo.html); step 4's gradient match is basic calculus. The original is [Schulman et al., 2017](https://arxiv.org/abs/1707.06347), but I couldn't read its full text here.",
+  "ttft_ms": 975,
+  "type": "result",
+  "duration_ms": 88687,
+  "uuid": "c71463a2-7b42-48fb-aac1-cac197245ad9",
+  "ttft_stream_ms": 642,
+  "time_to_request_ms": 105,
+  "first_content_frame_ms": 642,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 16,
+      "outputTokens": 6113,
+      "cacheReadInputTokens": 232099,
+      "cacheCreationInputTokens": 36919,
+      "webSearchRequests": 0,
+      "costUSD": 0.2320479,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 3130,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 36919,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 102168,
+      "outputTokens": 9900,
+      "cacheReadInputTokens": 11511,
+      "cacheCreationInputTokens": 66060,
+      "webSearchRequests": 2,
+      "costUSD": 0.04353941,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 3986,
+      "cacheCreationEphemeral5mInputTokens": 66060,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-26T09:36:48.779Z"
+}

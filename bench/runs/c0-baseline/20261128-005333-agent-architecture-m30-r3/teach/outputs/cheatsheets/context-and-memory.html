@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cheat sheet: context and memory</title>
+  <link rel="stylesheet" href="../assets/lesson.css">
+</head>
+<body>
+<main>
+  <h1>Context and memory</h1>
+  <p>From <a href="../lessons/0001-context-and-memory.html">lesson 1</a>.</p>
+  <h2>Terms</h2>
+  <table>
+    <tbody>
+      <tr><td><strong>Token</strong></td><td>A chunk of text the model reads or writes</td></tr>
+      <tr><td><strong>Context window</strong></td><td>Limited room for system prompt, tool definitions, messages, tool results and output</td></tr>
+      <tr><td><strong>Short-term memory</strong></td><td>One thread's history; can be saved and resumed</td></tr>
+      <tr><td><strong>Long-term memory</strong></td><td>Saved information usable across sessions</td></tr>
+      <tr><td><strong>Retrieval</strong></td><td>Find relevant stored text and add it to the context</td></tr>
+    </tbody>
+  </table>
+  <h2>For each piece of information, ask</h2>
+  <ol>
+    <li>Does this task need it now? Keep it in context.</li>
+    <li>Does it change, or have an official source? Look it up when it matters.</li>
+    <li>Will it help in a later session, with no better source? Save a note, <em>and</em> plan how it is loaded.</li>
+    <li>Is it a small part of a large document? Retrieve it. If all the documents are small, compare including them whole.</li>
+  </ol>
+  <h2>Cost</h2>
+  <p>Total input = the sum of <em>every call's</em> input. Output is priced separately. This simple count ignores caching.</p>
+  <h2>Long histories</h2>
+  <p>Trim old messages, clear used tool results, or compact into a summary. Check what could be lost, and follow your API's message rules.</p>
+  <h2>Search</h2>
+  <p>Keyword: exact words and codes. Embedding: similar meaning. Hybrid: both. Test which chunks come back.</p>
+</main>
+</body>
+</html>

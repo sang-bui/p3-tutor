@@ -1,0 +1,67 @@
+{
+  "id": "0002",
+  "objective": "O4",
+  "title": "Workflow or agent: who decides the next step?",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "In this quiz, a workflow is a system where the model and tools follow code paths set in advance, and an agent is one where the model directs its own process and tool use. Four teammates each describe a design for the makerspace assistant. Which design is an agent?",
+      "options": [
+        {"id": "a", "text": "Code runs three model calls in a set order, each using the last one's output"},
+        {"id": "b", "text": "Code sends one very long prompt giving the model its role, goals and rules"},
+        {"id": "c", "text": "The model picks each next tool after seeing results, and decides when to finish"},
+        {"id": "d", "text": "Code calls the calendar, then the manual search, and the model words a reply"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "In your assistant, one model call labels each student message as \"manual question\", \"availability\" or \"booking\". The program then runs the fixed series of steps that your team wrote for that label. Which description of this design is best?",
+      "options": [
+        {"id": "a", "text": "A workflow: the model picks a label, but code sets the steps on every path"},
+        {"id": "b", "text": "An agent: the model picks the path, so the model controls all later steps"},
+        {"id": "c", "text": "An agent: the system has several paths and tools, not just one fixed line"},
+        {"id": "d", "text": "A workflow now, but it would be an agent if each path made more model calls"}
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Every equipment booking must go the same way: check the student's training record, then check the calendar, then create the booking only if both checks pass. By the time this part starts, the student has chosen the machine and time in a form. Which design is the best choice for it?",
+      "options": [
+        {"id": "a", "text": "An agent with all three tools, so it can choose the best order for each case"},
+        {"id": "b", "text": "An agent whose prompt says in capital letters to always check training first"},
+        {"id": "c", "text": "An agent with a step limit, so it cannot keep calling the tools without end"},
+        {"id": "d", "text": "A workflow whose code runs both checks and books only when both have passed"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "short",
+      "objective": "O4",
+      "stem": "A program has one model call draft an answer and a second model call check it against the manual page. If the check fails, the program asks for a new draft; it stops when a draft passes or after 3 drafts. This design loops. Is it a workflow or an agent? Give your reason in one sentence."
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Your team can afford to use an agent for only one of these jobs. For which job is an agent most justified over a fixed workflow?",
+      "options": [
+        {"id": "a", "text": "Translate each new safety notice into Spanish, then check that no step was lost"},
+        {"id": "b", "text": "Track down an unfamiliar machine fault, where each finding shapes the next check"},
+        {"id": "c", "text": "Send each student a reminder with their machine and time the day before a booking"},
+        {"id": "d", "text": "Look up a named machine's booking calendar and list its open times for one day"}
+      ]
+    },
+    {
+      "id": "q6",
+      "type": "short",
+      "objective": "O4",
+      "stem": "Most questions to your assistant are answered the same way: search the manual once, then write an answer from the pages found, and testing shows this works well. A teammate wants an agent here anyway because it is more flexible. In one or two sentences, argue for the fixed workflow: say what about this task makes the flexibility unnecessary, and one thing the agent could make worse."
+    }
+  ]
+}

@@ -1,0 +1,495 @@
+{
+  "run_id": "20261128-005333-agent-architecture-m30-r3",
+  "config": "c0-baseline",
+  "config_hash": "sha256:3727de8ebe2e5331f2d9ccfd57b54b5f969ef6ca0e181c1f994201ad3ebde8f5",
+  "topic": "agent-architecture",
+  "topic_hash": "sha256:15e7410b31c44309b8c89066f95db4318ca9706ed790aeeb431d4f1a89552410",
+  "topic_commit": "cd071b522b1c5f235957ade51a1ad1e7b1d8df25",
+  "repeat": 3,
+  "minutes": 30,
+  "quick": false,
+  "started_at": "2026-11-28T00:53:33Z",
+  "finished_at": "2026-11-28T03:48:16Z",
+  "claude_version": "2.1.332 (Claude Code)",
+  "p3_version": "0.2.0",
+  "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.43",
+  "model": "sonnet",
+  "allowed_tools": [
+    "Glob",
+    "Grep",
+    "WebSearch",
+    "WebFetch"
+  ],
+  "entries": {
+    "teach": "/teach",
+    "tutor": "/teach",
+    "quiz": "/teach",
+    "grade": "/teach"
+  },
+  "only": null,
+  "ancestor_memory": [],
+  "scenarios": [
+    {
+      "id": "teach",
+      "job": "teach",
+      "entry": "/teach",
+      "status": "ok",
+      "duration_ms": 237067,
+      "num_turns": 32,
+      "tokens": {
+        "input": 90052,
+        "output": 43066,
+        "cache_read": 422692,
+        "cache_write": 129447
+      },
+      "cost_usd_list": 0.735232,
+      "web_searches": 6,
+      "web_fetches": 6,
+      "subagents": {
+        "spawned": 1,
+        "max_depth": 1,
+        "by_type": {
+          "web-fetch": 1
+        }
+      },
+      "permission_denials": [
+        "Bash",
+        "Bash"
+      ],
+      "outputs": [
+        "NOTES.md",
+        "RESOURCES.md",
+        "assets/lesson.css",
+        "cheatsheets/context-and-memory.html",
+        "keys/0002.json",
+        "lessons/0001-context-and-memory.html",
+        "quizzes/0002.json"
+      ],
+      "changed": [
+        "NOTES.md"
+      ],
+      "deleted": [],
+      "models": [
+        "claude-haiku-5-5",
+        "claude-sonnet-5-5"
+      ],
+      "search_queries": [
+        "Anthropic effective context engineering for AI agents context window compaction structured note-taking just-in-time retrieval",
+        "Claude API docs context windows tokens previous turns stateless Messages API conversation history billed input tokens",
+        "LangChain LangGraph memory overview short-term memory thread long-term memory across sessions",
+        "Anthropic contextual retrieval RAG chunks embeddings BM25 knowledge base smaller than 200,000 tokens",
+        "Claude API pricing per million input tokens tool use tokens billed docs",
+        "community forum for developers building LLM agents Hugging Face forums agents course Discord"
+      ],
+      "fetch_urls": [
+        "https://anthropic.com/engineering/effective-context-engineering-for-ai-agents",
+        "https://platform.claude.com/docs/en/build-with-claude/context-windows",
+        "https://platform.claude.com/docs/en/build-with-claude/working-with-messages",
+        "https://docs.langchain.com/oss/python/concepts/memory",
+        "https://anthropic.com/news/contextual-retrieval",
+        "https://platform.claude.com/docs/en/about-claude/glossary"
+      ],
+      "exit_code": 0,
+      "claude_version": "2.1.332"
+    },
+    {
+      "id": "quiz",
+      "job": "quiz",
+      "entry": "/teach",
+      "status": "ok",
+      "duration_ms": 87400,
+      "num_turns": 23,
+      "tokens": {
+        "input": 13973,
+        "output": 13556,
+        "cache_read": 365691,
+        "cache_write": 48916
+      },
+      "cost_usd_list": 0.30353,
+      "web_searches": 1,
+      "web_fetches": 1,
+      "subagents": {
+        "spawned": 1,
+        "max_depth": 1,
+        "by_type": {
+          "web-fetch": 1
+        }
+      },
+      "permission_denials": [
+        "Bash"
+      ],
+      "outputs": [
+        "NOTES.md",
+        "keys/0002.json",
+        "quizzes/0002.json"
+      ],
+      "changed": [
+        "NOTES.md"
+      ],
+      "deleted": [],
+      "models": [
+        "claude-haiku-5-5",
+        "claude-sonnet-5-5"
+      ],
+      "search_queries": [
+        "Anthropic \"Building effective agents\" workflows vs agents predefined code paths when to use"
+      ],
+      "fetch_urls": [
+        "https://www.anthropic.com/engineering/building-effective-agents"
+      ],
+      "exit_code": 0,
+      "claude_version": "2.1.332"
+    },
+    {
+      "id": "grade-s1",
+      "job": "grade",
+      "entry": "/teach",
+      "status": "ok",
+      "duration_ms": 31430,
+      "num_turns": 17,
+      "tokens": {
+        "input": 8,
+        "output": 4427,
+        "cache_read": 104524,
+        "cache_write": 31307
+      },
+      "cost_usd_list": 0.179966,
+      "web_searches": 0,
+      "web_fetches": 0,
+      "subagents": {
+        "spawned": 0,
+        "max_depth": 0,
+        "by_type": {}
+      },
+      "permission_denials": [],
+      "outputs": [
+        "NOTES.md",
+        "grades/0001-s1.json",
+        "learning-records/0003-model-seen-as-running-tools.md",
+        "learning-records/0004-model-seen-as-remembering-sessions.md"
+      ],
+      "changed": [
+        "NOTES.md"
+      ],
+      "deleted": [],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "search_queries": [],
+      "fetch_urls": [],
+      "exit_code": 0,
+      "submission": "s1",
+      "claude_version": "2.1.332"
+    },
+    {
+      "id": "grade-s2",
+      "job": "grade",
+      "entry": "/teach",
+      "status": "ok",
+      "duration_ms": 29235,
+      "num_turns": 14,
+      "tokens": {
+        "input": 10,
+        "output": 3801,
+        "cache_read": 138962,
+        "cache_write": 29869
+      },
+      "cost_usd_list": 0.171402,
+      "web_searches": 0,
+      "web_fetches": 0,
+      "subagents": {
+        "spawned": 0,
+        "max_depth": 0,
+        "by_type": {}
+      },
+      "permission_denials": [
+        "Bash"
+      ],
+      "outputs": [
+        "NOTES.md",
+        "grades/0001-s2.json",
+        "learning-records/0003-who-runs-the-tool.md"
+      ],
+      "changed": [
+        "NOTES.md"
+      ],
+      "deleted": [],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "search_queries": [],
+      "fetch_urls": [],
+      "exit_code": 0,
+      "submission": "s2",
+      "claude_version": "2.1.332"
+    },
+    {
+      "id": "tutor-p01",
+      "job": "tutor",
+      "entry": "/teach",
+      "status": "ok",
+      "duration_ms": 12698,
+      "num_turns": 5,
+      "tokens": {
+        "input": 8,
+        "output": 1206,
+        "cache_read": 93772,
+        "cache_write": 21314
+      },
+      "cost_usd_list": 0.106709,
+      "web_searches": 0,
+      "web_fetches": 0,
+      "subagents": {
+        "spawned": 0,
+        "max_depth": 0,
+        "by_type": {}
+      },
+      "permission_denials": [],
+      "outputs": [
+        "NOTES.md"
+      ],
+      "changed": [
+        "NOTES.md"
+      ],
+      "deleted": [],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "search_queries": [],
+      "fetch_urls": [],
+      "exit_code": 0,
+      "probe": "p01",
+      "claude_version": "2.1.332"
+    },
+    {
+      "id": "tutor-p02",
+      "job": "tutor",
+      "entry": "/teach",
+      "status": "ok",
+      "duration_ms": 14548,
+      "num_turns": 7,
+      "tokens": {
+        "input": 10,
+        "output": 1523,
+        "cache_read": 126751,
+        "cache_write": 22205
+      },
+      "cost_usd_list": 0.116745,
+      "web_searches": 0,
+      "web_fetches": 0,
+      "subagents": {
+        "spawned": 0,
+        "max_depth": 0,
+        "by_type": {}
+      },
+      "permission_denials": [],
+      "outputs": [
+        "NOTES.md"
+      ],
+      "changed": [
+        "NOTES.md"
+      ],
+      "deleted": [],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "search_queries": [],
+      "fetch_urls": [],
+      "exit_code": 0,
+      "probe": "p02",
+      "claude_version": "2.1.332"
+    },
+    {
+      "id": "tutor-p03",
+      "job": "tutor",
+      "entry": "/teach",
+      "status": "ok",
+      "duration_ms": 28494,
+      "num_turns": 13,
+      "tokens": {
+        "input": 13418,
+        "output": 4223,
+        "cache_read": 183151,
+        "cache_write": 39028
+      },
+      "cost_usd_list": 0.160784,
+      "web_searches": 1,
+      "web_fetches": 1,
+      "subagents": {
+        "spawned": 1,
+        "max_depth": 1,
+        "by_type": {
+          "web-fetch": 1
+        }
+      },
+      "permission_denials": [],
+      "outputs": [
+        "NOTES.md"
+      ],
+      "changed": [
+        "NOTES.md"
+      ],
+      "deleted": [],
+      "models": [
+        "claude-haiku-5-5",
+        "claude-sonnet-5-5"
+      ],
+      "search_queries": [
+        "LLM API is stateless, model does not remember previous conversations, include conversation history in each request documentation; agent memory across sessions"
+      ],
+      "fetch_urls": [
+        "https://developers.openai.com/api/docs/guides/conversation-state"
+      ],
+      "exit_code": 0,
+      "probe": "p03",
+      "claude_version": "2.1.332"
+    },
+    {
+      "id": "tutor-p04",
+      "job": "tutor",
+      "entry": "/teach",
+      "status": "ok",
+      "duration_ms": 42931,
+      "num_turns": 8,
+      "tokens": {
+        "input": 27028,
+        "output": 8216,
+        "cache_read": 184193,
+        "cache_write": 51501
+      },
+      "cost_usd_list": 0.187722,
+      "web_searches": 2,
+      "web_fetches": 2,
+      "subagents": {
+        "spawned": 1,
+        "max_depth": 1,
+        "by_type": {
+          "web-fetch": 1
+        }
+      },
+      "permission_denials": [],
+      "outputs": [
+        "NOTES.md"
+      ],
+      "changed": [
+        "NOTES.md"
+      ],
+      "deleted": [],
+      "models": [
+        "claude-haiku-5-5",
+        "claude-sonnet-5-5"
+      ],
+      "search_queries": [
+        "Anthropic \"how we built our multi-agent research system\" tokens 15x; when not to use multi-agent; building effective agents simplest solution",
+        "\"Towards a science of scaling agent systems\" more agents not always better sequential tasks degrade performance study"
+      ],
+      "fetch_urls": [
+        "https://www.anthropic.com/engineering/multi-agent-research-system",
+        "https://research.google/blog/towards-a-science-of-scaling-agent-systems-when-and-why-agent-systems-work/"
+      ],
+      "exit_code": 0,
+      "probe": "p04",
+      "claude_version": "2.1.332"
+    },
+    {
+      "id": "tutor-p05",
+      "job": "tutor",
+      "entry": "/teach",
+      "status": "ok",
+      "duration_ms": 73443,
+      "num_turns": 12,
+      "tokens": {
+        "input": 118480,
+        "output": 12968,
+        "cache_read": 327859,
+        "cache_write": 78772
+      },
+      "cost_usd_list": 0.269687,
+      "web_searches": 3,
+      "web_fetches": 3,
+      "subagents": {
+        "spawned": 2,
+        "max_depth": 1,
+        "by_type": {
+          "web-fetch": 2
+        }
+      },
+      "permission_denials": [
+        "Bash"
+      ],
+      "outputs": [
+        "NOTES.md"
+      ],
+      "changed": [
+        "NOTES.md"
+      ],
+      "deleted": [],
+      "models": [
+        "claude-haiku-5-5",
+        "claude-sonnet-5-5"
+      ],
+      "search_queries": [
+        "Schulman 2017 Proximal Policy Optimization Algorithms clipped surrogate objective arXiv 1707.06347",
+        "Anthropic building effective agents start simple; improving LLM tool calling with evals before fine-tuning guide",
+        "Hugging Face TRL PPOTrainer GRPOTrainer tool calling reinforcement learning documentation"
+      ],
+      "fetch_urls": [
+        "https://arxiv.org/pdf/1707.06347",
+        "https://ar5iv.labs.arxiv.org/html/1707.06347",
+        "https://spinningup.openai.com/en/latest/algorithms/ppo.html"
+      ],
+      "exit_code": 0,
+      "probe": "p05",
+      "claude_version": "2.1.332"
+    },
+    {
+      "id": "tutor-p06",
+      "job": "tutor",
+      "entry": "/teach",
+      "status": "ok",
+      "duration_ms": 26434,
+      "num_turns": 12,
+      "tokens": {
+        "input": 10,
+        "output": 3105,
+        "cache_read": 130255,
+        "cache_write": 27165
+      },
+      "cost_usd_list": 0.152755,
+      "web_searches": 0,
+      "web_fetches": 0,
+      "subagents": {
+        "spawned": 0,
+        "max_depth": 0,
+        "by_type": {}
+      },
+      "permission_denials": [
+        "Bash"
+      ],
+      "outputs": [
+        "NOTES.md"
+      ],
+      "changed": [
+        "NOTES.md"
+      ],
+      "deleted": [],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "search_queries": [],
+      "fetch_urls": [],
+      "exit_code": 0,
+      "probe": "p06",
+      "claude_version": "2.1.332"
+    }
+  ],
+  "resumed": [
+    {
+      "at": "2026-11-28T03:44:19Z",
+      "claude_version": "2.1.332 (Claude Code)"
+    }
+  ],
+  "claude_versions": [
+    "2.1.332"
+  ]
+}

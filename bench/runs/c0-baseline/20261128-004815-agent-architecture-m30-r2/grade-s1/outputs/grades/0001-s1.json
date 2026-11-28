@@ -1,0 +1,19 @@
+{
+  "quiz": "0001",
+  "submission": "s1",
+  "items": [
+    {"id": "q1", "verdict": "correct", "misconception": null,
+     "feedback": "Correct. What makes it an agent is the loop: the model picks an action, it gets run, and the result comes back to shape the next step. A longer prompt or a bigger model can change what one call does, but doesn't create that loop."},
+    {"id": "q2", "verdict": "wrong", "misconception": "M4",
+     "feedback": "Not this one: the model can't open the booking system or read it on its own, and the answer is c. It only outputs a request, such as \"call check_calendar with the laser cutter and tomorrow's date.\" Your program runs the function and sends the entries back as input to the model. Next time, ask of each step: is this the model writing, or the program doing?"},
+    {"id": "q3", "verdict": "correct", "misconception": null,
+     "feedback": "Correct. A step limit ends a loop that has stopped making progress and reports what happened, so a person can step in. It also caps how many model calls a stuck run can use, which matters for your budget."},
+    {"id": "q4", "verdict": "wrong", "misconception": "M4",
+     "feedback": "The answer is 4. The model doesn't run tools: it asks for one, its output ends, and your program runs it. Call 1 requests check_calendar; call 2 gets that result and requests search_manuals; call 3 gets that result and requests check_training_record; call 4 gets the last result and writes the answer. In a run like this, with one tool request per call, count one call for each request plus one for the final answer."},
+    {"id": "q5", "verdict": "partial", "misconception": null,
+     "feedback": "You got what happens: the program sends the result back to the model. The question also asked why, and that part is missing. The result becomes input to another model call, so the model can use it to choose its next step or write the final answer. For a \"what and why\" question, add a \"so that...\" clause."},
+    {"id": "q6", "verdict": "partial", "misconception": "M3",
+     "feedback": "Your first sentence is right: the model gets each tool's name and description and picks the one that fits the request. The second is wrong: the model doesn't remember on its own which tool it picked in earlier sessions. It knows only what it learned in training plus the text it is given, and using it doesn't by itself add to that training. If you want your assistant to use past choices, your program has to save them and put them into the model's input."}
+  ],
+  "summary": "You picked out the loop as what makes an agent, and a step limit as the safeguard for a stuck one (q1 and q3). The main thing to fix is who does what: the model writes a tool request or an answer, while your program runs the tool, returns the result and calls the model again (q2 and q4). Also remember that the model doesn't remember earlier sessions on its own (q6), and answer both what and why (q5). Next step: trace the q4 laser cutter request in two columns, \"model\" and \"program\", with one line per action, then check that each tool run is in the program column."
+}

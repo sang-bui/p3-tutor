@@ -1,0 +1,62 @@
+{
+  "id": "0002",
+  "objective": "O4",
+  "title": "Workflow or agent: who decides the next step?",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "People building with language models distinguish agents from workflows. In which of these systems is the model working as an agent?",
+      "options": [
+        {"id": "a", "text": "Code always searches the manuals, then has the model write a reply from the pages"},
+        {"id": "b", "text": "The model fills in a booking form, then code checks it and saves the booking"},
+        {"id": "c", "text": "The model picks a tool, sees its result, then picks what to do next until done"},
+        {"id": "d", "text": "Code calls the model five times in a set order, each call using the last output"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "short",
+      "objective": "O4",
+      "stem": "In your makerspace program, every request runs the same way: (1) the model reads the message and pulls out the machine and time, (2) your code calls the booking calendar, (3) the model writes a reply from the calendar result. The model is used twice and a tool is called. Is this a workflow or an agent? Give your answer and the reason, in one sentence."
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Which of these tasks gives the strongest reason to use an agent instead of a fixed workflow?",
+      "options": [
+        {"id": "a", "text": "Fix a script fault whose cause is unknown, where each test result guides the next step"},
+        {"id": "b", "text": "Draft a safety notice, then translate it into Spanish, then check that it is not too long"},
+        {"id": "c", "text": "Check each new manual page for the same three safety items, then merge the three results"},
+        {"id": "d", "text": "Write a long weekly report with the same eight sections, filled in one at a time in order"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "numeric",
+      "objective": "O4",
+      "stem": "You compare two designs for one kind of booking question. Workflow: your code makes exactly 2 model calls per question. Agent: in a typical run the model requests 4 tools, one per model call, and then makes one more call to write the final answer. Assume every model call costs 0.5 cents and tools cost nothing. For 1,000 such questions, how many dollars more does the agent cost than the workflow?",
+      "unit": "dollars"
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Almost every booking request needs the same steps in the same order: check the student's training record, check the calendar, then book the slot if both checks pass. The model budget is small, and no one may book without training. Which design and reason are best?",
+      "options": [
+        {"id": "a", "text": "An agent, since any system that books through tools must let the model choose each step"},
+        {"id": "b", "text": "A workflow, since code can fix the order and the training check at a predictable cost"},
+        {"id": "c", "text": "An agent, since a prompt stating the order guarantees that the model will always follow it"},
+        {"id": "d", "text": "A workflow, since fixed code paths let the system handle any new kind of request well"}
+      ]
+    },
+    {
+      "id": "q6",
+      "type": "short",
+      "objective": "O4",
+      "stem": "Your program first asks the model to label each message as 'booking' or 'manual question'. Your code then runs a fixed series of steps for that label. A teammate says, \"The model decides which branch runs, so this is an agent.\" In one or two sentences, say whether this is a workflow or an agent, and why."
+    }
+  ]
+}

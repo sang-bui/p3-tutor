@@ -1,0 +1,50 @@
+{
+  "id": "0002",
+  "objective": "O3",
+  "title": "Context and memory in an agent",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "On Monday a student tells your assistant they can only visit in the evenings. You want it to use this in a new conversation on Friday. The assistant calls a model through an API and has no built-in memory feature. Which design achieves this?",
+      "options": [
+        {"id": "a", "text": "Rely on the model to recall Monday's chat when the student returns"},
+        {"id": "b", "text": "Save the preference on Monday and add it to Friday's model input"},
+        {"id": "c", "text": "Pick a model with a larger window so Monday's chat stays inside"},
+        {"id": "d", "text": "Save the preference on Monday in a database the assistant never reads"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "numeric",
+      "objective": "O3",
+      "stem": "An agent makes three model calls for one request. The first call has 1,500 input tokens. The second call's input is all of that plus 400 new tokens. The third call's input is all of the second call's input plus 2,100 new tokens. Nothing is removed or cached. How many input tokens are sent in total across the three calls?",
+      "unit": "tokens"
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "A student types the code \"E-4172\" shown on a machine's screen. Your long manuals list hundreds of similar-looking codes, each in its own short passage. Which first change is most likely to help the assistant find the passage for this exact code?",
+      "options": [
+        {"id": "a", "text": "Add keyword search, which can match the exact code string"},
+        {"id": "b", "text": "Use only embedding search, which ranks all passages by meaning"},
+        {"id": "c", "text": "Save the code as a note for use in later sessions"},
+        {"id": "d", "text": "Summarize all the manuals, which shortens every single code passage"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "short",
+      "objective": "O3",
+      "stem": "In a long conversation, your program replaces the older messages with a short summary and carries on. In one sentence, what is the main risk to the assistant's later answers?"
+    },
+    {
+      "id": "q5",
+      "type": "short",
+      "objective": "O3",
+      "stem": "A note saved last month says a student has not finished laser cutter training. Today the student asks to book the laser cutter, which requires training, and the makerspace keeps an official training record. In one or two sentences, what should the assistant rely on, and why?"
+    }
+  ]
+}

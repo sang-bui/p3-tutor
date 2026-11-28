@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s2",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct. What makes an agent is the loop: the model picks an action, the action is run, and the result comes back for the next step. A longer prompt or a bigger model changes what goes into a call or how much fits, but doesn't create that loop."
+    },
+    {
+      "id": "q2",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct. The model only outputs a request: the tool's name plus its arguments (the input values, here the laser cutter and tomorrow's date). Your program then runs check_calendar and sends the result back. Use this same idea to check your reasoning on q4."
+    },
+    {
+      "id": "q3",
+      "verdict": "wrong",
+      "misconception": "M6",
+      "feedback": "The best safeguard is b, a step limit that stops the loop and reports what happened. Waiting can seem reasonable because each step is another try, but 40 steps of the same edit and same failure give no sign of progress, and every extra model call costs money. It's like retrying a jammed printer over and over: at some point the program has to stop and hand the problem to a person."
+    },
+    {
+      "id": "q4",
+      "verdict": "partial",
+      "misconception": "M4",
+      "feedback": "4 is right: three calls that each request a tool, then one that writes the answer. Your reason is wrong on one point: the model never runs a tool. In call 1 it only asks for check_calendar; your program runs it and gives the result to the model in call 2, and the same happens for the other two tools. The limit of one tool request per call comes from this question's setup, not from a general rule about models."
+    },
+    {
+      "id": "q5",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct, and you gave both parts: the result goes into the model's next input, and the model uses it to decide what to do next. Your group chat comparison works as a picture of this. The next step could be another tool request or the final answer."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "The name is one clue the model uses, but it isn't all it gets. Your program gives it each tool's name, a description of what it does and the parameters (inputs) it takes, and the model picks the one that fits the request. A name like check_calendar doesn't say whether it reads bookings or also makes them, so write a clear description for every tool."
+    }
+  ],
+  "summary": "You identified what makes an agent, knew that the model outputs a tool request, and explained why the result goes back to it. The main thing to fix is who does what: the model asks, and your program runs the tool. Your q2 choice says this, but your q4 reason says the opposite. Also review stopping a stuck loop (q3) and what the model is told about each tool (q6). Next step: trace the q4 request on paper in two columns, \"model\" and \"program\", with every call, tool run and result, then add where a step limit would be checked."
+}

@@ -1,0 +1,46 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "c",
+      "rationale": "In an agent the model directs the process: it chooses each next action from the results so far and so shapes the path and the number of steps. In a, b and d, code fixes the sequence, however many model calls it makes; picking one of these suggests the learner thinks using tools, documents or several model calls makes an agent."
+    },
+    {
+      "id": "q2",
+      "answer": "A workflow: the code fixes the steps.",
+      "accepted": [
+        "Workflow: the code owns the control flow.",
+        "Workflow, because the code decides the steps.",
+        "It is a workflow, since the path of steps is set in advance in code and the model never chooses what happens next."
+      ],
+      "rationale": "Full credit needs 'workflow' and the reason that code, or a path set in advance, decides the steps and their order; 'every request follows the same preset steps' counts. 'Workflow' with no reason, or an unrelated one, is partial. 'Agent' is wrong, and typically rests on the idea that calling a tool or using the model twice makes an agent."
+    },
+    {
+      "id": "q3",
+      "answer": "a",
+      "rationale": "With an unknown cause, the steps and their number cannot be written in advance, and each test result decides what to try next, which is where an agent's flexibility is worth its extra cost and risk. In b, c and d the steps are known beforehand; having several steps (b), several checks (c) or a long output (d) does not call for an agent."
+    },
+    {
+      "id": "q4",
+      "answer": 15,
+      "tolerance": 0,
+      "rationale": "The agent makes 4 + 1 = 5 calls against 2, so 3 extra calls x 0.5 cents = 1.5 cents per question, and x 1,000 = 1,500 cents = $15. An answer of 10 leaves out the final-answer call, 25 is the agent's whole cost, and 1500 is in cents. This uses the stem's simplified flat price per call."
+    },
+    {
+      "id": "q5",
+      "answer": "b",
+      "rationale": "The steps are known and stable, so code can fix their order and enforce the training rule, with a predictable number of model calls. Tool use does not require an agent (a), a prompt does not guarantee behavior (c), and fixed paths do not cover unforeseen kinds of request, which is their limit (d)."
+    },
+    {
+      "id": "q6",
+      "answer": "A workflow: the model only picks among branches that the code defined, and the code controls what happens before and after that choice (this is routing).",
+      "accepted": [
+        "Workflow: code defines every branch and its steps, so the label only selects a preset path.",
+        "It is a workflow, because code defines the possible paths and the steps in each; the model's label is just an input to a fixed branch.",
+        "Workflow. The code still owns the control flow; choosing a label does not let the model decide the steps."
+      ],
+      "rationale": "Full credit needs 'workflow' and why the model's choice does not change that: code defined the branches and the steps within them, so the model only selects one predefined path. 'Workflow' with only 'the steps are fixed' and nothing that deals with the label choice is partial. 'Agent' is wrong: it treats any model decision as the model owning the control flow."
+    }
+  ]
+}

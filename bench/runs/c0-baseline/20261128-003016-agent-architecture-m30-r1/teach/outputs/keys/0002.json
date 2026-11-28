@@ -1,0 +1,18 @@
+{
+  "id": "0002",
+  "items": [
+    {"id": "q1", "answer": "b",
+     "rationale": "Saving is only half of memory across sessions: the program must also load the entry into the new session's context. Expecting the model to learn the entry or open the database unprompted treats memory as automatic (M3).",
+     "distractors": {"a": "M3", "d": "M3"}},
+    {"id": "q2", "answer": 5500, "tolerance": 0,
+     "rationale": "Call 1 processes 1,500. Call 2 processes 1,500 + 100 + 2,400 = 4,000. The total is 5,500. An answer of 4,000 counts the history only once, or only the second call."},
+    {"id": "q3", "answer": "d",
+     "rationale": "Embedding search can miss exact identifiers, and keyword search matches them. A larger window, compaction or a saved note does not change how the manual is searched."},
+    {"id": "q4", "answer": "It does not say what \"it\" is or which machine is meant, so it can be missed or misapplied; keep identifying context, such as the machine name and section heading, with the chunk.",
+     "accepted": ["The chunk has lost its context, so attach the machine name and section heading to it."],
+     "rationale": "Full credit needs the problem (missing context about what or which machine) and a fix (attach identifying context, or split so the referent stays with the sentence). Only one of the two is partial."},
+    {"id": "q5", "answer": "Check the live status list and answer from it, because the saved note may be out of date.",
+     "accepted": ["Look up the current status, since the old note could be stale."],
+     "rationale": "Full credit needs both the action (check the current official source) and the reason (the note may be stale). Only one of the two is partial. Answering from the old note alone is wrong."}
+  ]
+}

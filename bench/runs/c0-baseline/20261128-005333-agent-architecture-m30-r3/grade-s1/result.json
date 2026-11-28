@@ -1,0 +1,120 @@
+{
+  "duration_api_ms": 30631,
+  "stop_reason": "end_turn",
+  "session_id": "623d01d5-510b-48f1-95e3-77a1eecc9c20",
+  "total_cost_usd": 0.1799664,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 31307,
+    "cache_read_input_tokens": 104524,
+    "output_tokens": 4427,
+    "output_tokens_details": {
+      "thinking_tokens": 773
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 31307,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 620,
+        "cache_read_input_tokens": 39051,
+        "cache_creation_input_tokens": 3261,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 3261
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 4427,
+      "cacheReadInputTokens": 104524,
+      "cacheCreationInputTokens": 31307,
+      "webSearchRequests": 0,
+      "costUSD": 0.1799664,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 773,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 31307,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 17,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I graded `s1` and saved the grades to `grades/0001-s1.json`, with feedback for each answer. You got 2 correct, 2 partial and 2 wrong.\n\n| Item | Verdict | Main point |\n|---|---|---|\n| q1 | Correct | The loop is what makes a system an agent. |\n| q2 | Wrong | The model only requests a tool. It can't open the booking system itself. |\n| q3 | Correct | A step limit stops a stuck agent. |\n| q4 | Wrong | There are 4 model calls: one for each of the 3 tool requests and one for the final answer. |\n| q5 | Partial | You said the result goes back to the model, but not why. It needs the result to choose its next step or write the answer. |\n| q6 | Partial | You're right that it uses the tool names and descriptions. It doesn't remember earlier sessions on its own, though. |\n\n**What to work on:** the main thing is who runs the tools. The **model**, the part that takes text in and puts text out, asks for a tool. The **program**, the code around it, runs the tool, sends back the result and calls the model again. This affects your cost estimates, because one student question can take several model calls.\n\nThe memory point matters for your next topic. If your makerspace assistant needs to remember something between visits, your program has to save it and include it in the model's input later.\n\n**Next step:** on paper, trace \"Is the laser cutter free tomorrow at 3 pm, and do I need training to use it?\"\n1. Label each step \"model\" or \"program\".\n2. Write down what goes into each model call.\n3. Count the model calls.\n\nI also added learning records for the two misconceptions, tool running (`0003`) and memory (`0004`), and updated `NOTES.md`. These show where you were on your first attempt. I haven't graded your later attempt, `s2`, so I can't say whether either one has changed since. If you'd like it graded too, just ask.",
+  "ttft_ms": 956,
+  "type": "result",
+  "duration_ms": 30793,
+  "uuid": "062fbee9-7075-4255-a79b-be64732b539f",
+  "ttft_stream_ms": 630,
+  "time_to_request_ms": 115,
+  "first_content_frame_ms": 630,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 4427,
+      "cacheReadInputTokens": 104524,
+      "cacheCreationInputTokens": 31307,
+      "webSearchRequests": 0,
+      "costUSD": 0.1799664,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 773,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 31307,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-26T09:36:48.779Z"
+}

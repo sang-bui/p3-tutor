@@ -1,0 +1,41 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "b",
+      "rationale": "The service is stateless here, so the model can only see the earlier statement if the program sends it again. A larger window (a) or an instruction to remember (c) does not supply missing text, and calling a model does not retrain it (d).",
+      "distractors": {"c": "M3", "d": "M3"}
+    },
+    {
+      "id": "q2",
+      "answer": 5600,
+      "tolerance": 0,
+      "rationale": "Call 1: 1,000 + 200 = 1,200. Call 2: 1,200 + 100 + 500 = 1,800. Call 3: 1,800 + 100 + 700 = 2,600. The total is 5,600. An answer of 2,600 counts only the last call's input and misses that input is sent on every call."
+    },
+    {
+      "id": "q3",
+      "answer": "The program must retrieve the note from the database and put it into the model's input.",
+      "accepted": [
+        "It has to be read from storage and loaded into the context.",
+        "The system must load the saved note into the model's context.",
+        "The note must be retrieved and included in the prompt."
+      ],
+      "rationale": "Saving is not enough: the note must be read and reach the model's input, whether the program preloads it or the model requests a tool and the program returns the note. Saying the model already remembers it because it was saved shows M3."
+    },
+    {
+      "id": "q4",
+      "answer": "a",
+      "rationale": "Keeping the manual name and headings with the chunk restores the missing machine and material context. Smaller chunks (b) tend to lose more context, and student notes (c) or chat summaries (d) do not say what the manual passage applies to."
+    },
+    {
+      "id": "q5",
+      "answer": "The note can go stale; check the official training record at the time of the booking decision.",
+      "accepted": [
+        "The note may become outdated, so look up the training database whenever booking.",
+        "The student may get trained later and the note would be wrong; query the official record each time it matters."
+      ],
+      "rationale": "Full credit needs both the problem (the copy can become outdated or disagree with the official record) and the remedy (look up the authoritative record when deciding, ideally with the booking code enforcing the rule, which is not required for full credit). Only one of the two is partial."
+    }
+  ]
+}

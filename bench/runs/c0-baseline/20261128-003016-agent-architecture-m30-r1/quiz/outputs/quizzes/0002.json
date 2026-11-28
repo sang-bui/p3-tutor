@@ -1,0 +1,56 @@
+{
+  "id": "0002",
+  "objective": "O4",
+  "title": "Workflows or agents: who decides the next step?",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Your team sketches four designs for the makerspace assistant. Which one is an agent rather than a fixed workflow?",
+      "options": [
+        {"id": "a", "text": "Code has the model draft a reply, check it, then rewrite it"},
+        {"id": "b", "text": "Code asks the model for five search queries and runs every one"},
+        {"id": "c", "text": "The model picks each next tool from results until it can answer"},
+        {"id": "d", "text": "Code calls the calendar, manual and training tools; then the model replies"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "short",
+      "objective": "O4",
+      "stem": "In your assistant, the model labels each message as \"manual question\" or \"booking\". The code then runs the fixed series of steps written for that label. A teammate says, \"The model decides which way to go, so this is an agent.\" Are they right? In one or two sentences, say who owns the control flow (what decides which steps can happen and in what order) and why."
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Which of these jobs is the best fit for a fixed workflow?",
+      "options": [
+        {"id": "a", "text": "Diagnosing a failed print, where each check depends on the last finding"},
+        {"id": "b", "text": "Renewing a membership: look up the account, charge it, send a receipt"},
+        {"id": "c", "text": "Planning a student's project, where the needed machines and manuals vary widely"},
+        {"id": "d", "text": "Debugging the booking script, where the files to change are still unknown"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "numeric",
+      "objective": "O4",
+      "stem": "You compare two designs for questions like \"Is the laser cutter free on Friday?\" Design A: the code calls the model once to pull the machine and date from the message, the code runs the calendar check itself, then it calls the model once more to write the reply. Design B: each model call either requests exactly one tool or writes the final answer; in a typical run the model requests find_machine, then check_calendar, then get_opening_hours, and then writes the answer. If every question runs as described, how many more model calls does Design B make than Design A over 300 questions? Give a whole number.",
+      "unit": "model calls"
+    },
+    {
+      "id": "q5",
+      "type": "short",
+      "objective": "O4",
+      "stem": "In your agent design, the model chooses which tools to call and in what order. The makerspace has a strict rule: no one may book a machine without the required training. In testing, the agent sometimes books without checking, even though its instructions say to check. In one or two sentences, how would you change the design so the rule always holds, and why does that work? Assume the training records are accurate."
+    },
+    {
+      "id": "q6",
+      "type": "short",
+      "objective": "O4",
+      "stem": "Every Monday, your system must have a model summarize each machine's usage log and then combine the summaries into one report. The number of machines changes over time, but the program can always get the current list, and the steps never change. A teammate wants an agent because \"it takes dozens of model calls.\" Which would you choose, a fixed workflow or an agent, and what is the main reason? Answer in one sentence."
+    }
+  ]
+}

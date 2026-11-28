@@ -1,0 +1,44 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "c",
+      "rationale": "In an agent the model owns the control flow: it chooses each next action from the results so far and decides when the task is done (the program may still enforce a limit). In a and d the code fixes the order, however many model calls or tools there are, and a long prompt (b) changes what one call is told, not who controls the steps.",
+      "distractors": {"b": "M1"}
+    },
+    {
+      "id": "q2",
+      "answer": "a",
+      "rationale": "This is routing, a workflow pattern: the model makes one bounded choice among paths the team wrote, and code decides what happens on each. A model making a choice (b), having several paths or tools (c) or adding model calls inside fixed paths (d) does not hand the model control of the process."
+    },
+    {
+      "id": "q3",
+      "answer": "d",
+      "rationale": "The steps and their order are fully known, so there is nothing for a model to decide, and code can guarantee that no booking is created unless both checks pass. A strongly worded prompt (b) cannot guarantee this, a step limit (c) bounds how long an agent runs but not the order or conditions of its actions, and choosing an order (a) is flexibility the task does not want."
+    },
+    {
+      "id": "q4",
+      "answer": "A workflow, because the program's code, not the model, decides the sequence of steps, when to repeat and when to stop.",
+      "accepted": [
+        "Workflow: the code controls the loop and the stopping rule; the model only does the step it is given.",
+        "It is a workflow because the path, including the retry loop and its limit, is fixed in advance in code."
+      ],
+      "rationale": "Full credit needs 'workflow' and the reason that code fixes the control flow. The check's pass or fail result comes from a model, but code defines what happens in each case. 'Workflow' with no reason or a wrong reason is partial. 'Agent' is wrong; a typical reason, that anything with a loop or a model judging results is an agent, confuses repetition with the model owning the control flow."
+    },
+    {
+      "id": "q5",
+      "answer": "b",
+      "rationale": "An agent fits open-ended work where the number and order of steps cannot be written in advance, as when each finding determines what to check next. Translating then checking (a), sending reminders (c) and listing open times (d) all follow steps known beforehand, so fixed code, with a model call where needed, is enough."
+    },
+    {
+      "id": "q6",
+      "answer": "The steps are the same every time and known in advance, and they already work, so an agent adds no needed benefit but could raise cost per question.",
+      "accepted": [
+        "The task always follows the same predictable steps, so a fixed workflow is enough; an agent could be slower.",
+        "We already know the path (search once, then answer) and it works well, while an agent could behave less predictably and make more errors."
+      ],
+      "rationale": "Full credit needs both parts: (1) the steps are fixed and known in advance (testing showing they work supports this), and (2) at least one real downside of the agent: higher cost, more latency, less predictable or consistent behavior, errors that compound across steps, or harder testing and debugging. Only one part is partial. Claiming a workflow is always better than an agent, with no link to this task, does not earn part 1."
+    }
+  ]
+}

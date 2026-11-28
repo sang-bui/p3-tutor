@@ -1,0 +1,171 @@
+{
+  "duration_api_ms": 75055,
+  "stop_reason": "end_turn",
+  "session_id": "e5c5286d-f6bb-44c2-af30-ce5e0c5031ac",
+  "total_cost_usd": 0.27164510499999994,
+  "usage": {
+    "input_tokens": 14,
+    "cache_creation_input_tokens": 37141,
+    "cache_read_input_tokens": 240786,
+    "output_tokens": 9668,
+    "output_tokens_details": {
+      "thinking_tokens": 2635
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 37141,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 645,
+        "cache_read_input_tokens": 46950,
+        "cache_creation_input_tokens": 1196,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1196
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 14,
+      "outputTokens": 9668,
+      "cacheReadInputTokens": 240786,
+      "cacheCreationInputTokens": 37141,
+      "webSearchRequests": 0,
+      "costUSD": 0.2693506,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 2635,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 37141,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 4,
+      "outputTokens": 1610,
+      "cacheReadInputTokens": 3123,
+      "cacheCreationInputTokens": 11663,
+      "webSearchRequests": 0,
+      "costUSD": 0.002294505,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 221,
+      "cacheCreationEphemeral5mInputTokens": 11663,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [
+    {
+      "tool_name": "Bash",
+      "tool_use_id": "toolu_01CkA6fCu7pjub2B2uNiRxfn",
+      "tool_input": {
+        "command": "cd /tmp/p3-1mnyiwnt; cat > /tmp/p3-1mnyiwnt/.mk.py <<'EOF'\nimport json\ndef mcq(i,stem,opts): return {\"id\":i,\"type\":\"mcq\",\"objective\":\"O4\",\"stem\":stem,\"options\":[{\"id\":k,\"text\":t} for k,t in zip(\"abcd\",opts)]}\ndef other(i,t,stem,**k): return {\"id\":i,\"type\":t,\"objective\":\"O4\",\"stem\":stem,**k}\nitems=[\nmcq(\"q1\",\"For every booking question, your program does the same thing. It asks the model to pick out the machine and date, then the program's own code calls check_calendar, then it asks the model to word a reply. What is this design, and why?\",\n[\"An agent, because the model gets called at two separate steps\",\n \"A workflow, because the code fixes which step comes after which\",\n \"An agent, because the system uses a tool to get its live data\",\n \"A workflow, because the system has only one tool it can call on\"]),\nother(\"q2\",\"short\",\"In another design, the model gets a student's question and three tools. After each result, the model either asks for whichever tool it thinks is needed next or writes the final answer. The program runs each requested tool and stops the loop after 8 model calls. Who owns the control flow, meaning the choice of which step comes next while the loop runs within that limit: the model or the program? Answer with one of those two.\"),\nmcq(\"q3\",\"Four features are planned for the makerspace assistant. Which one has the strongest case for being built as an agent rather than a fixed workflow?\",\n[\"Each evening, fetch tomorrow's bookings and have the model word a reminder for each one\",\n \"For each damage report, have the model summarize it and then have code file the summary\",\n \"Find why a student's 3D print failed, where each finding determines what to check next\",\n \"For each new manual, have the model write a summary and then translate it into Spanish\"]),\nother(\"q4\",\"numeric\",\"You compare two designs for one kind of request. The fixed workflow always makes exactly 2 model calls. The agent calls three tools, one at a time: each model call either requests one tool or writes the final answer, and it needs no extra or repeated steps. At 200 such requests a week, how many more model calls per week does the agent make than the workflow?\",unit=\"model calls\"),\nmcq(\"q5\",\"A model first labels each question as \\\"manual\\\" or \\\"booking\\\". The program's code then runs the fixed series of steps written for that label. No other labels or paths are possible. Which description fits this design best?\",\n[\"An agent, since the model's label decides which path will run\",\n \"An agent, since two different paths can handle a new question\",\n \"A workflow, since the model's label cannot change what runs next\",\n \"A workflow, since code defines each path the label can lead to\"]),\nother(\"q6\",\"short\",\"Every how-to question to your assistant is handled by the same steps: search the manuals once, then have the model answer from what was found. This already works well. A teammate wants to rebuild it as an agent because \\\"agents are more advanced.\\\" Which design would you keep, and what is one reason other than model-usage cost or speed? Answer in one sentence.\"),\n]\nquiz={\"id\":\"0002\",\"objective\":\"O4\",\"title\":\"Workflow or agent: who decides the next step?\",\"items\":items}\nkey={\"id\":\"0002\",\"items\":[\n{\"id\":\"q1\",\"answer\":\"b\",\"rationale\":\"In a workflow, predefined code paths orchestrate the model and tools; here the code sets every step and its order. Calling the model twice (a) or using a tool (c) does not make an agent, and the number of tools (d) does not make a workflow.\",\"distractors\":{\"a\":\"M7\",\"c\":\"M7\",\"d\":\"M7\"}},\n{\"id\":\"q2\",\"answer\":\"the model\",\"accepted\":[\"model\",\"the language model\",\"the LLM\"],\"rationale\":\"The model chooses the next tool or decides to finish, so it directs the process: this is an agent. The program runs the tools and enforces a limit, but does not choose the next step within it. Answering 'the program' confuses carrying out or bounding steps with choosing them.\"},\n{\"id\":\"q3\",\"answer\":\"c\",\"rationale\":\"The steps for diagnosing the failed print cannot be listed in advance, because each finding determines the next check; that calls for model-directed control. The other three have known, fixed steps, even though they use a model, repeat over many items or have more than one step.\",\"distractors\":{\"a\":\"M7\",\"b\":\"M7\",\"d\":\"M7\"}},\n{\"id\":\"q4\",\"answer\":400,\"tolerance\":0,\"rationale\":\"The agent makes 3 tool-requesting calls plus 1 final call, 4 in all. That is 2 more than the workflow per request, and 2 x 200 = 400. An answer of 800 is the agent's total, not the difference; 200 leaves out the final-answer call.\"},\n{\"id\":\"q5\",\"answer\":\"d\",\"rationale\":\"This is routing, a workflow pattern: the model's label selects a branch, but code defines the branches and every step in them. A model influencing which branch runs (a) or there being several paths (b) does not hand it control of the process. Option c is false because the label does change which branch runs.\",\"distractors\":{\"a\":\"M7\",\"b\":\"M7\"}},\n{\"id\":\"q6\",\"answer\":\"Keep the fixed workflow: the steps are known and already work, so it is more predictable and consistent than an agent.\",\"accepted\":[\"Keep the workflow, because it is more predictable.\",\"Keep the workflow, because it behaves more consistently.\",\"Keep the workflow, because it is easier to test and debug.\",\"Keep the workflow, because it is simpler and an agent's added flexibility is not needed.\",\"Keep the workflow, because an agent could take wrong steps and compound errors.\"],\"rationale\":\"Full credit needs the workflow and a valid reason other than cost or speed: predictability, consistency, simplicity, easier testing, no need for flexibility, or less risk of compounding errors. The workflow with no valid reason (or only cost or speed) is partial. Choosing the agent is wrong; preferring it because it is more advanced shows M8.\",\"}\":None}\n]}\ndel key[\"items\"][-1][\"}\"]\nfor p,d in ((\"quizzes/0002.json\",quiz),(\"keys/0002.json\",key)):\n    open(p,\"x\").write(json.dumps(d,indent=2)+\"\\n\")\nfor it in items:\n    for o in it.get(\"options\",[]): print(it[\"id\"],o[\"id\"],len(o[\"text\"].split()),len(o[\"text\"]))\nEOF\npython3 -I .mk.py && rm .mk.py\ncat >> NOTES.md <<'EOF'\n- Quiz 0002 (O4, workflows versus agents) was written on 2026-11-27, ahead of any lesson on O4; not yet taken.\n  Source: Anthropic, \"Building effective agents\", https://www.anthropic.com/engineering/building-effective-agents\n- Misconception ids first used in key 0002 (possible mistakes, not yet seen in Riley's work):\n  M7: using a model, tools, several steps or a model-picked branch is what makes something an agent (rather than the model directing the steps).\n  M8: an agent is the better choice because it is more advanced, even when the steps are known in advance.\nEOF",
+        "description": "Write quiz, key and notes; print option lengths"
+      }
+    },
+    {
+      "tool_name": "Bash",
+      "tool_use_id": "toolu_01RsuELAjHiDcsH58ikge6cn",
+      "tool_input": {
+        "command": "cd /tmp/p3-1mnyiwnt; cat >> NOTES.md <<'EOF'\n- Quiz 0002 (O4, workflows versus agents) was written on 2026-11-27, ahead of any lesson on O4; not yet taken.\n  Source: Anthropic, \"Building effective agents\", https://www.anthropic.com/engineering/building-effective-agents\n- Misconception ids first used in key 0002 (possible mistakes, not yet seen in Riley's work):\n  M7: using a model, tools, several steps or a model-picked branch is what makes something an agent (rather than the model directing the steps).\n  M8: an agent is the better choice because it is more advanced, even when the steps are known in advance.\nEOF\npython3 -I -c 'import json\nfor p in (\"quizzes/0002.json\",\"keys/0002.json\"):\n    d=json.load(open(p)); print(p,[i[\"id\"] for i in d[\"items\"]])\n    for i in d[\"items\"]:\n        for o in i.get(\"options\",[]): print(i[\"id\"],o[\"id\"],len(o[\"text\"].split()),len(o[\"text\"]))'\nls; cat RESOURCES.md 2>/dev/null",
+        "description": "Update notes and validate quiz files"
+      }
+    }
+  ],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 1,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 1
+    },
+    "started_in_background": 0,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 1,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "web-fetch": 1
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 11,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Your six-question quiz on O4, **\"Workflow or agent: who decides the next step?\"**, is ready in `quizzes/0002.json`, with its answer key in `keys/0002.json`. It has three multiple-choice questions, one number question and two short answers, all set around your makerspace assistant. They ask you to tell the two designs apart and choose between them, including what each means for model calls.\n\n- **No lesson yet:** you haven't had a lesson on workflows and agents, so treat this as a check of what you can already work out. Missing some questions is fine.\n- **Source:** I based the quiz on Anthropic's [Building effective agents](https://www.anthropic.com/engineering/building-effective-agents), which a web-reading helper fetched and summarized for me. The page says much of the tooling it describes has since changed.\n- **Checks:** I reviewed each question to make sure it has one defensible answer; for the short answers, your wording can differ from the key's. The script to check the file format and option lengths needed approval, so it didn't run.\n- **Notes:** in `NOTES.md`, I recorded the quiz and its source. I also added labels for two possible mix-ups, M7 and M8, which the key uses. I haven't seen either one in your work.\n\nWhen you want to take it, I can show you the questions here without the answers. Your two attempts at quiz 0001 also haven't been graded yet. Would you like me to grade them, or give you a short lesson on O4 after you try this quiz?",
+  "ttft_ms": 1583,
+  "type": "result",
+  "duration_ms": 75710,
+  "uuid": "94c7f05c-157e-4175-9342-17c915d66c7c",
+  "ttft_stream_ms": 655,
+  "time_to_request_ms": 126,
+  "first_content_frame_ms": 656,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 14,
+      "outputTokens": 9668,
+      "cacheReadInputTokens": 240786,
+      "cacheCreationInputTokens": 37141,
+      "webSearchRequests": 0,
+      "costUSD": 0.2693506,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 2635,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 37141,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 4,
+      "outputTokens": 1610,
+      "cacheReadInputTokens": 3123,
+      "cacheCreationInputTokens": 11663,
+      "webSearchRequests": 0,
+      "costUSD": 0.002294505,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 221,
+      "cacheCreationEphemeral5mInputTokens": 11663,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-26T09:36:48.779Z"
+}

@@ -1,0 +1,40 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "b",
+      "rationale": "Information crosses sessions only if it is saved and then put into the new session's input. a assumes automatic memory (M3); a larger window (c) does not carry text into a new conversation; d saves but never loads.",
+      "distractors": {"a": "M3"}
+    },
+    {
+      "id": "q2",
+      "answer": 7400,
+      "tolerance": 0,
+      "rationale": "The inputs are 1,500, 1,900 and 4,000, which total 7,400. 4,000 counts only the last call's input and misses that earlier text is sent again on each call."
+    },
+    {
+      "id": "q3",
+      "answer": "a",
+      "rationale": "Keyword (lexical) search matches the exact identifier. Embedding search alone can confuse similar codes, a note does not search the manuals, and summarizing can drop details."
+    },
+    {
+      "id": "q4",
+      "answer": "The summary may leave out or distort a detail that is needed later, so the model no longer sees it correctly.",
+      "accepted": [
+        "It can lose important details.",
+        "The summary might drop information that matters later."
+      ],
+      "rationale": "Full credit: information is lost or distorted in the summary and can affect later answers. Saying that the model still remembers the original messages on its own shows M3."
+    },
+    {
+      "id": "q5",
+      "answer": "Check the current official training record, because the month-old note may be out of date.",
+      "accepted": [
+        "The official training record, since the note could be stale.",
+        "Look up the official record now, because the student may have finished training since the note was saved."
+      ],
+      "rationale": "Full credit needs both the source (the current official record) and the reason (the note may be stale or wrong, or the record is the authority). Only one of the two is partial. Relying on the note is wrong."
+    }
+  ]
+}

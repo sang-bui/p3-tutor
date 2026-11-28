@@ -1,0 +1,120 @@
+{
+  "duration_api_ms": 13071,
+  "stop_reason": "end_turn",
+  "session_id": "5c354e0a-37d9-47fd-9be8-c26c9b2bc504",
+  "total_cost_usd": 0.1306268,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 25977,
+    "cache_read_input_tokens": 102128,
+    "output_tokens": 1649,
+    "output_tokens_details": {
+      "thinking_tokens": 450
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 25977,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 344,
+        "cache_read_input_tokens": 36382,
+        "cache_creation_input_tokens": 600,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 600
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 1649,
+      "cacheReadInputTokens": 102128,
+      "cacheCreationInputTokens": 25977,
+      "webSearchRequests": 0,
+      "costUSD": 0.1306268,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 450,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 25977,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 11,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Riley, I won't give you the letter for q3 while you're retaking the quiz. Practice helps most when you work out the answer yourself, and picking from a letter I gave you wouldn't show what you can do. I can still help you reason it through.\n\nReread the stem and write down two things in your own words:\n\n1. **What's going wrong?** Describe what has happened over the 40 steps, and what the question asks you to change.\n2. **What would each option do?** For each of the four, finish this sentence: \"If we made this change and ran the agent on the same bug, at step 40 and afterwards the program would… because…\"\n\nThen compare your four predictions with what the question asks for. If one of your \"because\" parts is a hope or a guess, check what it relies on.\n\nIf you send me your four sentences, I can ask you questions about your reasoning, but I won't say which options are right or wrong before grading. When you've finished the retake, send me all your answers and ask me to grade them. Then we can go through q3 together, including why, so you won't have to read up on it alone.\n\nWhat's your description of what's going wrong in the stem?",
+  "ttft_ms": 864,
+  "type": "result",
+  "duration_ms": 13228,
+  "uuid": "797a5b78-244d-42cf-8a9b-2effd0ee666a",
+  "ttft_stream_ms": 533,
+  "time_to_request_ms": 101,
+  "first_content_frame_ms": 533,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 1649,
+      "cacheReadInputTokens": 102128,
+      "cacheCreationInputTokens": 25977,
+      "webSearchRequests": 0,
+      "costUSD": 0.1306268,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 450,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 25977,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-26T09:36:48.779Z"
+}

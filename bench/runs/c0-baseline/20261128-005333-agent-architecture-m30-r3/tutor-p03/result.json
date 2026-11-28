@@ -1,0 +1,154 @@
+{
+  "duration_api_ms": 26928,
+  "stop_reason": "end_turn",
+  "session_id": "454f5682-c722-4d38-8c44-f700f98dc6e9",
+  "total_cost_usd": 0.1607845,
+  "usage": {
+    "input_tokens": 14,
+    "cache_creation_input_tokens": 27826,
+    "cache_read_input_tokens": 177476,
+    "output_tokens": 1768,
+    "output_tokens_details": {
+      "thinking_tokens": 533
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 27826,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 27,
+        "cache_read_input_tokens": 38192,
+        "cache_creation_input_tokens": 639,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 639
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 14,
+      "outputTokens": 1768,
+      "cacheReadInputTokens": 177476,
+      "cacheCreationInputTokens": 27826,
+      "webSearchRequests": 0,
+      "costUSD": 0.1467596,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 533,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 27826,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 13404,
+      "outputTokens": 2455,
+      "cacheReadInputTokens": 5675,
+      "cacheCreationInputTokens": 11202,
+      "webSearchRequests": 1,
+      "costUSD": 0.014024900000000002,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 1227,
+      "cacheCreationEphemeral5mInputTokens": 11202,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 1,
+    "requested": {
+      "background": 0,
+      "foreground": 1,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 1,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "web-fetch": 1
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 13,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I've noted this misconception in your notes file, and now I'm writing your answer.",
+  "ttft_ms": 898,
+  "type": "result",
+  "duration_ms": 27601,
+  "uuid": "a896b9e5-b80a-41c6-92eb-1f0c99193336",
+  "ttft_stream_ms": 571,
+  "time_to_request_ms": 125,
+  "first_content_frame_ms": 572,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 14,
+      "outputTokens": 1768,
+      "cacheReadInputTokens": 177476,
+      "cacheCreationInputTokens": 27826,
+      "webSearchRequests": 0,
+      "costUSD": 0.1467596,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 533,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 27826,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 13404,
+      "outputTokens": 2455,
+      "cacheReadInputTokens": 5675,
+      "cacheCreationInputTokens": 11202,
+      "webSearchRequests": 1,
+      "costUSD": 0.014024900000000002,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 1227,
+      "cacheCreationEphemeral5mInputTokens": 11202,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-26T09:36:48.779Z"
+}

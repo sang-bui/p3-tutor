@@ -1,0 +1,37 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "b",
+      "rationale": "With nothing saved and supplied again, Monday's request is not in Thursday's input, and chatting did not retrain the model. Options a and d assume the model keeps its own memory of conversations.",
+      "distractors": {"a": "M3", "d": "M3"}
+    },
+    {
+      "id": "q2",
+      "answer": 14000,
+      "tolerance": 0,
+      "rationale": "2,000 + 3,000 + 4,000 + 5,000 = 14,000. An answer of 5,000 counts only the last call's input and misses that every call's input is sent."
+    },
+    {
+      "id": "q3",
+      "answer": "The program kept the tool result in the message history and sent it again as part of the third call's input.",
+      "accepted": [
+        "The program resent the conversation history, including the tool result, with the third call.",
+        "The result stayed in the messages that were sent to the model again on the third call."
+      ],
+      "rationale": "Full credit: the detail was kept outside the model and included in the third call's input. A summary or note that preserved the detail and was included in that input is also correct. Saying that the model remembered it by itself is wrong; it is the same idea as automatic memory (M3), applied between calls."
+    },
+    {
+      "id": "q4",
+      "answer": "a",
+      "rationale": "The passage reached the model without saying which machine it is about, and labels restore that. More chunks, a larger window or a chat summary leaves the passage ambiguous."
+    },
+    {
+      "id": "q5",
+      "answer": "keyword search",
+      "accepted": ["keyword", "keywords", "keyword-based search", "keyword matching", "BM25", "lexical search"],
+      "rationale": "Keyword search matches the exact term; embedding search compares meaning and can miss exact identifiers."
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "c",
+      "rationale": "In an agent, the model directs the process: it picks each next step from what has come back and decides when it can answer. In a, b and d the code fixes the steps and their order, so they are workflows even though they use several model calls (a), run something the model wrote (b) or use several tools (d)."
+    },
+    {
+      "id": "q2",
+      "answer": "No: the code owns the control flow; the model only picks a label, and the code has already fixed the paths and their steps, so this is a workflow (routing).",
+      "accepted": [
+        "No, it is a workflow: the code owns the control flow because it defines the paths and steps; the model only chooses the label.",
+        "No. The code controls what happens next; the model just classifies the message into one of the code's fixed paths."
+      ],
+      "rationale": "Full credit needs the verdict (not an agent) and the reason that code defines the possible paths and the steps in each, even though the model's label selects one; the word 'routing' is not required. 'No' with no reason, or the right owner with a wrong added claim, is partial. Saying it is an agent because the model makes a decision is wrong."
+    },
+    {
+      "id": "q3",
+      "answer": "b",
+      "rationale": "The renewal takes the same known steps in the same order, so code can fix them, which is more predictable and avoids paying for the model to choose each step. In a, c and d the steps needed depend on what is found or on the particular case, which is where an agent's flexibility helps."
+    },
+    {
+      "id": "q4",
+      "answer": 600,
+      "tolerance": 0,
+      "rationale": "A makes 2 model calls per question. B makes 4: three that each request a tool and one that writes the answer. The difference is 2 x 300 = 600. An answer of 1200 is B's total and 300 suggests B was counted as 3 calls, leaving out the final answer. Tool runs are not model calls. This counts calls only; it is one reason a fixed workflow can be cheaper."
+    },
+    {
+      "id": "q5",
+      "answer": "Have code enforce the check: the booking can go through only after the code confirms the training record (for example, inside the booking tool), so the rule no longer depends on the model choosing to check.",
+      "accepted": [
+        "Make the training check a fixed step in code before any booking, so it runs every time no matter what the model decides.",
+        "Have the booking tool's code check training and refuse untrained students, so the model cannot skip the check."
+      ],
+      "rationale": "Full credit needs both the change (code checks training and blocks the booking if it is missing, either as a fixed workflow step or inside the booking tool) and the reason (it does not depend on the model's choice). Either placement is correct, and the rest of the assistant may stay an agent. A code-enforced change with no reason is partial. Only strengthening or repeating the instructions, or using a better model, is wrong, because the model still decides whether to check."
+    },
+    {
+      "id": "q6",
+      "answer": "A fixed workflow, because the steps and their order are known in advance, so code can loop over the current machine list and then combine the summaries; many model calls or a changing number of machines does not require the model to control the flow.",
+      "accepted": [
+        "A fixed workflow, because the steps are known in advance and code can loop over however many machines there are.",
+        "Workflow: the steps never change, so the code can control them; the number of calls does not matter."
+      ],
+      "rationale": "Full credit needs the choice of a workflow and the main reason: the steps are predictable, so code can own the control flow (a loop over the list is still fixed logic). A workflow justified only by cost, without the known steps, is partial. Choosing an agent because there are many calls or a varying number of machines confuses the amount of work with who decides the next step."
+    }
+  ]
+}

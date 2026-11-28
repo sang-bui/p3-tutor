@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Cheat sheet: where does each fact live?</title>
+<style>
+body { max-width:40rem; margin:0 auto; padding:2rem 1rem; font-family:Charter,Cambria,Georgia,serif; line-height:1.5; background:#fffdf8; color:#1f1d1a; }
+table { width:100%; border-collapse:collapse; } th,td { text-align:left; vertical-align:top; padding:.4rem; border-bottom:1px solid #ccc; }
+a { color:#9a4517; }
+@media (prefers-color-scheme: dark) { body { background:#171614; color:#e9e5dc; } a { color:#eaa77a; } }
+@media print { body { background:#fff; color:#000; padding:0; font-size:11pt; } }
+</style></head><body><main>
+<h1>Where does each fact live?</h1>
+<table><thead><tr><th>Information</th><th>Where it comes from</th></tr></thead><tbody>
+<tr><td>This task's request, limits and tool results</td><td>Message history, supplied as context</td></tr>
+<tr><td>Secrets, counters, bulky raw data</td><td>Program state or storage; keep out of context</td></tr>
+<tr><td>Stable, useful preferences</td><td>Dated notes, loaded for the verified student</td></tr>
+<tr><td>Training status, open times</td><td>Live lookup in the official record</td></tr>
+<tr><td>Manual facts</td><td>Retrieved, labeled chunks (or a whole small manual if window, quality and cost allow)</td></tr></tbody></table>
+<h2>Crowded context</h2><p>Clear bulky old results, trim or compact. Keep must-not-lose facts exactly, then test.</p>
+<h2>Search</h2><p><strong>Keyword:</strong> exact terms and codes. <strong>Embedding:</strong> similar meaning in different words. <strong>Hybrid:</strong> both. Label chunks with machine, version, section and page. Test with questions whose correct page you know.</p>
+<h2>Cost</h2><p>Total input = the sum of the input of <em>every</em> call. Output is extra. Caching can lower the price; it does not free window space.</p>
+<p><a href="../lessons/0001-context-and-memory.html">Back to the lesson</a> (sources are cited there)</p>
+</main></body></html>

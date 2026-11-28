@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s1",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct: what makes it an agent is the loop, where the model picks an action, it gets run, and the result comes back. A longer prompt or a bigger model changes what the model has to work with, but doesn't by itself create that cycle."
+    },
+    {
+      "id": "q2",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "You picked a, where the model opens the booking system and reads it, but the model only takes in text and puts out text. The answer is c: it outputs a request such as \"call check_calendar with the laser cutter and tomorrow's date.\" Your program (the code around the model) runs the function and sends the entries back, so in your makerspace design, the code that touches the calendar is yours."
+    },
+    {
+      "id": "q3",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct: a step limit ends a loop that has stopped making progress and reports what happened, so a person can step in. All 40 steps were already in the context, so more room wouldn't address the problem, and on a small budget every extra step costs you."
+    },
+    {
+      "id": "q4",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "The model was called 4 times, not once. You were right that there are 3 tool runs and then an answer, but the program runs the tools, not the model. Each time the model asks for a tool, that call ends, and the program must call it again with the result: one call each to request check_calendar, search_manuals and check_training_record, then a fourth to write the answer. This matters for your budget because you use the model on every one of those calls."
+    },
+    {
+      "id": "q5",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "You got what happens: the program sends the result back to the model. The question also asked why, and that part is missing. The model needs the result in its input to decide its next step or write the final answer; for example, it can't say whether the laser cutter is free until it is given the calendar entries."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": "M3",
+      "feedback": "Your first sentence is right: the model gets each tool's name and description and picks the one that fits. The second is wrong: the model doesn't remember on its own which tool it picked in earlier sessions. It knows what it learned in training plus what is in its current input, so using a past choice would require your program to save it and put it into that input."
+    }
+  ],
+  "summary": "You answered the questions on what makes an agent (q1) and on using a step limit (q3) correctly, and you know the model chooses tools from their descriptions. The main thing to fix is who does what: in your assistant, the model only reads its input and writes output, such as a tool request or an answer, while your program runs the tool and calls the model again with the result. Also drop the idea that the model remembers earlier sessions by itself (q6), and give the reason when a question asks why (q5). Next step: write out each step of \"Book the 3D printer for me on Monday\", assuming one calendar check and then one booking; label each step \"model\" or \"program\", then count the model calls."
+}

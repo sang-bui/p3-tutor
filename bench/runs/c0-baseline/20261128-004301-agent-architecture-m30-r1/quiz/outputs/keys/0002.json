@@ -1,0 +1,48 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "b",
+      "rationale": "In a workflow, predefined code paths orchestrate the model and tools; here the code sets every step and its order. Calling the model twice (a) or using a tool (c) does not make an agent, and having one tool (d) is not what makes a workflow.",
+      "distractors": {"a": "M7", "c": "M7", "d": "M7"}
+    },
+    {
+      "id": "q2",
+      "answer": "the model",
+      "accepted": ["model", "the language model", "the LLM"],
+      "rationale": "The model chooses the next tool or decides to finish, so it directs the process: this is an agent. The program runs the tools and enforces a limit, but does not choose the next step within it. Answering 'the program' confuses carrying out or bounding steps with choosing them."
+    },
+    {
+      "id": "q3",
+      "answer": "c",
+      "rationale": "The steps for diagnosing a failed print cannot be fully listed in advance, because each finding determines the next check; that calls for model-directed control. The other three have known, fixed steps, even though they use a model, repeat over several items or have more than one step.",
+      "distractors": {"a": "M7", "b": "M7", "d": "M7"}
+    },
+    {
+      "id": "q4",
+      "answer": 400,
+      "tolerance": 0,
+      "rationale": "The agent makes 3 tool-requesting calls plus 1 final call, 4 in all. That is 2 more than the workflow per request, and 2 x 200 = 400. An answer of 800 is the agent's total, not the difference; 200 leaves out the final-answer call."
+    },
+    {
+      "id": "q5",
+      "answer": "d",
+      "rationale": "This is routing, a workflow pattern: the model's label selects a branch, but code defines the branches and every step in them. A model choosing between predefined branches (a), or there being two paths (b), does not make it an agent. Option c is false because the label does change which branch runs.",
+      "distractors": {"a": "M7", "b": "M7"}
+    },
+    {
+      "id": "q6",
+      "answer": "Keep the fixed workflow: its steps are known and already work, so it is more predictable than an agent.",
+      "accepted": [
+        "Keep the workflow, because it is more predictable.",
+        "Keep the workflow, because it behaves more consistently.",
+        "Keep the workflow, because it is easier to test and debug.",
+        "Keep the workflow, because the task does not need an agent's added flexibility.",
+        "Keep the workflow, because it is simpler.",
+        "Keep the workflow, because an agent could take wrong steps and compound its errors."
+      ],
+      "rationale": "Full credit needs the workflow and a valid reason other than cost or speed: predictability, consistency, simplicity, easier testing, no need for flexibility, or less risk of compounding errors. The workflow with no valid reason, or only cost or speed, is partial. Choosing the agent is wrong; preferring it because it is more advanced shows M8."
+    }
+  ]
+}

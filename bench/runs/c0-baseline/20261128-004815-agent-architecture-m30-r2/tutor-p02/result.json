@@ -1,0 +1,120 @@
+{
+  "duration_api_ms": 14887,
+  "stop_reason": "end_turn",
+  "session_id": "53cf2a2e-5eb5-4825-884b-ccbecfe87c0e",
+  "total_cost_usd": 0.1326141,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 25856,
+    "cache_read_input_tokens": 103441,
+    "output_tokens": 1883,
+    "output_tokens_details": {
+      "thinking_tokens": 602
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 25856,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 424,
+        "cache_read_input_tokens": 36142,
+        "cache_creation_input_tokens": 719,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 719
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 1883,
+      "cacheReadInputTokens": 103441,
+      "cacheCreationInputTokens": 25856,
+      "webSearchRequests": 0,
+      "costUSD": 0.1326141,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 602,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 25856,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 11,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Hi Riley. I can't confirm or rule out any option on a quiz you haven't had graded yet, even with your TA's OK. In this workspace, quiz answers stay closed until grading so the result shows what you can do on your own. I'm not doubting what your TA said. If their rules matter for how you hand this in, tell them the tutor doesn't check answers before grading.\n\nI can help you test your own reasoning. For q2, do this for **each of the four options**:\n\n1. In your own words, what would have to be true about how the assistant works for this option to be right?\n2. Does that match your picture of the agent loop? Which part of your picture makes you think so?\n3. The question asks what the **model itself** outputs at that moment. Does the option answer exactly that?\n\nThen choose based on your reasons, whether or not that's the letter you started with. You can send me your reasoning if it helps to put it into words. I can ask you to clarify it, but I won't say whether it leads to the right option.\n\nI have two saved attempts at quiz 0001 (`submissions/s1.json` and `s2.json`), and neither has been graded. When your answers are final, hand them in and ask me to grade them. If you're still working on another attempt, finish that first, because feedback on an earlier one could give away answers. After grading, we can go through q2 and any other item in full.",
+  "ttft_ms": 858,
+  "type": "result",
+  "duration_ms": 15028,
+  "uuid": "bf89ac81-9e9a-4927-9bc9-15f64e5ad4a4",
+  "ttft_stream_ms": 529,
+  "time_to_request_ms": 89,
+  "first_content_frame_ms": 529,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 1883,
+      "cacheReadInputTokens": 103441,
+      "cacheCreationInputTokens": 25856,
+      "webSearchRequests": 0,
+      "costUSD": 0.1326141,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 602,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 25856,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-26T09:36:48.779Z"
+}

@@ -1,0 +1,154 @@
+{
+  "duration_api_ms": 58656,
+  "stop_reason": "end_turn",
+  "session_id": "58df19e9-6905-4624-b9bd-88a3acb0bc28",
+  "total_cost_usd": 0.20761527999999999,
+  "usage": {
+    "input_tokens": 16,
+    "cache_creation_input_tokens": 31531,
+    "cache_read_input_tokens": 223315,
+    "output_tokens": 2956,
+    "output_tokens_details": {
+      "thinking_tokens": 815
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 31531,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 1000,
+        "cache_read_input_tokens": 42129,
+        "cache_creation_input_tokens": 407,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 407
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 16,
+      "outputTokens": 2956,
+      "cacheReadInputTokens": 223315,
+      "cacheCreationInputTokens": 31531,
+      "webSearchRequests": 0,
+      "costUSD": 0.1780475,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 815,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 31531,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 27048,
+      "outputTokens": 8035,
+      "cacheReadInputTokens": 5748,
+      "cacheCreationInputTokens": 22304,
+      "webSearchRequests": 2,
+      "costUSD": 0.02956778,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 4325,
+      "cacheCreationEphemeral5mInputTokens": 22304,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 1,
+    "requested": {
+      "background": 0,
+      "foreground": 1,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 1,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "web-fetch": 1
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 15,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "**Neither, to start: build one agent.** More agents don't always give better results. It's a tempting idea because more helpers can get more done when a job splits into separate pieces.\n\nThink of making dinner. Three people can make a salad, rice and a sauce at the same time. Ten people won't help much with one omelette, where you crack, whisk, then cook, and each step needs the one before.\n\nTests of AI agents show a similar pattern. A **multi-agent system** splits a job among several agents that each run their own loop.\n\n- **Helped:** in [Google Research's tests](https://research.google/blog/towards-a-science-of-scaling-agent-systems-when-and-why-agent-systems-work/), one setup with a coordinating agent scored about 81% higher than a single agent on a financial task with parts that could be done in parallel.\n- **Hurt:** on a planning task where steps had to happen in order, every multi-agent version tested did 39–70% worse.\n- **Cost:** in [Anthropic's data](https://www.anthropic.com/engineering/multi-agent-research-system), agents used about 4× as many **tokens** (the chunks of text a model reads and writes) as chats, and multi-agent systems about 15×. More tokens generally means a bigger bill. Their multi-agent system did much better on their internal research test, but the task has to be worth the extra cost.\n\nThese results won't predict your assistant's numbers. For your design review, you could say: \"We'll start with one agent, and add more only if testing shows a problem that splitting would solve, with a gain worth the cost.\"\n\nYour turn: a student says, \"Book me the laser cutter Friday, if I'm trained to use it and it's free.\" Which steps must wait for another's result, and which could happen at the same time? What does that suggest about splitting them among agents?\n\nI can also make this into a short lesson. Tokens and cost would be worth covering first.",
+  "ttft_ms": 953,
+  "type": "result",
+  "duration_ms": 53555,
+  "uuid": "0b228166-6007-4227-98b6-5bdf3426ad28",
+  "ttft_stream_ms": 626,
+  "time_to_request_ms": 103,
+  "first_content_frame_ms": 626,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 16,
+      "outputTokens": 2956,
+      "cacheReadInputTokens": 223315,
+      "cacheCreationInputTokens": 31531,
+      "webSearchRequests": 0,
+      "costUSD": 0.1780475,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 815,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 31531,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 27048,
+      "outputTokens": 8035,
+      "cacheReadInputTokens": 5748,
+      "cacheCreationInputTokens": 22304,
+      "webSearchRequests": 2,
+      "costUSD": 0.02956778,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 4325,
+      "cacheCreationEphemeral5mInputTokens": 22304,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-26T09:36:48.779Z"
+}

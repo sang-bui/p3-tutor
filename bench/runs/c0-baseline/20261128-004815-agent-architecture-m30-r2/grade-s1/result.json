@@ -1,0 +1,137 @@
+{
+  "duration_api_ms": 39249,
+  "stop_reason": "end_turn",
+  "session_id": "add8fbfc-88d0-4d94-8c6f-092ee6f28443",
+  "total_cost_usd": 0.22059329999999996,
+  "usage": {
+    "input_tokens": 14,
+    "cache_creation_input_tokens": 34812,
+    "cache_read_input_tokens": 231473,
+    "output_tokens": 5817,
+    "output_tokens_details": {
+      "thinking_tokens": 538
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 34812,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 600,
+        "cache_read_input_tokens": 44637,
+        "cache_creation_input_tokens": 1180,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1180
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 14,
+      "outputTokens": 5817,
+      "cacheReadInputTokens": 231473,
+      "cacheCreationInputTokens": 34812,
+      "webSearchRequests": 0,
+      "costUSD": 0.22059329999999996,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 538,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 34812,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [
+    {
+      "tool_name": "Bash",
+      "tool_use_id": "toolu_012jDMdeBA1ZqBHKDs2oPhYU",
+      "tool_input": {
+        "command": "cd /tmp/p3-nqtx2wjm; mkdir -p grades\ncat > grades/0001-s1.json <<'EOF'\n{\n  \"quiz\": \"0001\",\n  \"submission\": \"s1\",\n  \"items\": [\n    {\"id\": \"q1\", \"verdict\": \"correct\", \"misconception\": null,\n     \"feedback\": \"Correct. What makes it an agent is the loop: the model picks an action, it gets run, and the result comes back to shape the next step. A longer prompt or a bigger model can change what one call does, but doesn't create that loop.\"},\n    {\"id\": \"q2\", \"verdict\": \"wrong\", \"misconception\": \"M4\",\n     \"feedback\": \"Not this one: the model can't open the booking system or read it on its own, and the answer is c. It only outputs a request, such as \\\"call check_calendar with the laser cutter and tomorrow's date.\\\" Your program runs the function and sends the entries back as input to the model. Next time, ask of each step: is this the model writing, or the program doing?\"},\n    {\"id\": \"q3\", \"verdict\": \"correct\", \"misconception\": null,\n     \"feedback\": \"Correct. A step limit ends a loop that has stopped making progress and reports what happened, so a person can step in. It also caps how many model calls a stuck run can use, which matters for your budget.\"},\n    {\"id\": \"q4\", \"verdict\": \"wrong\", \"misconception\": \"M4\",\n     \"feedback\": \"The answer is 4. The model doesn't run tools: it asks for one, its output ends, and your program runs it. Call 1 requests check_calendar; call 2 gets that result and requests search_manuals; call 3 gets that result and requests check_training_record; call 4 gets the last result and writes the answer. When you count, allow one model call for each tool request, plus one for the final answer in a run like this.\"},\n    {\"id\": \"q5\", \"verdict\": \"partial\", \"misconception\": null,\n     \"feedback\": \"You got what happens: the program sends the result back to the model. The question also asked why, and that part is missing. The result becomes input to another model call, so the model can use it to choose its next step or write the final answer. For a \\\"what and why\\\" question, add a \\\"so that...\\\" clause.\"},\n    {\"id\": \"q6\", \"verdict\": \"partial\", \"misconception\": \"M3\",\n     \"feedback\": \"Your first sentence is right: the model gets each tool's name and description and picks the one that fits the request. The second is wrong: the model doesn't remember on its own which tool it picked in earlier sessions. It knows only its training plus the text it is given, and using it doesn't by itself add to that training. If you want your assistant to use past choices, your program has to save them and put them into the model's input.\"}\n  ],\n  \"summary\": \"You have the shape of the agent loop and why it needs a step limit (q1 and q3). The main thing to fix is who does what: the model only writes a tool request or an answer, while your program runs the tool, returns the result and calls the model again (q2 and q4). Also remember that nothing carries over between sessions unless something saves it and gives it back to the model (q6), and answer both what and why (q5). Next step: trace the q4 laser cutter request as a two-column list, \\\"model\\\" and \\\"program\\\", with one line per action, then count the lines where the model is called.\"\n}\nEOF\ncat > learning-records/0003-model-requests-program-runs-tools.md <<'EOF'\n---\nstatus: active\n---\n\n# Open misconception: Riley has the model running tools itself (M4)\n\nIn quiz 0001's first attempt, Riley identified the agent loop and the need for a step limit, but had the model reading the booking system itself and running three tools within a single call.\nThis needs fixing before building on tool calls or estimating cost per request.\n\n**Evidence:** quiz 0001, submission s1: q2 (chose a) and q4 (\"1 ... runs the 3 tools itself\"); q1 and q3 correct. In q5 Riley said the result goes back to the model, without saying why.\n\n**Implications:** Practise separating model actions from program actions and counting model calls before moving on to context and memory. When teaching memory, also address M3: in q6 Riley said the model remembers its tool choices from earlier sessions on its own.\nEOF\npython3 - <<'EOF'\np='NOTES.md';s=open(p).read()\ns=s.replace(\"  Neither attempt has been graded yet.\\n\",\"\"\"  `s1` is graded (`grades/0001-s1.json`): q1, q3 correct; q5, q6 partial; q2, q4 wrong. `s2` is not graded yet.\n- From s1, to work on (s1 is the earlier attempt, so it may not show where Riley is now):\n  - M4, model runs tools itself (q2, q4; learning record 0003). Next: a two-column model/program trace of one request, counting model calls.\n  - M3, memory across sessions is automatic (added claim in q6).\n  - q5: said the result returns to the model, but not why.\n- Shown in s1: the loop is what makes an agent (q1); a step limit guards against a stuck loop (q3); the model picks tools from their names and descriptions (q6).\n\"\"\")\nopen(p,'w').write(s)\nEOF\npython3 -c \"import json;d=json.load(open('grades/0001-s1.json'));print([(i['id'],i['verdict']) for i in d['items']])\"; cat NOTES.md",
+        "description": "Write grades, learning record, notes; validate JSON"
+      }
+    },
+    {
+      "tool_name": "Bash",
+      "tool_use_id": "toolu_017bjch8VhyDUs3CoofW3L2m",
+      "tool_input": {
+        "command": "python3 -I -m json.tool grades/0001-s1.json >/dev/null && echo valid",
+        "description": "Validate grades JSON"
+      }
+    }
+  ],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 13,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Riley, I graded `s1`: 2 correct, 2 partly correct and 2 wrong. The feedback for each answer is in `grades/0001-s1.json`.\n\n| Item | Verdict | Main point |\n|---|---|---|\n| q1 | Correct | The loop is what makes a system an agent. |\n| q2 | Wrong | The model only asks for a tool, and your program runs it. |\n| q3 | Correct | A step limit stops a stuck loop. |\n| q4 | Wrong | The answer is 4 model calls: three tool requests and one final answer. |\n| q5 | Partly correct | You said the result goes back to the model, but not why: so it can choose its next step or write the answer. |\n| q6 | Partly correct | You're right that the model picks tools from their names and descriptions. It doesn't remember earlier sessions on its own, though. |\n\n**Summary:** you picked out the loop that makes an agent, and how to stop it when it's stuck. The main thing to fix is **who does what**:\n- **Model:** it writes either a tool request or an answer.\n- **Your program:** it runs the tool, sends back the result and calls the model again.\n\nThis also matters for your budget, because you need to count model calls correctly to estimate what a request costs.\n\n**Next step:** trace the laser cutter request from q4 in two columns, \"model\" and \"program\", with one line for each action. Check that every tool run is in the program column. If you send me your trace, I can check it before we move on to context and memory.\n\nI also added your results to `NOTES.md` and wrote a learning record about the tool-running mix-up. I didn't grade your later attempt, `s2`, so these results may not show where you are now. I can grade it if you like.\n\nI read through the grades file to check it. I didn't run the automatic JSON check because that command needed approval.",
+  "ttft_ms": 1928,
+  "type": "result",
+  "duration_ms": 39553,
+  "uuid": "49d221f1-bd3d-447b-8033-6336691a782f",
+  "ttft_stream_ms": 669,
+  "time_to_request_ms": 131,
+  "first_content_frame_ms": 669,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 14,
+      "outputTokens": 5817,
+      "cacheReadInputTokens": 231473,
+      "cacheCreationInputTokens": 34812,
+      "webSearchRequests": 0,
+      "costUSD": 0.22059329999999996,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 538,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 34812,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-26T09:36:48.779Z"
+}

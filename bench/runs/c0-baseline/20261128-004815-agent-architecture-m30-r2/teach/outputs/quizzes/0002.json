@@ -1,0 +1,50 @@
+{
+  "id": "0002",
+  "objective": "O3",
+  "title": "Context and memory in an agent",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "On Monday a student tells your assistant to always answer in Spanish, and it does. On Thursday the student starts a new conversation and it answers in English. Neither your program nor the model service stores anything between conversations, and the system prompt does not mention language. What explains this?",
+      "options": [
+        {"id": "a", "text": "The model saved the request but chose to ignore it"},
+        {"id": "b", "text": "Nothing carried the request into the new conversation's context window"},
+        {"id": "c", "text": "The context window was too small to hold Monday's request"},
+        {"id": "d", "text": "The model's memory of Monday fades after a few days"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "numeric",
+      "objective": "O3",
+      "stem": "An agent makes 4 model calls for one task. The first call has 2,000 input tokens. Each later call's input is the previous call's input plus 1,000 more tokens. Nothing is removed. How many input tokens are sent in total across all 4 calls?",
+      "unit": "tokens"
+    },
+    {
+      "id": "q3",
+      "type": "short",
+      "objective": "O3",
+      "stem": "An agent uses a stateless model API. A tool result is first given to the model on its second call, and the model uses a detail from it on its third call. In one sentence, how was that detail available on the third call?"
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Your manual search returns the passage \"Set power to 40% before starting.\" It came from the vinyl cutter's manual, but the assistant applies it to the laser engraver. Nothing in the text the model received names a machine. Which change most directly addresses the cause?",
+      "options": [
+        {"id": "a", "text": "Label every chunk with its machine and manual section"},
+        {"id": "b", "text": "Return many more chunks for every question students ask"},
+        {"id": "c", "text": "Switch to a model with a larger context window"},
+        {"id": "d", "text": "Summarize the older chat messages before each new search"}
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "short",
+      "objective": "O3",
+      "stem": "A student asks about the part number \"KX-2291-B\", which appears word for word in one manual. Which is generally more dependable for matching that exact string: keyword search or embedding search?"
+    }
+  ]
+}

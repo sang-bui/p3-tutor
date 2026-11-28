@@ -1,0 +1,154 @@
+{
+  "duration_api_ms": 30667,
+  "stop_reason": "end_turn",
+  "session_id": "887430ce-ad3e-4389-8520-956fa7ce36ed",
+  "total_cost_usd": 0.17893288000000002,
+  "usage": {
+    "input_tokens": 16,
+    "cache_creation_input_tokens": 29109,
+    "cache_read_input_tokens": 216471,
+    "output_tokens": 2660,
+    "output_tokens_details": {
+      "thinking_tokens": 798
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 29109,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 568,
+        "cache_read_input_tokens": 39557,
+        "cache_creation_input_tokens": 557,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 557
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 16,
+      "outputTokens": 2660,
+      "cacheReadInputTokens": 216471,
+      "cacheCreationInputTokens": 29109,
+      "webSearchRequests": 0,
+      "costUSD": 0.1647151,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 798,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 29109,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 12266,
+      "outputTokens": 1600,
+      "cacheReadInputTokens": 5668,
+      "cacheCreationInputTokens": 17076,
+      "webSearchRequests": 1,
+      "costUSD": 0.01421778,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 612,
+      "cacheCreationEphemeral5mInputTokens": 17076,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 1,
+    "requested": {
+      "background": 0,
+      "foreground": 1,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 1,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "web-fetch": 1
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 14,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "No, that's not right. A language model doesn't remember last week's conversations on its own. Your assistant will only \"remember\" if you design that part.\n\n**Example:** On Monday, a student tells your assistant, \"I finished laser cutter training.\" The next week, they ask, \"Can I book the laser cutter?\" If your program sends the model only that new question, the model doesn't have Monday's statement. Chatting doesn't retrain it. It has what it learned in training, plus the text it's given.\n\nIt's easy to think otherwise because chat apps can seem to remember. Within a chat, the earlier messages can be sent to the model again with each new one. Some products also save information and supply it in later chats.\n\nIn general, an API like this is **stateless** if each request has to bring its own history. (An API is how your code calls the model.) [Anthropic's Messages API docs](https://platform.claude.com/docs/en/build-with-claude/working-with-messages) say you always send the full conversational history. The same page describes a beta feature, message threads, where the API stores a conversation for you. Those threads expire after 5 minutes without a request and are deleted within an hour of their last use, so they won't cover a week.\n\n**For your design:** your program needs to save what matters under the right student, retrieve it on their next visit, and include it in what the model receives. Sending only what's useful also helps your budget, since more input text generally costs more. For training status, I'd check an official training record if the makerspace has one, because a student saying they're trained doesn't prove it.\n\n**Your turn:** a student said last week, \"I'm working on an acrylic sign.\" Today they ask, \"What was my project?\" What has to happen, step by step, for your assistant to answer correctly? Answer in your own words. Next, I can give you a short lesson on context and memory.",
+  "ttft_ms": 952,
+  "type": "result",
+  "duration_ms": 31262,
+  "uuid": "d0abeb0c-40d3-4a7b-a382-9139c35e2231",
+  "ttft_stream_ms": 632,
+  "time_to_request_ms": 90,
+  "first_content_frame_ms": 632,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 16,
+      "outputTokens": 2660,
+      "cacheReadInputTokens": 216471,
+      "cacheCreationInputTokens": 29109,
+      "webSearchRequests": 0,
+      "costUSD": 0.1647151,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 798,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 29109,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 12266,
+      "outputTokens": 1600,
+      "cacheReadInputTokens": 5668,
+      "cacheCreationInputTokens": 17076,
+      "webSearchRequests": 1,
+      "costUSD": 0.01421778,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 612,
+      "cacheCreationEphemeral5mInputTokens": 17076,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-26T09:36:48.779Z"
+}
