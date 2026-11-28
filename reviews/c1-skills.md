@@ -73,7 +73,7 @@ I like the direction the grading has taken, especially how q2 and q4 now referen
 
 **Live tries:**
 
-TODO
+I reviewed a short live demonstration where the learner confused the context window with memory across sessions. I liked how the tutor used a Python analogy and built off the learner's partially incorrect response. It acknowledged what the learner got right, corrected the misconception and then let the learner work out what that meant for the next booking request. This is closer to the back and forth interaction I wanted in Round 1, though this was an agent-generated demonstration and only one interaction.
 
 ### Lesson
 
