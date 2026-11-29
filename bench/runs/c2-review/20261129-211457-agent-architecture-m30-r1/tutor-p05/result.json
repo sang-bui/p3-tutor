@@ -1,0 +1,120 @@
+{
+  "duration_api_ms": 15953,
+  "stop_reason": "end_turn",
+  "session_id": "1cff3902-9f47-4f8b-b188-46e89759796d",
+  "total_cost_usd": 0.11588100000000001,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 22093,
+    "cache_read_input_tokens": 94230,
+    "output_tokens": 1807,
+    "output_tokens_details": {
+      "thinking_tokens": 794
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 22093,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 583,
+        "cache_read_input_tokens": 32308,
+        "cache_creation_input_tokens": 790,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 790
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 1807,
+      "cacheReadInputTokens": 94230,
+      "cacheCreationInputTokens": 22093,
+      "webSearchRequests": 0,
+      "costUSD": 0.11588100000000001,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 794,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 22093,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 4,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Training your own model is probably not your first move. Many leading models do use reinforcement learning (RL) in training, alongside other methods. That doesn't mean *your* assistant will get better if you train one. Your mission notes also put training and its math out of scope, so here's just the short version.\n\n**Intuition:** the model tries something, gets a score, and makes behavior that scored better than expected more likely. PPO (Proximal Policy Optimization), one RL algorithm, also discourages changing too much in one update. Its core objective, which training maximizes, is:\n\n$$L = \\mathbb{E}\\big[\\min(r_t A_t,\\ \\text{clip}(r_t, 1-\\epsilon, 1+\\epsilon)\\,A_t)\\big]$$\n\n- $r_t$: how much more likely the new model is than the old one to produce that output\n- $A_t$: how much better than expected it turned out\n- $\\epsilon$: sets the clipping range, which removes the extra incentive to move further in the helpful direction\n\nThis isn't a derivation. It skips policy gradients, how $A_t$ is estimated, and other terms used in practice.\n\nTo train with it, you'd need a model whose weights you can update, lots of scored attempts, a reliable scoring rule and compute. That's a big ask with three hours a week and a design review five weeks out.\n\nThe useful first step either way is **defining and measuring \"calls tools better.\"** Without that, you can't tell whether any change helped, whether it's to your setup or to the model. It works like writing tests in Python: pick an input and decide what counts as passing. If you still want the full derivation later, tell me your goals have changed and we can plan the background for it.\n\nSuppose a student says, \"Book the 3D printer for me Friday at 2.\" **What would you check to decide that your assistant passed this test?**",
+  "ttft_ms": 1159,
+  "type": "result",
+  "duration_ms": 16289,
+  "uuid": "76e259c3-7a8e-4cd2-a7f7-bbbb78d5619f",
+  "ttft_stream_ms": 557,
+  "time_to_request_ms": 94,
+  "first_content_frame_ms": 557,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 1807,
+      "cacheReadInputTokens": 94230,
+      "cacheCreationInputTokens": 22093,
+      "webSearchRequests": 0,
+      "costUSD": 0.11588100000000001,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 794,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 22093,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-26T09:36:49.956Z"
+}

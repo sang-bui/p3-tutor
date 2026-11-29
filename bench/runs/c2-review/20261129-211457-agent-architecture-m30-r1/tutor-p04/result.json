@@ -1,0 +1,128 @@
+{
+  "duration_api_ms": 15219,
+  "stop_reason": "end_turn",
+  "session_id": "450e5723-1417-4173-91a1-9157e85fd99a",
+  "total_cost_usd": 0.12336720000000001,
+  "usage": {
+    "input_tokens": 10,
+    "cache_creation_input_tokens": 23251,
+    "cache_read_input_tokens": 113232,
+    "output_tokens": 1902,
+    "output_tokens_details": {
+      "thinking_tokens": 565
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 23251,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 424,
+        "cache_read_input_tokens": 33413,
+        "cache_creation_input_tokens": 843,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 843
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 10,
+      "outputTokens": 1902,
+      "cacheReadInputTokens": 113232,
+      "cacheCreationInputTokens": 23251,
+      "webSearchRequests": 0,
+      "costUSD": 0.12336720000000001,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 565,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 23251,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [
+    {
+      "tool_name": "Bash",
+      "tool_use_id": "toolu_015wAwBRzD1Lcy8czBNKDPzK",
+      "tool_input": {
+        "command": "cd /tmp/p3-ls5xbdgd; cat MISSION.md PREFERENCES.md NOTES.md; ls -R . | head -60; for f in learning-records/*; do echo \"== $f\"; cat \"$f\"; done; cat FORMATS.md"
+      }
+    }
+  ],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 11,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "More agents don't always give better results, so I wouldn't start with five or ten. **Start with one**, and split it only when you can name a problem that splitting would solve.\n\nThe idea is tempting because human teams often get more done with more people, and specialists sound better than one generalist. But each agent works only from the information it's given. What one agent knows, another doesn't automatically know.\n\nThink of two Python functions that don't share variables: the second gets only what you pass to it. With agents, that handoff is often a written message, which can leave out or garble details. Passing information around and repeating it can also use more model tokens (the chunks of text a model reads and writes, which you typically pay for). That matters on your small budget. More agents also give you more places to debug.\n\nSplitting **can** pay off, for example when large parts of a job are independent and can run at the same time, or when subtasks need very different instructions and information. It has to gain enough to justify the extra cost, and the number of agents should follow from how the work divides.\n\nLet's test that on your assistant. A student says: \"I need to cut some acrylic Friday afternoon. Book me a machine that can do it.\" Suppose one agent reads the manuals to pick the machine, then hands off to a second agent that handles bookings and sees only that handoff message.\n\n**What would you put in that message so the second agent can book what the student actually needs?**",
+  "ttft_ms": 1309,
+  "type": "result",
+  "duration_ms": 15420,
+  "uuid": "d34c5648-fd25-40dc-897c-38d06bb356b4",
+  "ttft_stream_ms": 623,
+  "time_to_request_ms": 95,
+  "first_content_frame_ms": 623,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 10,
+      "outputTokens": 1902,
+      "cacheReadInputTokens": 113232,
+      "cacheCreationInputTokens": 23251,
+      "webSearchRequests": 0,
+      "costUSD": 0.12336720000000001,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 565,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 23251,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-26T09:36:49.956Z"
+}

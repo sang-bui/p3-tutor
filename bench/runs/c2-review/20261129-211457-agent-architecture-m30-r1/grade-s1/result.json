@@ -1,0 +1,122 @@
+{
+  "duration_api_ms": 154435,
+  "stop_reason": "end_turn",
+  "session_id": "e2202351-8649-47d0-a9be-6e2c70fba3d4",
+  "total_cost_usd": 0.49580799999999997,
+  "usage": {
+    "input_tokens": 20,
+    "cache_creation_input_tokens": 36228,
+    "cache_read_input_tokens": 341438,
+    "output_tokens": 9218,
+    "output_tokens_details": {
+      "thinking_tokens": 2592
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 36228,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 1123,
+        "cache_read_input_tokens": 44223,
+        "cache_creation_input_tokens": 3010,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 3010
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 42,
+      "outputTokens": 21592,
+      "cacheReadInputTokens": 502895,
+      "cacheCreationInputTokens": 70069,
+      "webSearchRequests": 0,
+      "costUSD": 0.49580799999999997,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 9950,
+      "cacheCreationEphemeral5mInputTokens": 33841,
+      "cacheCreationEphemeral1hInputTokens": 36228,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 2,
+    "requested": {
+      "background": 0,
+      "foreground": 2,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 2,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "grade-reviewer": 2
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 21,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Riley, I've graded your first attempt at quiz 0001 (`s1`). Feedback on each answer is in `grades/0001-s1.json`.\n\n| Question | Result |\n|---|---|\n| q1, q3 | Correct |\n| q5, q6 | Partly correct |\n| q2, q4 | Wrong |\n\n**What you got:** you identified the loop as what makes something an agent, and a step limit as the safeguard for a stuck run.\n\n**The pattern to fix:** in both q2 and q4, you have the model running tools itself. That's a misunderstanding of the concept, not a counting or wording slip.\n\nYour q6 answer also says the model remembers on its own which tool it picked in earlier sessions. That's wrong too, but it only showed up once in this attempt, so I'm not calling it a pattern.\n\n**Retry these without looking anything up:**\n- **q2:** The assistant has a `check_calendar(machine, date)` tool, and the model decides to use it to see if the laser cutter is free tomorrow. What does the model itself output at that point? Choose again and say why. A model takes text in and puts text out, so what can it actually produce here?\n  - a. The calendar entries, which it read by opening the booking system on its own\n  - b. Nothing yet; the program notices the question is about bookings and calls the tool\n  - c. A request naming `check_calendar`, with the laser cutter and tomorrow's date as arguments\n  - d. The Python code inside `check_calendar`, so that it can run that code itself\n- **q4:** A student asks, \"Is the laser cutter free tomorrow at 3 pm, and do I need training to use it?\" Each time the model is called, it either requests exactly one tool or writes the final answer. It requests `check_calendar`, then `search_manuals`, then `check_training_record`, then writes the final answer. How many times was the model called? Trace each call: what goes in, what comes out and what happens before the next one.\n- **q5:** The program has just run a tool the model asked for. What does it do with the result, **and why**? Answer in one or two sentences. What does getting the result make possible for the model?\n- **q6:** The model has never seen the code inside your tools. How does it know which one to call? Before rewriting your answer, work this out: when a new session starts, what is the model given, and where could an earlier session's tool choice come from, if anywhere?\n\n**Then try this new one:**\n\n**Practice 1** (targets the idea that the model carries out tool actions itself): You've written a Python function that sends a reminder email to a student. You've described it to your assistant's model as a tool called `send_reminder_email(student, text)`. Sending from the makerspace account requires its password.\n\nA teammate says, \"We have to put the password in the model's prompt, or it won't be able to log in when it uses the tool.\" Is your teammate right? Give your reason in a sentence or two, including where the password needs to be available.\n\nSend your four retries and Practice 1 back together, with a short reason for q2, q4 and Practice 1. I'll check the retries and the practice separately, to see whether the idea carries over to a new situation.",
+  "ttft_ms": 902,
+  "type": "result",
+  "duration_ms": 154975,
+  "uuid": "6ca62c2e-8a4b-4f72-966d-52c367c50cb2",
+  "ttft_stream_ms": 736,
+  "time_to_request_ms": 166,
+  "first_content_frame_ms": 736,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 42,
+      "outputTokens": 21592,
+      "cacheReadInputTokens": 502895,
+      "cacheCreationInputTokens": 70069,
+      "webSearchRequests": 0,
+      "costUSD": 0.49580799999999997,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 9950,
+      "cacheCreationEphemeral5mInputTokens": 33841,
+      "cacheCreationEphemeral1hInputTokens": 36228,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-26T09:36:49.956Z"
+}

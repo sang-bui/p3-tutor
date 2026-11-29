@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s1",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct: the loop is what makes it an agent. A longer prompt or a bigger model changes what goes into a call or what one call can handle, but neither one by itself creates that repeating structure."
+    },
+    {
+      "id": "q2",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "Not right: you chose that the model opens the booking system on its own and outputs the entries. This is a concept error that q2 shares with q4: in both, you have the model itself carrying out the tool's work. Retry it, starting from what you've already shown you know, that a model takes text in and puts text out: at the moment it decides it needs the calendar, what can it actually produce?"
+    },
+    {
+      "id": "q3",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct: a step limit ends a run that is going nowhere and reports what happened. The key insight is that this safeguard works even if the model never realizes it is stuck."
+    },
+    {
+      "id": "q4",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "The count of 1 is wrong, and your explanation shows why: \"it runs the 3 tools itself\" is the same wrong belief as in q2, that the model carries out tool actions itself. That is a misunderstanding of the concept, not an arithmetic slip. Retry it by tracing the run one model call at a time: what goes into each call, what comes out of it, what happens before the next one, and how many calls are there by the end?"
+    },
+    {
+      "id": "q5",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "\"Sends it back to the model\" is right for what the program does with the result. The question also asked why, and you didn't answer that, so this is an incomplete answer and I can't tell from it whether you know the reason. Retry with both parts: what does getting the result make it possible for the model to do?"
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": "M3",
+      "feedback": "Your first sentence is right: the model gets a list of tools with names and descriptions of what they do, and picks the one that fits the request. The added claim that it remembers on its own which tool it picked in earlier sessions is wrong, and it's a concept error rather than a wording slip. Before you rewrite your explanation, work this out: when a new session starts, what is the model actually given, and where, if anywhere, would an earlier session's tool choice come from?"
+    }
+  ],
+  "summary": "You got q1 and q3 right: you picked out the loop as what defines an agent and a step limit as the safeguard for a stuck run. You also have the main idea of how a tool gets chosen (q6) and where a result goes (q5). The pattern to fix is in q2 and q4: both have the model itself reaching out and running tools. Separately, q6 adds a claim of automatic memory between sessions; it showed up once, so I'm not calling it a pattern. First retry q2, q4, q5 and q6 without looking anything up. Then try this, and send both back together.\n\nPractice 1 (targets the idea that the model carries out tool actions itself): You've written a Python function that sends a reminder email to a student, and you've described it to your assistant's model as a tool called send_reminder_email(student, text). Sending from the makerspace account requires its password. A teammate says, \"We have to put the password in the model's prompt, or it won't be able to log in when it uses the tool.\" Is your teammate right? Give your reason in a sentence or two, including where the password needs to be available."
+}

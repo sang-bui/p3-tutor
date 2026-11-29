@@ -1,0 +1,46 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "d",
+      "rationale": "In d the model chooses the next action, to search or to reply, and chooses again after seeing the result; the code's limit bounds that choice without removing it from the earlier calls. In b and c, model output affects the path only through a route or a repeat rule that the code fixed in advance: a label picks a prewritten series, and a check result controls a prewritten draft-and-check round. In a, the calls and their order are fixed. Picking a treats many model calls as making an agent. Picking b treats any model output that affects the path as handing over control. Picking c treats any loop as an agent."
+    },
+    {
+      "id": "q2",
+      "answer": "Add a Python step that runs search_manuals on the student's question before the model call and puts the results in that call's input; now the code makes the lookup happen and the model gets the manual text, whereas before no step fetched it and the model had no tools to do so.",
+      "accepted": [
+        "Have the code always call search_manuals with the question and pass what it finds to the model with the calendar result, because the old fixed steps never fetched the manual and the model can only use what it is given.",
+        "Add a model call that labels whether the question needs the manual, have Python run search_manuals when the label says so, and pass the results to the reply call; the old path had no step that put manual text in the model's input."
+      ],
+      "rationale": "Full credit needs (1) a change in which Python runs search_manuals at a point the code fixes (always, or on a branch the code wrote, which may use keywords or a model's label) and gives the result to the model call that writes the reply, and (2) a reason: the new step puts manual text in the model's input, or the old design had no way to fetch it (no such step in the code, or no tools for the model); any one of these explanations is enough. A change with no reason is partial, as is running the search without saying or implying that its result reaches the model. Giving the model search_manuals as a tool and letting it decide whether or when to search is wrong here, since Python would no longer decide every step. Only telling the model to look in the manual is wrong; expecting it to open the manual itself shows M4."
+    },
+    {
+      "id": "q3",
+      "answer": "b",
+      "rationale": "Only b tests the actual condition, this student's training for this machine, in code that runs on every booking request. Better instructions (a) make the right order more likely but cannot guarantee it. c is enforced by code but checks the wrong thing: that a check was requested, not what it returned or whose record and which machine it covered, so an untrained student could still be booked. d is another model judgment, which can approve a bad request. Picking a or d expects a guarantee from a model's behaviour; picking c assumes that forcing the order of steps also enforces the rule."
+    },
+    {
+      "id": "q4",
+      "answer": 7,
+      "tolerance": 0.005,
+      "rationale": "Design A: 800 x (3 + 1) + 200 x (5 + 1) = 3200 + 1200 = 4400 calls. Design B: routine requests take 1 sorting call + 1 writing call, 800 x 2 = 1600; unusual ones take 1 sorting call + 6 agent calls, 200 x 7 = 1400; total 3000. Saving: 1400 calls x $0.005 = $7.00. $8.00 comes from leaving the sorting call out for unusual requests. $12.00 comes from leaving out every sorting call."
+    },
+    {
+      "id": "q5",
+      "answer": "A fixed workflow for cancellations, because despite different wording and outcomes they follow the same steps and one rule that can be coded in advance; an agent for failed prints, because each finding determines the next check in sequences that cannot be listed in advance, so the model must choose as it goes.",
+      "accepted": [
+        "Workflow for cancelling, since every case is find, check the 24-hour rule, cancel or refuse, and tell, which code can lay out; agent for print help, since the path depends on what turns up and new paths keep appearing."
+      ],
+      "rationale": "Full credit needs both choices and, for each, the reason in terms of whether the steps can be laid out in advance (stating the contrast once covers both). The different wording and the allow-or-refuse branch in cancellations do not call for an agent; saying they do is wrong for that half. A reason such as 'print help is harder', 'longer' or 'uses more steps' without the point that its path can't be known in advance is partial. Both choices with no reason, or only one choice correctly justified, is partial. Adding that the workflow is cheaper or more predictable is fine but not required."
+    },
+    {
+      "id": "q6",
+      "answer": "The fixed workflow: it is cheaper (2 calls instead of 5) and its booking steps are set in code so they can be shown at the review, and the agent's extra 3 correct requests don't outweigh that because the workflow passes those cases to staff, who can easily manage them.",
+      "accepted": [
+        "Workflow, because it fits the small budget and we can show exactly which steps run; its 3 misses are not wrong bookings but handoffs that staff say they can handle."
+      ],
+      "rationale": "Full credit needs the workflow; at least one benefit tied to the facts (fewer model calls and so lower cost, or a path fixed in code that can be shown at the review); and why 97 against 100 does not change the choice: the other 3 are recognized and handed to staff, which is manageable. The workflow with a benefit but nothing about the 3 cases is partial, as is the workflow with no reason. Choosing the agent for its higher score is wrong: it treats handling more cases unaided as decisive and ignores the cost, the review requirement and the safe handoff. Claiming that the workflow is more accurate, or that a workflow is always better than an agent, is an incorrect added claim and makes an otherwise full answer partial."
+    }
+  ]
+}

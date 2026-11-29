@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s2",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct. The thing to hold on to is that an agent differs in how the system is structured: there is a cycle in which each result can shape the next action. A longer prompt, a bigger context window or saved memory doesn't create that cycle on its own."
+    },
+    {
+      "id": "q2",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct. Before you retry q4, reread the option you picked here and ask yourself whether your q4 explanation agrees with it."
+    },
+    {
+      "id": "q3",
+      "verdict": "wrong",
+      "misconception": "M6",
+      "feedback": "Not right: you chose to change nothing and expect the agent to fix the bug eventually. It is making the same edit and getting the same failure, and all 40 steps are already in its context, so nothing shown suggests that more of the same will help, while every extra step is another model call you pay for. This is a conceptual gap about how a run should end. Retry it: if the model keeps asking for another action, what in your design decides whether it gets another turn?"
+    },
+    {
+      "id": "q4",
+      "verdict": "partial",
+      "misconception": "M4",
+      "feedback": "Your count of 4 is right, including the separate call for the final answer. Your reason is wrong where it says the model runs each tool itself, one per call; that is a misunderstanding of the concept, not a wording slip, and it matters when you decide which part of your assistant touches the booking system. Retry the explanation: walk through what happens from the moment one model call ends until the next begins, saying who does each thing."
+    },
+    {
+      "id": "q5",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct, and you gave both halves: the result goes back in as input, and the reason is so the model can work out what to do next. The group-chat picture is useful as long as you remember that what the model can use on its next turn is what has been put in front of it. One small addition: that next turn can also be the one where it writes the final answer."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "The name is a real clue, so you have part of it, but a name alone can be ambiguous or even misleading, which makes this answer incomplete. Retry it: suppose two of your tools were called check_machine and machine_status. What would the model have to go on to choose between them, and how would it have got that?"
+    }
+  ],
+  "summary": "You have the shape of the agent loop: q1, q2 and q5 are right, and so is your count in q4. Nothing recurs here: there are no earlier grades showing either mistake, and the two misconceptions in this attempt each show up once. They concern what to do when a run isn't making progress (q3) and who runs a tool (q4). Work on the second one first, because it affects how you design every tool, and your q4 explanation doesn't fit with your choice in q2. q6 is incomplete rather than a known misconception. First retry q3, the explanation in q4, and q6. Then try this.\n\nPractice 1 (targets the misunderstanding in q4 about who runs a tool): You are testing a new assistant that has a tool read_inventory(material), which looks up filament stock in a spreadsheet. You ask it how much PLA is left, and the model decides it needs the tool. Your test script calls the model once, prints the model's reply and then exits; it does nothing else. By that point, has the spreadsheet been opened, and what can the printout tell you about the PLA stock? Explain why in a sentence or two.\n\nSend your three retries and Practice 1 back together."
+}

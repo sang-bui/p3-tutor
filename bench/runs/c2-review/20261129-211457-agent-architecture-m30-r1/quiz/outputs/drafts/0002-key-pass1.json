@@ -1,0 +1,43 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "d",
+      "rationale": "Only in d does the model's output decide what happens next: whether to search again or to reply. The limit of two searches bounds the loop but does not take that choice away. In a, b and c, Python's code fixes the path. Picking a treats many model calls as making an agent. Picking b treats any model output that affects the path as handing over control, although the code wrote both paths and the choice between them is one fixed branch point. Picking c treats any loop as an agent, although Python decides what runs in each round and when to repeat."
+    },
+    {
+      "id": "q2",
+      "answer": "No: the Python code fixes the steps, which include no manual search, and the model call has no tools, so it cannot make a lookup happen.",
+      "accepted": [
+        "No, because the code decides what runs and it only checks the calendar before one model call with no tools, so nothing can search the manual."
+      ],
+      "rationale": "Full credit needs 'no' and the reason that the path is fixed in code with no manual-search step, and the model has no way to add one (no tools, or it does not control the next step). 'No, the manual is not in its input' alone is partial: it does not say why nothing can fetch it. Saying the model could still answer from training data does not count as a lookup; it is fine as an added remark if the answer says no lookup happens. Saying the model will decide to search, or can open the manual itself, is wrong (the latter shows M4).",
+      "_note": ""
+    },
+    {
+      "id": "q3",
+      "answer": "b",
+      "rationale": "Only a check run by code on every booking is enforced regardless of what the model outputs: the code owns that step. Better instructions (a) or a better tool description (c) make the right order more likely but leave the choice to the model. A second model (d) is also a model judgment that can be wrong. Choosing a, c or d treats a model's behaviour as something that can be guaranteed by asking or reviewing."
+    },
+    {
+      "id": "q4",
+      "answer": 7,
+      "tolerance": 0.005,
+      "rationale": "Design A: 800 x (3 + 1) + 200 x (5 + 1) = 3200 + 1200 = 4400 calls. Design B: routine requests take 1 sorting call + 1 writing call, 800 x 2 = 1600; unusual ones take 1 sorting call + 6 agent calls, 200 x 7 = 1400; total 3000. Saving: 1400 calls x $0.005 = $7.00. $8.00 comes from leaving the sorting call out for unusual requests (1400 becomes 1200). $12.00 comes from leaving out every sorting call. Counting agent calls as one per request, as if the model ran the tools itself, shows M4."
+    },
+    {
+      "id": "q5",
+      "answer": "Cancelling should be a workflow and print help an agent, because cancelling's steps are known in advance, while print help's next step depends on what is found along the way and cannot all be written into code.",
+      "accepted": [
+        "Workflow for cancelling since its path is fixed and can be coded ahead of time; agent for 3D print help since the path can't be predicted, so the model has to choose each next step."
+      ],
+      "rationale": "Full credit needs both assignments and the deciding difference: whether the steps can be laid out in advance. Mentioning that the workflow is also cheaper or more predictable is good but not required. 'Cancelling has an if in it' does not make it an agent. A reason such as 'print help is harder' or 'uses more tools' without predictability of the steps is partial. Both assignments with no reason is partial."
+    },
+    {
+      "id": "q6",
+      "answer": "c",
+      "rationale": "What matters is whether the steps vary, not whether the wording does. A model call can handle the varied wording inside one step while Python keeps control of the order. Picking a confuses varied input with a varied path. Picking b assumes that using a model to read text hands it control of the flow. Picking d reaches the right side for a wrong reason: a workflow cannot handle everything an agent can, and keyword matching copes badly with varied wording."
+    }
+  ]
+}

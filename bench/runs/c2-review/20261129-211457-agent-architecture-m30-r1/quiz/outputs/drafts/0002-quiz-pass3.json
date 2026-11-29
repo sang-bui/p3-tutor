@@ -1,0 +1,56 @@
+{
+  "id": "0002",
+  "objective": "O4",
+  "title": "Workflows and agents: choosing a design",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Your team sketches four designs for answering questions at the makerspace. Which one is an agent?",
+      "options": [
+        {"id": "a", "text": "Python sends the question to three model calls at once, one per machine manual, then has a fourth call combine their three replies"},
+        {"id": "b", "text": "A model call labels the question \"manual\" or \"booking\", then a Python if-statement runs the fixed series of steps written for that label"},
+        {"id": "c", "text": "One model call drafts a reply and another checks it, and Python repeats this pair until the check passes or three drafts have been made"},
+        {"id": "d", "text": "Each model call asks for a manual search or replies; Python returns search results to a new call, which after two searches must reply"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "short",
+      "objective": "O4",
+      "stem": "In one design, a student picks a machine and a date from menus and types a question. Python always runs check_calendar on those picks, then makes one model call, with no tools, that gets the question and the calendar result and writes the reply. Students also ask things like \"What does the manual say about cutting acrylic?\", and your team has a working search_manuals function. In one or two sentences, how would you change the design so that replies can use the manual while it stays a fixed workflow, and what makes your changed design still a fixed workflow?"
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Your assistant is an agent with the tools check_training_record and book_slot, and book_slot books whatever it is asked to. In 2 of 200 test runs, it booked a machine without checking the student's training. The rule is that a student without training for a machine must never get a booking for it. Which change guarantees this, assuming the training records are correct and each change works exactly as described?",
+      "options": [
+        {"id": "a", "text": "Rewrite the instructions so they put the training rule first, in capital letters, with two examples of the correct order of tool calls"},
+        {"id": "b", "text": "Have Python, on each book_slot request, look up that student's record for that machine and refuse to book if the training is missing"},
+        {"id": "c", "text": "Have Python, on each book_slot request, refuse to book unless check_training_record was requested at some earlier point in that run"},
+        {"id": "d", "text": "Have a second model call review each book_slot request along with the run so far, and block the booking if that call rejects it"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "numeric",
+      "objective": "O4",
+      "stem": "Your assistant gets 1,000 requests a month: 800 routine ones that need 3 tool runs each and 200 unusual ones that need 5 each. In Design A, every request goes through a loop in which each model call requests exactly one tool, until one more call writes the answer. Design B first uses one model call to sort each request: for a routine one, Python then runs the 3 tools and one further model call writes the answer; an unusual one goes through Design A's loop, which starts with its own first call. Assume every model call costs 0.5 cents and tool runs cost nothing. How many dollars a month does Design B save compared with Design A? Give your answer to the nearest cent.",
+      "unit": "dollars"
+    },
+    {
+      "id": "q5",
+      "type": "short",
+      "objective": "O4",
+      "stem": "Your team reviews the steps staff took in 200 past cancellations and 200 past failed 3D prints. The cancellations used exactly 2 step sequences. C1 (\"Please cancel my laser slot Friday\"): find the booking, see it is 30 hours away, cancel it, tell the student. C2 (\"ugh can't make the mill tmrw, drop me\"): find the booking, see it is 10 hours away, refuse under the 24-hour rule, tell the student. The failed prints used 140 different sequences, and 25 of the latest 40 prints used a sequence not seen in any earlier case. P1: ask about bed temperature, hear it was normal, ask for a photo, see an uneven first layer, look up bed leveling. P2: ask about the filament, hear it sat out for weeks, look up drying, hear it was already dried, check nozzle temperature. In both examples, each result led staff to the next step. Assume future cases of both kinds will be like these. For each of the two kinds of request, would you build a fixed workflow or an agent, and why? Answer in one or two sentences."
+    },
+    {
+      "id": "q6",
+      "type": "short",
+      "objective": "O4",
+      "stem": "Your team has built the booking feature two ways and run both on the same 100 typical requests. The agent handled all 100 correctly, using 5 model calls per request on average, and its order of tool calls sometimes differed between near-identical requests. The fixed workflow used 2 model calls per request, handled 97 correctly, and recognized the other 3 as outside its steps and passed them to staff. Expect 300 requests a month with the same mix; your budget is 2,000 model calls a month, staff can take 20 handoffs a month, and before launch you must show the design reviewers the exact steps every booking will go through. Which version would you choose, and why? Answer in one or two sentences, including why the agent's higher score does or does not change your choice."
+    }
+  ]
+}

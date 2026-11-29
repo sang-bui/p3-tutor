@@ -1,0 +1,62 @@
+{
+  "id": "0002",
+  "objective": "O4",
+  "title": "Workflows or agents: who decides the next step?",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Your team sketches four designs for answering questions at the makerspace. Which one is an agent?",
+      "options": [
+        {"id": "a", "text": "Python sends the question to three model calls at once, one per machine manual, then has a fourth call combine their three replies"},
+        {"id": "b", "text": "A model call labels the question \"manual\" or \"booking\", then a Python if-statement runs the fixed series of steps written for that label"},
+        {"id": "c", "text": "One model call drafts a reply and another checks it, and Python repeats this pair until the check passes or three drafts have been made"},
+        {"id": "d", "text": "A model call either asks for a manual search or replies; Python runs any search, calls the model again with the result, and stops after two searches"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "short",
+      "objective": "O4",
+      "stem": "In one design, a student picks a machine and a date from menus and types a question. Python always runs check_calendar on those picks, then makes one model call, with no tools, that gets the question and the calendar result and writes the reply. A student asks, \"Is it free, and what does the manual say about cutting acrylic?\" The manual is not in the model's input. In one or two sentences, can this design look up the manual for the second part, and why or why not?"
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Your assistant is an agent with the tools check_training_record and book_slot, and book_slot books whatever it is asked to. In 2 of 200 test runs, it booked a machine without checking the student's training. The rule is that an untrained student must never get a booking. Which change guarantees this, assuming the training records are correct and the Python code has no bugs?",
+      "options": [
+        {"id": "a", "text": "Rewrite the instructions so they put the training rule first, in capital letters, with two examples of the correct order of tool calls"},
+        {"id": "b", "text": "Have the Python code for booking look up the student's training record itself and refuse to book when the training is missing"},
+        {"id": "c", "text": "Rewrite the description of book_slot to say that it may be requested only after check_training_record has shown the student is trained"},
+        {"id": "d", "text": "Add a second model call that reviews each booking request before it runs and rejects it if the training check seems to be missing"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "numeric",
+      "objective": "O4",
+      "stem": "Your assistant gets 1,000 requests a month: 800 routine ones that need 3 tool runs each and 200 unusual ones that need 5 each. An agent requests exactly one tool per model call and then writes its answer in one more call. Design A sends every request straight to the agent. Design B first uses one model call to sort each request: for a routine one, Python then runs the 3 tools and one further model call writes the answer; an unusual one goes to the agent, which starts with its own first call. Assume every model call costs 0.5 cents and tool runs cost nothing. How many dollars a month does Design B save compared with Design A? Give your answer to the nearest cent.",
+      "unit": "dollars"
+    },
+    {
+      "id": "q5",
+      "type": "short",
+      "objective": "O4",
+      "stem": "Your team is planning two features. Cancelling a booking always means finding the booking, checking the 24-hour notice rule, cancelling if the rule allows it, and telling the student the outcome. Helping with a failed 3D print means checking things in an order that depends on what each earlier check or student reply reveals, with too many possible paths to list in advance. Which feature should be a fixed workflow and which an agent, and what difference between them decides it? Answer in one or two sentences."
+    },
+    {
+      "id": "q6",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Every equipment request needs the same steps in the same order: check training, check the calendar, book if both pass, and reply. A teammate argues, \"Students word these requests in countless different ways, so we can't use a fixed workflow. It has to be an agent.\" Which response is soundest?",
+      "options": [
+        {"id": "a", "text": "Agreed, because each new wording is a new situation, so the order of the steps has to be decided by the model while the request is being handled"},
+        {"id": "b", "text": "Agreed, unless students fill in a fixed form, because once a model is needed to read free text, the model has to direct the steps that follow"},
+        {"id": "c", "text": "Disagree, because a model call can turn each message into a machine and a time, and Python can then run the same steps in the same order"},
+        {"id": "d", "text": "Disagree, because a fixed workflow can handle any request that an agent can handle, as long as Python searches each message for the right keywords"}
+      ]
+    }
+  ]
+}

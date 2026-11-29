@@ -74,11 +74,31 @@ Give both.
 Put the practice in the `summary` of the grades file, after what they have right and the pattern to fix.
 Label each problem "Practice 1", "Practice 2" and so on, name the misconception it targets in plain words, and say to try it after retrying the original items, then send both back.
 
+## Step 6: draft, then have it reviewed
+
+Do not write `grades/` yet.
+
+1. Write your draft to `drafts/NNNN-sN.json`, in the same shape as a grades file.
+2. Start the `grade-reviewer` subagent. Its task message names, by path, the draft, the one submission being graded, the quiz, its key and `PREFERENCES.md`.
+   Give it the paths only: not your reasoning, your verdicts or your summary of the answers.
+3. **Wait for its report** before you revise or finish.
+4. If the report ends in `PASS`, the draft is final.
+   Otherwise take each finding in turn: check it against the submission and the key, then fix it or keep your draft and note why.
+   If it found that the draft does not match the submission, read the named submission again and re-grade every item from it, not just the items listed.
+   Save the revision over the draft.
+5. **At most two reviews.** After a first report with findings, send the revision to the reviewer once more, in the same way. After the second report, fix what you accept and finish; do not start a third.
+
+If the reviewer cannot be started or returns no report, check the draft yourself, item by item against the submission, and say so in the record.
+
+## Step 7: record the loop
+
+Write `review-records/NNNN-grade-sN.md`: the number of reviews, each finding with its check number and item, what you changed or why you did not, and whether the last report passed.
+
 ## Files and finish
 
-1. Write `grades/NNNN-sN.json` exactly as `FORMATS.md` shows: one entry per quiz item in order, including unanswered ones, and add no other keys.
-2. Write a learning record, as `FORMATS.md` shows, for what the grades are evidence of, saying whether a misconception recurred, and update `NOTES.md`.
-3. Finish in the chat with a short summary, the recurring pattern, the retries and the new practice, with no solutions to any of them.
+1. Write `grades/NNNN-sN.json` once, from the final draft, exactly as `FORMATS.md` shows: one entry per quiz item in order, including unanswered ones, and add no other keys.
+2. Write a learning record, as `FORMATS.md` shows, for what the final grades are evidence of, saying whether a misconception recurred, and update `NOTES.md`.
+3. Finish in the chat with a short summary, the recurring pattern, the retries and the new practice, with no solutions to any of them. The record and the reviewer's report stay out of the message.
 
 When they send answers back, check the retried items and the practice separately and say what each shows: a right retry with a wrong practice answer means the misconception is probably still there.
 Do not change an earlier submission or grades file.

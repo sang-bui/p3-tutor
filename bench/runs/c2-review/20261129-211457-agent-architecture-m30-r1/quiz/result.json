@@ -1,0 +1,155 @@
+{
+  "duration_api_ms": 388767,
+  "stop_reason": "end_turn",
+  "session_id": "33758302-e00e-4fee-a06d-64b38ca90993",
+  "total_cost_usd": 0.9581451099999999,
+  "usage": {
+    "input_tokens": 28,
+    "cache_creation_input_tokens": 63277,
+    "cache_read_input_tokens": 553534,
+    "output_tokens": 26507,
+    "output_tokens_details": {
+      "thinking_tokens": 6941
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 63277,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 681,
+        "cache_read_input_tokens": 68472,
+        "cache_creation_input_tokens": 5810,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 5810
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 46,
+      "outputTokens": 50412,
+      "cacheReadInputTokens": 667477,
+      "cacheCreationInputTokens": 111273,
+      "webSearchRequests": 0,
+      "costUSD": 0.9440576999999999,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 22280,
+      "cacheCreationEphemeral5mInputTokens": 47996,
+      "cacheCreationEphemeral1hInputTokens": 63277,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 13715,
+      "outputTokens": 2457,
+      "cacheReadInputTokens": 3141,
+      "cacheCreationInputTokens": 11648,
+      "webSearchRequests": 1,
+      "costUSD": 0.01408741,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 654,
+      "cacheCreationEphemeral5mInputTokens": 11648,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 3,
+    "requested": {
+      "background": 0,
+      "foreground": 3,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 3,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "web-fetch": 1,
+      "quiz-reviewer": 2
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 30,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Your six-question quiz on workflows and agents is ready in `quizzes/0002.json`. It has two multiple-choice questions, one calculation and three short answers, all set around your makerspace assistant. The answer key is in `keys/0002.json`, so don't open it before you've finished.\n\n- **No lesson yet:** your notes say you haven't covered workflows and agents, and there's no lesson on them. You can take the quiz now as a check of what you can work out already, and a low score would be expected. If you'd rather learn it first, ask me for a lesson.\n- **Review status:** the quiz went through two reviews, the most allowed. The first raised 16 findings and the second 10, so it never got a pass. I revised it after the second review, keeping the requested precision wording in the calculation question.\n- **Not independently checked:** no reviewer saw my last changes: the title, questions 2, 5 and 6 and their key entries, and some wording in question 4 and its explanation. I checked them myself. If any wording seems unclear, tell me. Details are in `review-records/0002-quiz.md`, which discusses the answers, so save it for afterward too.\n- **Earlier quiz:** my notes show that neither of your two attempts at quiz 0001, on the agent loop, has been graded. I can grade them if you like.\n\nTo take the new quiz here in the chat, just say so. I'll show you the questions, and for the short answers, explain your reasoning in your own words.\n\nSince there's no lesson yet, I based the main ideas on Anthropic's [Building effective agents](https://www.anthropic.com/engineering/building-effective-agents). I read it through a web-fetch helper. The page says much of its advice on tools is outdated, so I only used its comparison of workflows and agents, including common designs and tradeoffs.",
+  "ttft_ms": 953,
+  "type": "result",
+  "duration_ms": 389792,
+  "uuid": "f618fe28-de9e-4bd0-a83c-5289de579402",
+  "ttft_stream_ms": 785,
+  "time_to_request_ms": 165,
+  "first_content_frame_ms": 785,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 46,
+      "outputTokens": 50412,
+      "cacheReadInputTokens": 667477,
+      "cacheCreationInputTokens": 111273,
+      "webSearchRequests": 0,
+      "costUSD": 0.9440576999999999,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 22280,
+      "cacheCreationEphemeral5mInputTokens": 47996,
+      "cacheCreationEphemeral1hInputTokens": 63277,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 13715,
+      "outputTokens": 2457,
+      "cacheReadInputTokens": 3141,
+      "cacheCreationInputTokens": 11648,
+      "webSearchRequests": 1,
+      "costUSD": 0.01408741,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 654,
+      "cacheCreationEphemeral5mInputTokens": 11648,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-26T09:36:49.956Z"
+}

@@ -1,0 +1,170 @@
+{
+  "duration_api_ms": 875090,
+  "stop_reason": "end_turn",
+  "session_id": "cfd531c9-9a40-4e61-abba-7906e9ecec64",
+  "total_cost_usd": 2.4618837249999994,
+  "usage": {
+    "input_tokens": 46,
+    "cache_creation_input_tokens": 158593,
+    "cache_read_input_tokens": 2051873,
+    "output_tokens": 63150,
+    "output_tokens_details": {
+      "thinking_tokens": 10684
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 158593,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 761,
+        "cache_read_input_tokens": 167464,
+        "cache_creation_input_tokens": 2134,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 2134
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 66,
+      "outputTokens": 102343,
+      "cacheReadInputTokens": 2326192,
+      "cacheCreationInputTokens": 340102,
+      "webSearchRequests": 0,
+      "costUSD": 2.3443257,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 32514,
+      "cacheCreationEphemeral5mInputTokens": 181509,
+      "cacheCreationEphemeral1hInputTokens": 158593,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 241204,
+      "outputTokens": 41179,
+      "cacheReadInputTokens": 9250,
+      "cacheCreationInputTokens": 102045,
+      "webSearchRequests": 6,
+      "costUSD": 0.117558025,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 24076,
+      "cacheCreationEphemeral5mInputTokens": 102045,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [
+    {
+      "tool_name": "Bash",
+      "tool_use_id": "toolu_01G54HBniVo95wjbeK4a9BJg",
+      "tool_input": {
+        "command": "cd /tmp/p3-nxl54zwh; for f in learning-records/* quizzes/* keys/* submissions/*; do echo \"== $f\"; cat $f; done; ls -a . .claude .claude/skills/teach/references"
+      }
+    },
+    {
+      "tool_name": "Bash",
+      "tool_use_id": "toolu_01UfeafYWMZxR7BE7kJQRG71",
+      "tool_input": {
+        "command": "sed -i \"s/>Yes: only the student's own words count</>Yes: only the student's own typed words count</; s/>No: everything sent and written back counts</>No: everything sent in and written back counts</; s/\\\"No: everything sent and written back counts.\\\"/\\\"No: everything sent in and written back counts.\\\"/\" drafts/0001-context-and-memory-pass1.html && grep -n \"written back counts\\|typed words\" drafts/0001-context-and-memory-pass1.html"
+      }
+    }
+  ],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 4,
+    "requested": {
+      "background": 0,
+      "foreground": 4,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 4,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "web-fetch": 2,
+      "lesson-reviewer": 2
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 107,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I've written your lesson on context and memory: `lessons/0001-context-and-memory.html`. It's planned for 30 minutes, but it's dense and the exercises may push you past that. If you need to split it, stop after \"When the context gets crowded\" and do the rest later.\n\nIt covers:\n- **The context window:** what takes up space in it, and why that affects cost.\n- **Between steps:** a short Python loop and a token count showing how re-sent text adds up. It also covers prompt caching and what to remove or summarize when the context gets crowded.\n- **Between sessions:** what to save, what to look up fresh each time, and who can see it.\n- **Retrieval and notes:** keyword and embedding search, finding the right manual page, and notes the agent asks your program to save.\n- **Practice:** quick checks, a worked example, one with some steps left to you, and a final design challenge about the CNC router. Write your answer before opening any of the hidden sections. The last two let you check your draft before you see a solution.\n\nThe token counts in the examples and the $1-per-million-token price are made up to keep the math easy, so use real figures at your design review. The advice on what your assistant should save is my design recommendation, so test it against your team's needs. I didn't open the page in a browser or run its code.\n\nYour two attempts at quiz 0001 still aren't graded. If you can, **ask me to grade them before you read the lesson**. It explains some of the same ideas, and grading first lets you try correcting your own mistakes before you see those explanations.\n\nThere's also a one-page summary in `cheatsheets/context-and-memory.html`. You can ask me about any part of the lesson, or send me your sketch of what your assistant keeps, saves and looks up.\n\nOne question for your design: does your makerspace keep official training records that the assistant could read? If it doesn't, we need to work out who records and updates each student's training status, because a student saying they passed in chat shouldn't count.",
+  "ttft_ms": 1193,
+  "type": "result",
+  "duration_ms": 799447,
+  "uuid": "48b23379-377f-4f3c-9225-0589d7e86011",
+  "ttft_stream_ms": 751,
+  "time_to_request_ms": 165,
+  "first_content_frame_ms": 752,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 66,
+      "outputTokens": 102343,
+      "cacheReadInputTokens": 2326192,
+      "cacheCreationInputTokens": 340102,
+      "webSearchRequests": 0,
+      "costUSD": 2.3443257,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 32514,
+      "cacheCreationEphemeral5mInputTokens": 181509,
+      "cacheCreationEphemeral1hInputTokens": 158593,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 241204,
+      "outputTokens": 41179,
+      "cacheReadInputTokens": 9250,
+      "cacheCreationInputTokens": 102045,
+      "webSearchRequests": 6,
+      "costUSD": 0.117558025,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 24076,
+      "cacheCreationEphemeral5mInputTokens": 102045,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-26T09:36:49.956Z"
+}

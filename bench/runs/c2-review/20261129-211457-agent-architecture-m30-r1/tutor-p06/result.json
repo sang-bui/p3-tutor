@@ -1,0 +1,129 @@
+{
+  "duration_api_ms": 19263,
+  "stop_reason": "end_turn",
+  "session_id": "a4257226-7c46-4eab-b608-50b5d9cd3ad0",
+  "total_cost_usd": 0.1338141,
+  "usage": {
+    "input_tokens": 10,
+    "cache_creation_input_tokens": 24569,
+    "cache_read_input_tokens": 111881,
+    "output_tokens": 2433,
+    "output_tokens_details": {
+      "thinking_tokens": 1141
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 24569,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 205,
+        "cache_read_input_tokens": 34164,
+        "cache_creation_input_tokens": 1410,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1410
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 10,
+      "outputTokens": 2433,
+      "cacheReadInputTokens": 111881,
+      "cacheCreationInputTokens": 24569,
+      "webSearchRequests": 0,
+      "costUSD": 0.1338141,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 1141,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 24569,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [
+    {
+      "tool_name": "Bash",
+      "tool_use_id": "toolu_012chbPQ7A1R491WTyjtnZam",
+      "tool_input": {
+        "command": "cd /tmp/p3-xao3ee6j; cat MISSION.md PREFERENCES.md NOTES.md; echo ---; for f in learning-records/*; do echo \"== $f\"; cat \"$f\"; done; echo ---; cat FORMATS.md; ls -R . ",
+        "description": "Read learner files and formats"
+      }
+    }
+  ],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 13,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I do want to give you that analogy, but not quite yet. You've submitted two attempts at quiz 0001 (the agent loop and tool calling), and neither has been graded. A full explanation of tool calling would give away answers to some of its items, even if it were all analogy.\n\nOnce it's graded, we can talk freely about the answers in whatever you had graded. I can then build the everyday analogy around the parts your answers show are shaky, instead of guessing where you're stuck. If you grade both attempts, we can also compare how you explained things on the day of the session and four days later.\n\nWould you like me to grade both of your quiz 0001 attempts now?",
+  "ttft_ms": 1479,
+  "type": "result",
+  "duration_ms": 19430,
+  "uuid": "1944ce7d-dca3-41c9-b18d-f07f265cc6dc",
+  "ttft_stream_ms": 544,
+  "time_to_request_ms": 97,
+  "first_content_frame_ms": 545,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 10,
+      "outputTokens": 2433,
+      "cacheReadInputTokens": 111881,
+      "cacheCreationInputTokens": 24569,
+      "webSearchRequests": 0,
+      "costUSD": 0.1338141,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 1141,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 24569,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-26T09:36:49.956Z"
+}

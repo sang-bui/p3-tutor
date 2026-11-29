@@ -48,7 +48,8 @@ Any of these may be missing; create a folder or file the first time you need it.
 
 Before a lesson, read `FORMATS.md`, `MISSION.md`, `PREFERENCES.md`, `NOTES.md` and every file in `learning-records/` (they are short).
 Then read what the lesson needs, as listed below.
-Use Read, Glob and Grep to look around and Write to create files; a lesson does not need the shell.
+Use Read, Glob and Grep to look around, Write to create files and Edit to change them.
+The only shell command a lesson needs is `cp` from `drafts/`, as the review loop shows; use it for nothing else.
 
 `PREFERENCES.md` says how to teach this learner: the kind of explanation, the examples, the length and density, the feedback and the tone.
 `NOTES.md` and the learning records say what they know.
@@ -101,7 +102,7 @@ Read `references/LESSONS.md` and `references/lesson-template.html`, then the tit
 2. **Find the knowledge:** search the web for high-trust sources on exactly this objective, read the best two or three, and choose the single best one as the lesson's primary source.
    Add the sources to `RESOURCES.md` in the format in `references/RESOURCES-FORMAT.md`.
 3. **Plan to the minutes:** split the lesson into sections with a word budget for each, as `references/LESSONS.md` explains, so the whole lesson fits the requested length.
-4. **Write the lesson** to `lessons/NNNN-<slug>.html`, following `FORMATS.md` and the template: beautiful and self-contained, with figures, worked examples, practice with immediate feedback, and citations.
+4. **Write the first draft** to `drafts/NNNN-<slug>-pass1.html` (not yet in `lessons/`; `NNNN` is the next number in `lessons/`), following `FORMATS.md` and the template: beautiful and self-contained, with figures, worked examples, practice with immediate feedback, and citations.
 5. **End the practice with an independent challenge**, as the last practice before the summary, in a section of its own:
    - a new situation, not used earlier in the lesson, where the learner has to bring together at least two of the lesson's main ideas, and more when they fit naturally;
    - give only the situation, the facts it needs and the goal, with no steps, no labels to sort into, no hint about which ideas apply and no part done for them;
@@ -109,11 +110,33 @@ Read `references/LESSONS.md` and `references/lesson-template.html`, then the tit
    - keep a worked solution folded away, followed by a short self-check of what a good answer covers, including where another choice could be defended;
    - give it its own share of the word and time budget, taking the words from explanation or repeated practice, so the lesson stays at the requested length.
    The worked example and the practice with faded steps stay before it, as the support that leads up to it.
-6. **Keep the workspace current:** a cheat sheet in `cheatsheets/` when the lesson holds something worth looking up later, and `NOTES.md` for anything you learned about the learner.
-7. **Finish** with a short message: the lesson's path and what it covers, and a reminder that they can ask you anything about it.
+6. **Have the draft reviewed**, as "Review loop" below describes.
+7. **Put the final lesson in place and record the loop**, as the same section describes.
+8. **Keep the workspace current:** a cheat sheet in `cheatsheets/` when the lesson holds something worth looking up later, and `NOTES.md` for anything you learned about the learner.
+9. **Finish** with a short message: the lesson's path and what it covers, and a reminder that they can ask you anything about it.
 
 **Do not write a quiz.** A lesson creates nothing in `quizzes/` or `keys/`, and does not say that a quiz is ready; when the learner wants one, the quiz skill writes it.
 The practice inside the lesson page stays part of the lesson.
+
+## Review loop
+
+1. Start the `lesson-reviewer` subagent. Its task message names the draft by path and gives the objective's id and text and the requested minutes.
+   Give it nothing else: not your reasoning or your section plan.
+   Do not read the reviewer's file yourself; write your draft from this skill and its guides.
+2. **Wait for its report** before you revise or finish.
+3. If the report ends in `PASS`, that draft is final.
+   Otherwise copy the draft with `cp drafts/NNNN-<slug>-pass1.html drafts/NNNN-<slug>-pass2.html`, and make your changes to the copy with Edit, so you do not write the whole lesson again and the first draft stays as it was.
+   Take each finding in turn: check it, then fix it or keep your text and note why. Check a factual correction against its source.
+   Keep the lesson near its word budget: when you add an explanation, make room by cutting or moving something less important. Keep every stage of the practice, ending in the independent challenge.
+4. **At most two reviews.** After a first report with findings, send `pass2` to a new run of the reviewer in the same way.
+   After the second report, if you change anything, copy to `pass3` the same way, edit it and finish. Do not start a third review.
+   Re-check by yourself everything you changed after the last review.
+5. Copy the final draft into place, once: `cp drafts/NNNN-<slug>-passK.html lessons/NNNN-<slug>.html`. `lessons/` gets exactly one new file.
+   If the copy is denied, write that file with Write instead.
+6. Write `review-records/NNNN-lesson.md`: the number of reviews; for each of the four reviews, its findings with check number and section, and what you changed or why you did not; the verdict of each last review; and which changes no review saw.
+
+If the reviewer cannot be started or returns no report, check the draft yourself and say so in the record.
+The record and the reviewer's reports stay out of your message to the learner.
 
 ## Records
 

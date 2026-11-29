@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cheat sheet: context and memory in an agent</title>
+  <style>
+    body { max-width: 44rem; margin: 0 auto; padding: 1.5rem 1rem; background: #fffdf8; color: #1f1d1a; font-family: Charter, Cambria, Georgia, serif; line-height: 1.5; }
+    h1 { font-size: 1.5rem; } h2 { font-size: 1.1rem; margin: 1.25rem 0 0.4rem; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+    th, td { text-align: left; vertical-align: top; padding: 0.35rem 0.5rem; border-bottom: 1px solid #d8d2c6; }
+    a { color: #9a4517; }
+    @media (prefers-color-scheme: dark) { body { background: #171614; color: #e9e5dc; } th, td { border-color: #36332e; } a { color: #eaa77a; } }
+    @media print { body { background: #fff; color: #000; font-size: 10.5pt; } }
+  </style>
+</head>
+<body>
+  <h1>Context and memory</h1>
+  <p>From <a href="../lessons/0001-context-and-memory.html">lesson 1</a>.</p>
+  <h2>Where information lives</h2>
+  <table>
+    <tr><th>Place</th><th>Holds</th><th>Model gets it when</th></tr>
+    <tr><td>Context window</td><td>System prompt, tool definitions, messages, tool results, room for the reply</td><td>It is in this call</td></tr>
+    <tr><td>Thread history (short-term)</td><td>One conversation's messages</td><td>The program sends it</td></tr>
+    <tr><td>Long-term notes</td><td>Chosen, dated facts with an owner</td><td>The program or a tool loads them</td></tr>
+    <tr><td>Manuals and records</td><td>Source documents; official, changing facts</td><td>Retrieved or looked up (or a small document sent whole)</td></tr>
+  </table>
+  <h2>Design questions</h2>
+  <ol>
+    <li>What must be in <em>this</em> call?</li>
+    <li>Does another system own this fact? Look it up.</li>
+    <li>No other source, and needed later? Save a short note, as soon as it is known.</li>
+    <li>Who may load it? Can the student see and delete it?</li>
+    <li>Too crowded? Remove old messages or results, or summarize (compaction). Check what could be lost.</li>
+  </ol>
+  <h2>Retrieval</h2>
+  <ul>
+    <li>Chunk, label (machine, section, page), index. Re-process revised manuals and remove old chunks.</li>
+    <li>Keyword search: exact strings such as error codes. Embedding search: different wording, similar meaning.</li>
+    <li>Say so when the passages don't answer. Test with real student wording.</li>
+  </ul>
+  <h2>Cost</h2>
+  <ul>
+    <li>Total input = sum of the input of <em>every</em> call. Text that stays in the list is counted again each time. Output is charged too.</li>
+    <li>Window use is about one call (input plus reply).</li>
+    <li>Prompt caching changes price, not window space. It needs an identical opening stretch and expires.</li>
+  </ul>
+</body>
+</html>

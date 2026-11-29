@@ -68,7 +68,8 @@ Mix `short`, `mcq` and `numeric` where the objective allows.
 
 ## The key
 
-Write the files exactly as `FORMATS.md` shows: the quiz in `quizzes/NNNN.json` with the next number, and its key in `keys/NNNN.json` with the same number. The quiz file holds no answers, and you never change an earlier quiz or key.
+The quiz and its key take the shapes `FORMATS.md` shows, with the next number in `quizzes/` and the same number for the key. The quiz file holds no answers, and you never change an earlier quiz or key.
+Write them as drafts first (below), not yet in `quizzes/` or `keys/`.
 
 - `rationale`: why the answer is right and which misunderstanding a typical wrong answer shows.
 - `short` items: `answer` is the shortest complete answer with its reason, `accepted` lists other fully correct wordings, and the `rationale` says what an answer needs for full credit and what earns only partial credit, such as the right decision with no reason or a wrong one.
@@ -79,6 +80,26 @@ Write the files exactly as `FORMATS.md` shows: the quiz in `quizzes/NNNN.json` w
 
 Answer every item yourself from its stem alone, as a learner would, and compare with your key.
 Rewrite any item where you hesitate, where a careful expert could defend a second answer, or that you could answer without understanding the idea.
+
+## Review loop
+
+1. Write the first draft to `drafts/NNNN-quiz-pass1.json` and `drafts/NNNN-key-pass1.json`.
+2. Start the `quiz-reviewer` subagent. Its task message names, by path, the draft quiz and the draft key, and gives the objective's id and text and the number of items asked for.
+   Give it nothing else: not your reasoning, your plan or what each item is meant to test.
+   Do not read the reviewer's file yourself; write your draft from this skill.
+3. **Wait for its report** before you revise or finish.
+4. If the report ends in `PASS`, that draft is final.
+   Otherwise check each finding against the stem and the key, then fix it or keep the item and note why. A fix must not add a hint or make an item easier.
+   Save the revision as new files, `pass2`, leaving the earlier draft as it was.
+5. **At most two reviews.** After a first report with findings, send `pass2` to a new run of the reviewer in the same way. After the second report, save what you fix as `pass3` and finish; do not start a third review.
+   Check by yourself every item you changed after the last review: answer it from its stem alone.
+
+If the reviewer cannot be started or returns no report, check the draft yourself and say so in the record.
+
+## Record and final files
+
+1. Write `quizzes/NNNN.json` and `keys/NNNN.json` once each, from the last draft.
+2. Write `review-records/NNNN-quiz.md`: the number of reviews, each finding with its check number and item, what you changed or why you did not, whether the last report passed, and which changes no review saw.
 
 ## Finish
 
