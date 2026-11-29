@@ -36,7 +36,7 @@ In `c2-review` you put reviewers on teach, quiz and grade.
 Which loop earned its cost and which did not?
 For each of the two, give what it cost in tokens against `c1-skills` and one thing its reviewer caught, or say that it caught nothing.
 
-TODO: your answer to prompt 2.
+I think the grading loop was worth the additional 719.6k tokens because in s1 the reviewer caught that the retry hint for q4 was giving away part of the answer to q5, which was then reworded. That being said, we still haven't shown that the reviewer can catch the wrong-student mix-up we had before. The lesson loop on the other hand used about 1.55M more tokens, nearly doubling its usage, and although it caught an incorrect caching calculation in the CNC router challenge, I don't think it was worth the additional cost. Our facts score stayed at 0.83 and we still had issues with pacing.
 
 ---
 
