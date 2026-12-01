@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submissions": {
+    "s1": [
+      {
+        "id": "q1",
+        "verdict": "wrong",
+        "misconception": "M2",
+        "why": "The learner selected option a, which formulates both hypotheses in terms of the sample mean rather than the population mean. This demonstrates M2."
+      },
+      {
+        "id": "q2",
+        "verdict": "partial",
+        "misconception": "M2",
+        "why": "The numerical answer of 220 watts and the calculation are correct. Though the learner incorrectly states that the null hypothesis should be written in terms of x_bar rather than mu. This demonstrates the same misconception as q1."
+      },
+      {
+        "id": "q3",
+        "verdict": "partial",
+        "misconception": null,
+        "why": "The learner correctly formulates both hypotheses and defines the population parameter. However, they do not explain why the alternative hypothesis has that direction. The answer is incomplete rather than conceptually incorrect."
+      },
+      {
+        "id": "q4",
+        "verdict": "correct",
+        "misconception": null,
+        "why": "The learner selected option c, which correctly preserves the direction of the alternative hypothesis based on the original research question rather than changing it after observing the data."
+      },
+      {
+        "id": "q5",
+        "verdict": "correct",
+        "misconception": null,
+        "why": "The learner selected option a, correctly identifying that the null hypothesis concerns the population mean weight."
+      },
+      {
+        "id": "q6",
+        "verdict": "correct",
+        "misconception": null,
+        "why": "Both hypotheses are correct and the learner distinguishes the observed sample mean from the population mean. While the explanation is informal, it demonstrates the required understanding and should receive full credit."
+      }
+    ]
+  }
+}

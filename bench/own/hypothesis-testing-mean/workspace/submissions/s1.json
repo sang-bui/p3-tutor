@@ -1,0 +1,30 @@
+{
+  "quiz": "0001",
+  "learner": "Alex",
+  "answers": [
+    {
+      "id": "q1",
+      "response": "a"
+    },
+    {
+      "id": "q2",
+      "response": "220 watts. 250 - (250 * 0.12) = 220, so the null hypothesis should be x_bar = 220."
+    },
+    {
+      "id": "q3",
+      "response": "H0: mu = 8, Ha: mu > 8, where mu is the average operating time of all the new batteries."
+    },
+    {
+      "id": "q4",
+      "response": "c"
+    },
+    {
+      "id": "q5",
+      "response": "a"
+    },
+    {
+      "id": "q6",
+      "response": "H0: mu = 15, Ha: mu != 15. Basically the 14.3 is just what we happened to get from this group of measurements. We care about the actual average across the whole population, not just this group."
+    }
+  ]
+}

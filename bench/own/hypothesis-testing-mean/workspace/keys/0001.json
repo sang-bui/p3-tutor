@@ -1,0 +1,53 @@
+
+{
+  "id": "0001",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "b",
+      "rationale": "The engineer is interested in whether the population mean differs from 5 volts in either direction. Therefore, the null hypothesis is mu = 5 and the alternative is mu != 5. Option a incorrectly formulates the hypotheses using the sample mean (M2). Option c uses the population parameter but incorrectly replaces the manufacturer's claimed mean with the observed sample mean, which is another possible expression of M2. Option d only considers an increase rather than a difference in either direction.",
+      "distractors": {
+        "a": "M2",
+        "c": "M2"
+      }
+    },
+    {
+      "id": "q2",
+      "answer": 220,
+      "tolerance": 0.01,
+      "rationale": "A 12% reduction from 250 watts is 250 * 0.12 = 30 watts. Subtracting this from the baseline gives 250 - 30 = 220 watts. The alternative hypothesis is mu < 220, so 220 is the boundary value of the null hypothesis. An answer of 30 represents the required reduction rather than the hypothesized population mean."
+    },
+    {
+      "id": "q3",
+      "answer": "Let mu be the population mean operating time of the new battery in hours. H0: mu <= 8 and Ha: mu > 8. The alternative is greater than 8 because the company wants to establish an increase beyond 8 hours.",
+      "accepted": [
+        "Let mu represent the average operating time of the population of new batteries. H0: mu = 8 and Ha: mu > 8, since the company wants to determine whether the population mean exceeds 8 hours.",
+        "The null hypothesis is that the population mean battery operating time is at most 8 hours, and the alternative is that it exceeds 8 hours. This is a right-tailed test because only an increase beyond 8 hours supports the company's claim."
+      ],
+      "rationale": "Full credit requires correctly defining the population mean, formulating the hypotheses and explaining the direction of the alternative. Accept either mu <= 8 as the composite null or mu = 8 as the conventional boundary formulation for a one-sided test. Correct hypotheses with a missing parameter definition or explanation are partial. Hypotheses based on the observed sample mean demonstrate M2. A two-sided alternative or an alternative in the opposite direction is incorrect."
+    },
+    {
+      "id": "q4",
+      "answer": "c",
+      "rationale": "The direction of the alternative hypothesis should be determined by the research question before examining the data. The original question concerns whether the population mean response time is less than 120 milliseconds. Observing a higher sample mean does not justify changing the alternative for the originally planned test. The other options incorrectly use the observed data to redefine the original research question."
+    },
+    {
+      "id": "q5",
+      "answer": "a",
+      "rationale": "The null hypothesis describes the population mean rather than individual observations or a particular sample mean. Individual weights and sample means can vary even when the population mean is exactly 80 grams. Option b confuses the population mean with individual measurements. Options c and d incorrectly treat the observed sample mean as determining the null hypothesis.",
+      "distractors": {
+        "c": "M2",
+        "d": "M2"
+      }
+    },
+    {
+      "id": "q6",
+      "answer": "H0: mu = 15 and Ha: mu != 15, where mu is the population mean assembly time. The teammate incorrectly used the observed sample mean in the hypotheses. The sample mean is evidence used to evaluate claims about the population mean.",
+      "accepted": [
+        "H0: mu = 15, Ha: mu != 15. We are testing the average assembly time of the population, not the average of this particular sample.",
+        "The null states that the true mean assembly time is 15 minutes and the alternative states that it differs from 15 minutes. The observed sample mean is a statistic used to evaluate these hypotheses rather than the parameter being tested."
+      ],
+      "rationale": "Full credit requires both correct hypotheses and an explanation distinguishing the population mean from the observed sample mean. Correct hypotheses without the explanation are partial. An equivalent explanation in informal wording is acceptable. Continuing to formulate hypotheses in terms of x_bar demonstrates M2. Using 14.3 as the hypothesized population mean or specifying a one-sided alternative is incorrect."
+    }
+  ]
+}

@@ -1,0 +1,104 @@
+{
+  "id": "hypothesis-testing-mean",
+  "title": "Hypothesis Testing for a Population Mean",
+  "learner_summary": "The learner is an undergraduate engineering student who wants to use statistics to analyze measurements from engineering experiments. They have taken an introductory probability and statistics course and understand sample means, standard deviations, normal distributions and basic sampling distributions. They have practiced formulating hypotheses but are not yet comfortable conducting hypothesis tests or interpreting their results.",
+  "minutes": 30,
+  "teach_objective": "O2",
+  "quiz_objective": "O3",
+  "graded_quiz": "0001",
+  "submissions": [
+    "s1"
+  ],
+  "objectives": [
+    {
+      "id": "O1",
+      "text": "Formulate appropriate null and alternative hypotheses about a population mean given a research question."
+    },
+    {
+      "id": "O2",
+      "text": "Select and calculate an appropriate one-sample z or t test statistic for a population mean while accounting for the assumptions of the test."
+    },
+    {
+      "id": "O3",
+      "text": "Interpret p-values and draw statistically appropriate conclusions in the context of a research question."
+    },
+    {
+      "id": "O4",
+      "text": "Explain Type I and Type II errors and their relationship with statistical power."
+    }
+  ],
+  "facts": [
+    {
+      "id": "F2.1",
+      "objective": "O2",
+      "text": "A standardized test statistic measures how far the observed sample mean is from the hypothesized population mean in units of standard error."
+    },
+    {
+      "id": "F2.2",
+      "objective": "O2",
+      "text": "When the population standard deviation is known, the one-sample z statistic is calculated as (x_bar - mu_0) / (sigma / sqrt(n))."
+    },
+    {
+      "id": "F2.3",
+      "objective": "O2",
+      "text": "When the population standard deviation is unknown, the one-sample t statistic is calculated as (x_bar - mu_0) / (s / sqrt(n)), where s is the sample standard deviation."
+    },
+    {
+      "id": "F2.4",
+      "objective": "O2",
+      "text": "Under the null hypothesis, for independent observations from a normal population, the one-sample t statistic follows a t-distribution with n - 1 degrees of freedom."
+    },
+    {
+      "id": "F2.5",
+      "objective": "O2",
+      "text": "For independent and identically distributed observations from a population with finite, positive variance, the central limit theorem justifies approximate normal inference about the population mean for sufficiently large samples."
+    },
+    {
+      "id": "F2.6",
+      "objective": "O2",
+      "text": "Under the null hypothesis, for independent observations from a normal population with known population variance, the one-sample z statistic follows a standard normal distribution."
+    },
+    {
+      "id": "F2.7",
+      "objective": "O2",
+      "text": "A sample size of 30 alone does not guarantee that the sampling distribution of the sample mean is approximately normal."
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "M1",
+      "text": "The p-value is the probability that the null hypothesis is true.",
+      "correction": "The p-value is the probability of obtaining a test statistic at least as extreme as the observed one, in the direction or directions specified by the alternative hypothesis, assuming the null hypothesis and relevant model assumptions hold."
+    },
+    {
+      "id": "M2",
+      "text": "The null and alternative hypotheses should be written in terms of the observed sample mean.",
+      "correction": "The hypotheses concern the unknown population mean. The sample mean provides evidence used to evaluate those hypotheses."
+    },
+    {
+      "id": "M3",
+      "text": "A z-test must be used instead of a t-test whenever the sample size is at least 30.",
+      "correction": "The one-sample t-test remains appropriate when the population standard deviation is unknown and the relevant assumptions are satisfied. The t-distribution approaches the standard normal distribution as the degrees of freedom increase."
+    },
+    {
+      "id": "M4",
+      "text": "The sample standard deviation and the estimated standard error of the sample mean are the same.",
+      "correction": "The sample standard deviation measures variability among individual observations, while the estimated standard error measures the uncertainty of the sample mean and is calculated as s / sqrt(n) for independent and identically distributed observations."
+    },
+    {
+      "id": "M5",
+      "text": "Failing to reject the null hypothesis proves that the null hypothesis is true.",
+      "correction": "Failing to reject the null hypothesis means there is insufficient evidence against it at the chosen significance level."
+    },
+    {
+      "id": "M6",
+      "text": "A statistically significant result necessarily indicates a practically important difference.",
+      "correction": "Statistical significance does not establish practical importance. The magnitude of the estimated difference and its uncertainty must also be considered."
+    },
+    {
+      "id": "M7",
+      "text": "Statistical power is the probability of correctly failing to reject a true null hypothesis.",
+      "correction": "Statistical power is the probability of rejecting the null hypothesis under a specified alternative and is equal to one minus the Type II error probability at that alternative."
+    }
+  ]
+}

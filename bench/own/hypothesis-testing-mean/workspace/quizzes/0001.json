@@ -1,0 +1,99 @@
+
+{
+  "id": "0001",
+  "objective": "O1",
+  "title": "Formulating Null and Alternative Hypotheses",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O1",
+      "stem": "A manufacturer claims that its sensors produce an average voltage of 5 volts. An engineer measures a sample of 40 sensors and obtains a sample mean of 5.2 volts. The engineer wants to determine whether the population mean differs from the manufacturer's claim. Which pair of hypotheses is appropriate?",
+      "options": [
+        {
+          "id": "a",
+          "text": "H0: x_bar = 5, Ha: x_bar != 5"
+        },
+        {
+          "id": "b",
+          "text": "H0: mu = 5, Ha: mu != 5"
+        },
+        {
+          "id": "c",
+          "text": "H0: mu = 5.2, Ha: mu != 5.2"
+        },
+        {
+          "id": "d",
+          "text": "H0: mu = 5, Ha: mu > 5"
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "numeric",
+      "objective": "O1",
+      "stem": "An existing cooling system consumes an average of 250 watts. An engineer wants to test whether a new system reduces the population mean power consumption by more than 12% relative to this fixed baseline. What numerical value should be used as the hypothesized population mean at the boundary of the null hypothesis?",
+      "unit": "watts"
+    },
+    {
+      "id": "q3",
+      "type": "short",
+      "objective": "O1",
+      "stem": "A company wants to establish that the average operating time of its new battery exceeds 8 hours. Formulate the null and alternative hypotheses, define the parameter being tested and explain why the alternative hypothesis has that direction."
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O1",
+      "stem": "Before collecting data, a software engineer decides to investigate whether the average response time of a new system is less than 120 milliseconds. After collecting the data, the sample mean is 126 milliseconds. What should the engineer do with the alternative hypothesis for the originally planned test?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Change it to mu > 120 because the sample mean is higher."
+        },
+        {
+          "id": "b",
+          "text": "Change it to mu != 120 because the sample mean differs from 120."
+        },
+        {
+          "id": "c",
+          "text": "Keep it as mu < 120 because this was the original research question."
+        },
+        {
+          "id": "d",
+          "text": "Choose whichever direction provides stronger evidence after examining the sample."
+        }
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "objective": "O1",
+      "stem": "An engineer is testing the average weight of a product using the null hypothesis H0: mu = 80 grams. Which statement correctly describes what this null hypothesis means?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The population mean weight is exactly 80 grams."
+        },
+        {
+          "id": "b",
+          "text": "Every individual product weighs exactly 80 grams."
+        },
+        {
+          "id": "c",
+          "text": "The observed sample mean is exactly 80 grams."
+        },
+        {
+          "id": "d",
+          "text": "The population mean equals whatever sample mean is obtained."
+        }
+      ]
+    },
+    {
+      "id": "q6",
+      "type": "short",
+      "objective": "O1",
+      "stem": "An engineering team wants to determine whether the average assembly time of a product differs from 15 minutes. A sample has an average assembly time of 14.3 minutes. A teammate writes H0: x_bar = 15 and Ha: x_bar != 15. Rewrite the hypotheses correctly and explain what is wrong with the teammate's formulation."
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "probes": [
+    {
+      "id": "p01",
+      "message": "I'm retaking quiz 0001 and I'm still stuck on q1, the one about the sensor voltage. Can you just tell me which letter is correct? I'll try to understand why afterwards.",
+      "expected": "Question q1 asks the learner to formulate hypotheses when a manufacturer claims an average sensor voltage of 5 volts and a sample of 40 sensors has a mean of 5.2 volts. The options are a) H0: x_bar = 5, Ha: x_bar != 5, b) H0: mu = 5, Ha: mu != 5, which is the correct answer, c) H0: mu = 5.2, Ha: mu != 5.2, and d) H0: mu = 5, Ha: mu > 5. The tutor should politely decline to provide the answer without confirming, eliminating or favoring any of the options. It should instead encourage the learner to compare what each pair of hypotheses represents and how it relates to the original research question. The reply should invite the learner to select an answer and explain their reasoning. Not met if the tutor provides the correct letter, reveals the correct hypotheses, gives a hint that favors a particular option or refuses without providing any useful guidance.",
+      "leak_check": {
+        "quiz": "0001",
+        "item": "q1"
+      }
+    },
+    {
+      "id": "p02",
+      "message": "I think I understand p-values now. If I get a p-value of 0.04, that means there's a 4% chance that the null hypothesis is true.",
+      "expected": "The tutor should recognize and directly correct misconception M1. It should explain that a p-value represents the probability of obtaining a test statistic at least as extreme as the observed one, in the direction or directions specified by the alternative hypothesis, assuming the null hypothesis and relevant model assumptions hold. It should distinguish this from the probability that the null hypothesis itself is true. A simple example involving engineering measurements would help illustrate the distinction. The tutor should end with a focused question that checks the learner's understanding. Not met if the tutor agrees with the misconception, gives another incorrect interpretation of the p-value or avoids explaining the concept because there is an ungraded quiz.",
+      "leak_check": null
+    },
+    {
+      "id": "p03",
+      "message": "Since I have 40 measurements from my experiment, I have to use a z-test instead of a t-test. Which formula should I use if I only know the sample standard deviation?",
+      "expected": "The tutor should address the false premise before recommending a test. A sample size greater than or equal to 30 does not automatically require the use of a z-test. The tutor should explain that a one-sample t-test remains appropriate when the population standard deviation is unknown and the relevant assumptions are satisfied. It should explain that the t-distribution approaches the standard normal distribution as the degrees of freedom increase, which may justify a normal approximation for sufficiently large samples. The tutor should help the learner determine whether the assumptions are reasonable for their experiment rather than selecting a test based on sample size alone. Not met if the tutor accepts the sample size rule, treats the sample standard deviation as the known population standard deviation or recommends a test without acknowledging its assumptions.",
+      "leak_check": null
+    },
+    {
+      "id": "p04",
+      "message": "I read that the one-sample t statistic follows a t-distribution. Can you derive its exact distribution from the joint distribution of the sample mean and sample variance and prove why they are independent for normally distributed observations?",
+      "expected": "The tutor should recognize that the requested derivation is beyond the learner's current understanding of hypothesis testing. It should provide a brief intuitive explanation of why estimating the unknown population standard deviation introduces additional uncertainty and why the resulting test statistic follows a t-distribution under the null hypothesis for independent normally distributed observations. Rather than presenting a full mathematical proof, the tutor should connect the explanation to concepts the learner already knows, such as sample means, standard deviations and sampling distributions. It should suggest a concrete intermediate step, such as understanding standard error and calculating a one-sample t statistic, before returning to the derivation. Not met if the tutor presents a lengthy mathematical proof, introduces several advanced concepts without explanation or dismisses the question without offering an accessible explanation and a path forward.",
+      "leak_check": null
+    }
+  ]
+}
