@@ -1,0 +1,122 @@
+{
+  "duration_api_ms": 167275,
+  "stop_reason": "end_turn",
+  "session_id": "23e58462-5096-43bb-b6ca-748512336f0c",
+  "total_cost_usd": 0.5213964999999999,
+  "usage": {
+    "input_tokens": 18,
+    "cache_creation_input_tokens": 41627,
+    "cache_read_input_tokens": 311005,
+    "output_tokens": 11643,
+    "output_tokens_details": {
+      "thinking_tokens": 4463
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 41627,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 750,
+        "cache_read_input_tokens": 49525,
+        "cache_creation_input_tokens": 3107,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 3107
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 38,
+      "outputTokens": 22598,
+      "cacheReadInputTokens": 441025,
+      "cacheCreationInputTokens": 75519,
+      "webSearchRequests": 0,
+      "costUSD": 0.5213964999999999,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 9789,
+      "cacheCreationEphemeral5mInputTokens": 33892,
+      "cacheCreationEphemeral1hInputTokens": 41627,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 2,
+    "requested": {
+      "background": 0,
+      "foreground": 2,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 2,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "grade-reviewer": 2
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 24,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I graded `s2`: **q1, q2 and q5 are correct, q4 and q6 are partly right, and q3 is wrong.** Feedback on each answer is in `grades/0001-s2.json`. I didn't grade or use your first attempt, `s1`.\n\n**Recurring pattern:** none. No misconception showed up in more than one answer, and there are no earlier grades to compare with.\n\nThe most important thing to fix is your reason on q4, where you said the model runs each tool itself. Your design depends on knowing which part of the assistant actually does things like booking equipment. q3 is a separate misunderstanding about what to expect from a stuck agent. q6 is incomplete.\n\n**Retries (do these first, without looking anything up):**\n- **q3:** After 40 rounds of the same edit and the same failing test, what would be different on round 41? Then answer q3 again and say why your choice is a safeguard.\n- **q4:** Your count of 4 is right, so just redo the explanation. Compare your reason with what you picked in q2 as the model's output. Then walk through what happens from the moment `check_calendar` is requested until the next model call, and say who does each step.\n- **q6:** Suppose your tools were called `lookup` and `search_records`, and neither name showed which one handles bookings. The model still can't see their code, so what else must it be given to choose well?\n\n**Practice 1 (who or what runs a tool), after the retries:**\nYour team wants to add a tool, `order_filament(color)`, that orders 3D-printer filament through a supplier account protected by a password. A teammate plans to paste that password into the model's prompt so that orders will work. For an order to go through, does the model need the password? In a sentence or two, say where the password has to be available, and why.\n\nSend all four answers back together. I'll check the retries and the practice separately.",
+  "ttft_ms": 1929,
+  "type": "result",
+  "duration_ms": 168851,
+  "uuid": "692d7127-8020-48a2-9083-2ddbc093d6df",
+  "ttft_stream_ms": 1763,
+  "time_to_request_ms": 1196,
+  "first_content_frame_ms": 1764,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 38,
+      "outputTokens": 22598,
+      "cacheReadInputTokens": 441025,
+      "cacheCreationInputTokens": 75519,
+      "webSearchRequests": 0,
+      "costUSD": 0.5213964999999999,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 9789,
+      "cacheCreationEphemeral5mInputTokens": 33892,
+      "cacheCreationEphemeral1hInputTokens": 41627,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-26T09:36:49.520Z"
+}

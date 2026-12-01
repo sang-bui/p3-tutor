@@ -1,0 +1,62 @@
+{
+  "id": "0002",
+  "objective": "O4",
+  "title": "Workflow or agent: who decides the next step?",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Your team sketches four designs for parts of the makerspace assistant. Which one is an agent rather than a workflow?",
+      "options": [
+        {"id": "a", "text": "The program calls the model four times in a set order: to read the question, draft a reply, check it and then polish it"},
+        {"id": "b", "text": "The model labels a message as booking, manual or other, and the program then runs the fixed steps written for that label"},
+        {"id": "c", "text": "The model is offered tools, and the program runs each one it requests and returns the result until it answers or reaches 8 calls"},
+        {"id": "d", "text": "The model writes a booking summary, and the program checks for required fields and asks again until all are there, up to 3 tries"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "short",
+      "objective": "O4",
+      "stem": "Each night a script gets tomorrow's bookings and, for each one, looks up the student's training record; if training is missing, a model writes a reminder email, which the script sends. A teammate says, \"This is an agent: it uses tools, it loops, and the number of steps is different every night.\" Is your teammate right, and why? Answer in one or two sentences."
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "In one design, a first model call pulls one machine and one time out of the student's message, the program checks the calendar for that slot, and a second model call writes the reply from the result. The program has no other steps, and neither model call is offered any tools. A student writes, \"Can I get the laser cutter Friday at 3? If not, find me the next free slot.\" The first call returns the laser cutter and Friday at 3, and that slot is taken. What happens next?",
+      "options": [
+        {"id": "a", "text": "The second call gets the result for that one slot, so it has no calendar data from which to name another free one"},
+        {"id": "b", "text": "The model sees that the slot is taken and has later times checked one by one until it finds a slot that is free"},
+        {"id": "c", "text": "The program sees that the student also asked for another slot and adds more calendar checks before the second call"},
+        {"id": "d", "text": "The second call opens the booking calendar itself, finds the next free slot and includes that time in its reply"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Your sponsor's budget is small, and the team can afford to build only one part of the assistant as an agent. Which part has the strongest case for it?",
+      "options": [
+        {"id": "a", "text": "A weekly report: fetch the week's bookings, total the hours for each machine and have a model write a summary of the totals"},
+        {"id": "b", "text": "Troubleshooting: help a student find why their 3D prints keep failing, where there are many possible causes to narrow down"},
+        {"id": "c", "text": "Message sorting: label each incoming message, which students word in countless ways, as booking, manual question or other"},
+        {"id": "d", "text": "How-to answers: search a 300-page machine manual once with the student's question and have a model answer from the pages found"}
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "numeric",
+      "objective": "O4",
+      "stem": "In your design, every request starts with one model call that only labels it \"how-to\" or \"other\". For a how-to request, the program itself then searches the manuals, and one more model call writes the answer. An \"other\" request is then handed to an agent: each of its model calls either requests exactly one tool or writes the final answer, and it requests three tools before answering. In a week with 500 requests, 80% of them how-to, how many model calls are made in total?",
+      "unit": "model calls"
+    },
+    {
+      "id": "q6",
+      "type": "short",
+      "objective": "O4",
+      "stem": "A teammate builds booking as an agent with the tools check_training_record and book_machine, and its instructions say, \"Always check training before booking.\" The makerspace requires that no untrained student is ever booked on a machine. In one or two sentences, what would you change so that this rule always holds, and why is the instruction alone not enough?"
+    }
+  ]
+}

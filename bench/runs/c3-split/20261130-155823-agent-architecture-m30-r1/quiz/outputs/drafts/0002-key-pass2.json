@@ -1,0 +1,48 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "d",
+      "rationale": "Only in d does the model choose, after seeing each result, what happens next and when the task is done; the 8-call limit is a safeguard that does not take that choice away. In a the model makes one choice among paths the code has already written (mistaking any model choice of tool for agency). In b the code fixes the stages and their order, and the model only fills in inputs (mistaking tool use or several steps for agency). In c the model writes the queries, but the code decides that another search happens and when to stop (mistaking any loop with a model in it for agency)."
+    },
+    {
+      "id": "q2",
+      "answer": "No, it is a workflow: the script's code fixes which steps run, in what order and when the loop ends; the model only writes the emails and never decides what happens next.",
+      "accepted": [
+        "No. The program controls the control flow; tools, a loop and a varying number of steps do not matter when the code, not the model, decides each next step.",
+        "No, the number of repeats depends on the data and the code's rules, and the model never chooses the next step, so it is a workflow."
+      ],
+      "rationale": "Full credit needs the decision (not an agent; a workflow) and the reason that code, not the model, decides the next step and when to stop. A bare 'no', or 'no' with a wrong reason (for example, that it has too few tools or runs only at night), is partial. 'Yes' because of the tools, the loop or the varying step count is wrong: it judges by surface features instead of who owns the control flow."
+    },
+    {
+      "id": "q3",
+      "answer": "Keep a fixed workflow: if the slot is taken and the student asked for another, have the program check the later hours that day in order until one is free or none are left, then have the model write the reply; the steps are known in advance, so code can control them.",
+      "accepted": [
+        "A workflow with a new branch: code loops over the remaining hours that day, stops at the first free one (or reports there is none) and passes that to the reply call. No agent is needed because the rule for what to do next can be written beforehand.",
+        "Keep the workflow and have the program fetch the availability of all later hours that day and pick the earliest free one before the reply is written; this follows a predictable rule, so the model need not decide the steps."
+      ],
+      "rationale": "Full credit needs: keep a workflow; a way for the program to find the earliest later free hour (a coded loop, or a lookup of the day's later hours with code or the reply call picking the earliest free one, with that data reaching the reply); and the reason that the needed steps can be specified in advance, even though how many checks run varies. Noting the added predictability or lower cost is a bonus, not a substitute. Partial: choosing a workflow without a workable way to get the data or without a sound reason. A design where the model is left to request checks until it finds one is an agent; choosing it because the number of checks is unknown or the request has an 'if' is wrong, since a coded loop and branch handle both. Saying the current second call can just work out the next free hour is wrong: it only has the result for one slot."
+    },
+    {
+      "id": "q4",
+      "answer": "b",
+      "rationale": "In print help each finding changes what to do next, so the steps and their number cannot be written in advance; that is where model-directed control earns its extra cost. a has the same steps every week (mistaking several steps for a need for an agent). In c the wording varies, which a model call can interpret, but the steps are always to look up the record and reply (mistaking varied input for a need for model-owned control flow). d ranges over many topics and a long manual, but each question takes the same search-then-answer path (mistaking variety or size for a need for an agent)."
+    },
+    {
+      "id": "q5",
+      "answer": 100,
+      "tolerance": 0,
+      "rationale": "400 requests are how-to and 100 are other. A: 400 x 2 (search request, answer) + 100 x 4 (three tool requests, answer) = 1200. R: 400 x 2 (label, answer) + 100 x 5 (label plus four agent calls) = 1300. R minus A = +100: under these assumptions the routed design makes more calls, because a how-to request takes two calls either way and R adds a label to each other request. So a case for R's fixed how-to path has to rest on something else, such as the search always happening; call count alone does not favor it. -100 has the subtraction reversed or assumes the workflow must be cheaper. -300 leaves out R's labeling call on all 500 requests (900 - 1200). Tell the learner in feedback that calls are not the same as cost, which also depends on how much text each call handles."
+    },
+    {
+      "id": "q6",
+      "answer": "Have code block the booking unless the training check passes for that student and machine, in a fixed check-then-book path or inside book_machine; an instruction cannot guarantee it, because the model still chooses its actions and may skip or misread the check, while code applies the rule every time.",
+      "accepted": [
+        "Make booking a fixed workflow in which code checks training first and books only if the check passes, because the agent's model decides what to call and may not follow the instruction every time.",
+        "Have book_machine itself check the training record and refuse untrained students, because the model is not guaranteed to follow a written instruction, but the tool's code always runs the check."
+      ],
+      "rationale": "Full credit needs both: a change where code blocks the booking unless the training check passes for that student and machine (a gate in a fixed path, in the program or inside book_machine), and the reason that the model chooses its actions, so an instruction cannot guarantee them. Code that only forces check_training_record to run before book_machine, without blocking on a failed result, does not earn the first half. Only one of the two halves is partial. A stronger or longer instruction, a better model, or asking the model to double-check is wrong, because the model still owns the decision."
+    }
+  ]
+}

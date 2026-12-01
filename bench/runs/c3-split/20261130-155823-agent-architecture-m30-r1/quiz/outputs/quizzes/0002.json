@@ -1,0 +1,56 @@
+{
+  "id": "0002",
+  "objective": "O4",
+  "title": "Designing the makerspace assistant",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "When a booking is cancelled, the assistant must message whoever has been on that slot's waitlist longest. In design X, the program reads the waitlist, picks that student, has a model write the message and sends it. In design Y, an agent with tools for reading the waitlist and sending messages is told the same rule. Both handled 20 trial cancellations correctly. At the design review, your sponsor asks why to trust the choice of student on cancellations nobody has tried. Which argument holds up?",
+      "options": [
+        {"id": "a", "text": "Pick Y: its 20 correct trials show that on any new cancellation its model will choose the same steps and the right student, as it did before"},
+        {"id": "b", "text": "Pick X: because it is a workflow, its model call will word each message the same way, so the trial messages show what later ones will say"},
+        {"id": "c", "text": "Pick X: code alone picks the student, so the team can inspect and test that rule, while the model only affects how the message is worded"},
+        {"id": "d", "text": "Pick either: they use the same model, rule and waitlist, so on any new cancellation the two designs will arrive at the same student"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "short",
+      "objective": "O4",
+      "stem": "Each night a script gets tomorrow's bookings and, for each one, looks up the student's training record; if training is missing, a model writes a reminder email, which the script sends. A teammate says, \"This is an agent: it uses tools, it loops, and the number of steps is different every night.\" Is your teammate right, and why? Answer in one or two sentences."
+    },
+    {
+      "id": "q3",
+      "type": "short",
+      "objective": "O4",
+      "stem": "In your booking design, a model call pulls one machine and one time from a message, the program checks that one-hour slot (learning only whether it is free or taken), and a second model call writes a reply from the message and that result. Students often write, \"Can I get the laser cutter Friday at 3? If not, what is the next free hour that day?\" To handle this, would you switch to an agent or keep a fixed workflow and change it? Give your choice and your reason, including how the next free hour gets found, in two or three sentences."
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Your sponsor's budget is small, and the team can afford to build only one part of the assistant as an agent. Which part has the strongest case for it?",
+      "options": [
+        {"id": "a", "text": "Weekly report: each Monday staff want every machine's booked hours for last week, which are in the booking records, with a few sentences of summary"},
+        {"id": "b", "text": "Print help: failures can stem from the file, settings, filament or machine; first reports are vague, and past fixes took very different questions and lookups"},
+        {"id": "c", "text": "Training status: students ask in countless wordings whether they are cleared for a machine; their training record holds this, and they want a friendly reply"},
+        {"id": "d", "text": "How-to help: students ask about hundreds of tasks in a 300-page manual; in tests, one search using the student's own question found the pages needed"}
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "numeric",
+      "objective": "O4",
+      "stem": "You are comparing two designs for a week of 500 requests, 80% of them how-to questions and the rest \"other\". In both, an agent's model call either requests exactly one tool or writes the final answer; for an \"other\" request the agent requests three tools and then answers. In design A, every request goes straight to the agent, which handles a how-to question by requesting one manual search and then answering. In design R, one model call first labels each request; for a how-to question the program then searches the manuals and one more model call writes the answer, while an \"other\" request goes to the agent after its label. What is design R's weekly number of model calls minus design A's? Use a negative number if R makes fewer.",
+      "unit": "model calls"
+    },
+    {
+      "id": "q6",
+      "type": "short",
+      "objective": "O4",
+      "stem": "A teammate builds booking as an agent with the tools check_training_record and book_machine. The makerspace requires that no untrained student is ever booked on a machine, and your teammate says the agent's instruction, \"Always check training before booking,\" guarantees this. Do you agree, and what, if anything, would you change? Give your reason in one or two sentences."
+    }
+  ]
+}

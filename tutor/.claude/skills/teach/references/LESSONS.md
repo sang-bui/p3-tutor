@@ -15,23 +15,14 @@ Each lesson gives the learner a single tangible win they can build on, in their 
 
 ## Plan to the minutes
 
-The learner asked for a number of minutes: that is the time they set aside, so fill it and do not overrun it.
+The learner asked for a number of minutes: that is the time they set aside, so do not overrun it.
 When no length is asked for, use the one `PREFERENCES.md` implies, or 15 minutes, declare it in `p3-minutes`, and say in your message that the learner can ask for a shorter or longer lesson.
-`FORMATS.md` gives the estimate the bench uses, visible words divided by 150, and it is a fair planning rule too.
 
-- Budget about 150 words of visible text per requested minute, counting everything the learner reads, practice and captions included: about 1,500 words for 10 minutes, 4,500 for 30 and 9,000 for 60.
-- Before writing, split the budget into sections.
-  For a 30-minute lesson, a plan might look like this:
+The requested minutes cover reading **and** doing: understanding new ideas, working each exercise and writing answers.
+The lesson plan in `drafts/` sets what is taught, the minutes for each part and the word budgets. Follow it.
 
-  | Part | Words |
-  |---|---|
-  | Opening: the win, why it matters for the mission, a warm-up recall question | 300 |
-  | Four to six sections, each one idea: explanation, example, practice check | 600 to 800 each |
-  | A worked example, then a practice task the learner does with the steps faded | 400 |
-  | An independent challenge that combines the ideas, with its folded solution | 300 |
-  | Summary, a prompt to explain it in their own words, where to go next | 300 |
-
-- Write each section to its budget; you cannot count words exactly, so the plan is how you hit the length.
+- Reading time earns words, at no more than about 150 a minute. Exercise time does not.
+- `FORMATS.md` gives the length range the bench checks, from all visible words, folded ones included. Stay in it without padding.
 - If the objective is too big for the time, teach its core well and say what the next lesson will cover.
   If it is too small, add worked examples and practice, never padding.
 - A long lesson keeps the short-section discipline: working memory is small at every length.

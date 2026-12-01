@@ -1,0 +1,45 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "c",
+      "rationale": "Only in c does the model choose, as it goes, which tool is used next and when the task is done; the 8-call limit is a safeguard the program adds and does not take that choice away. a has many model calls in an order the code fixes (mistaking several calls for agency). In b the model makes one choice among paths the code has already written, which is routing (mistaking any model decision for agency). In d the code owns the loop, the check and the exit (mistaking any loop for agency)."
+    },
+    {
+      "id": "q2",
+      "answer": "No, it is a workflow: the script's code fixes which steps run, in what order and when the loop ends; the model only writes the emails and never decides what happens next.",
+      "accepted": [
+        "No. The program controls the control flow; tools, a loop and a varying number of steps do not matter when the code, not the model, decides each next step.",
+        "No, the number of repeats depends on the data and the code's rules, and the model never chooses the next step, so it is a workflow."
+      ],
+      "rationale": "Full credit needs the decision (not an agent; a workflow) and the reason that code, not the model, decides the next step and when to stop. A bare 'no', or 'no' with a wrong reason (for example, that it has too few tools or runs only at night), is partial. 'Yes' because of the tools, the loop or the varying step count is wrong: it judges by surface features instead of who owns the control flow."
+    },
+    {
+      "id": "q3",
+      "answer": "a",
+      "rationale": "The path is fixed in code: extract, check one slot, write the reply. The student's extra request cannot add a step, so the second call has data only about Friday at 3 and cannot truthfully name another slot. b assumes the model can steer the steps although it has no tools and the code has no loop. c assumes the program improvises beyond the steps written into it. d has the model opening the calendar itself.",
+      "distractors": {"d": "M4"}
+    },
+    {
+      "id": "q4",
+      "answer": "b",
+      "rationale": "In troubleshooting, what to ask or look up next depends on what the last answer revealed, so the steps and their number cannot be written in advance; that is where model-directed control earns its extra cost. a has the same steps every week (mistaking several steps for a need for an agent). c is one classification with a known set of outcomes: varied wording needs a model, not model-owned control flow. d is a fixed search-then-answer sequence, however long the manual is."
+    },
+    {
+      "id": "q5",
+      "answer": 1300,
+      "tolerance": 0,
+      "rationale": "How-to: 400 requests x 2 calls (label, answer) = 800; the program's search is not a model call. Other: 100 requests x 5 calls (label, three tool requests, final answer) = 500. Total 1300. 1200 leaves out the labeling call on the 'other' requests or the agent's final answer; 1700 counts the program's search as a model call on how-to requests."
+    },
+    {
+      "id": "q6",
+      "answer": "Enforce the rule in code, for example by having the program check the training record and allow book_machine only if it passes; an instruction only influences a model that still chooses the steps, so it can skip or misread the check, while code applies it every time.",
+      "accepted": [
+        "Make booking a fixed workflow in which code checks training first and books only if the check passes, because the agent's model decides what to call and may not follow the instruction every time.",
+        "Have book_machine itself check the training record and refuse untrained students, because the model is not guaranteed to follow a written instruction, but the tool's code always runs the check."
+      ],
+      "rationale": "Full credit needs both: a change where code enforces the check (a fixed check-then-book path, or a gate in the program or inside book_machine) and the reason that the model chooses its steps, so an instruction cannot guarantee them. Only one of the two is partial. A stronger or longer instruction, a better model, or asking the model to double-check is wrong, because the model still owns the decision."
+    }
+  ]
+}

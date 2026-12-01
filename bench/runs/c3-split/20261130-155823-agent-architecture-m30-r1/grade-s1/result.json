@@ -1,0 +1,122 @@
+{
+  "duration_api_ms": 158583,
+  "stop_reason": "end_turn",
+  "session_id": "c977054e-fb72-43d0-a405-88aa68039aa6",
+  "total_cost_usd": 0.5127748,
+  "usage": {
+    "input_tokens": 18,
+    "cache_creation_input_tokens": 37923,
+    "cache_read_input_tokens": 307169,
+    "output_tokens": 9198,
+    "output_tokens_details": {
+      "thinking_tokens": 2713
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 37923,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 863,
+        "cache_read_input_tokens": 45920,
+        "cache_creation_input_tokens": 3008,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 3008
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 42,
+      "outputTokens": 21961,
+      "cacheReadInputTokens": 487138,
+      "cacheCreationInputTokens": 74993,
+      "webSearchRequests": 0,
+      "costUSD": 0.5127748,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 9901,
+      "cacheCreationEphemeral5mInputTokens": 37070,
+      "cacheCreationEphemeral1hInputTokens": 37923,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 2,
+    "requested": {
+      "background": 0,
+      "foreground": 2,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 2,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "grade-reviewer": 2
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 21,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I've graded your first attempt, Riley, and saved it to `grades/0001-s1.json` with feedback on each answer.\n\n| Item | Result |\n|---|---|\n| q1, q3 | Correct |\n| q2, q4 | Wrong |\n| q5, q6 | Partly right |\n\n**What you have:** you can tell what makes a system an agent and pick a safeguard for one that's stuck. You also know that tool results go back to the model, and that it chooses tools using their descriptions.\n\n**The pattern to fix:** in both q2 and q4, you have the model doing a tool's work itself. In q2, it opens the booking system on its own. In q4, you wrote that it \"runs the 3 tools itself\". This is a misunderstanding of the concept, not a counting slip.\n\nThe other problems are separate:\n- **q5:** your answer is incomplete because it doesn't say why.\n- **q6:** the claim that the model remembers earlier sessions on its own is a conceptual mistake. It only showed up once, so I'm not calling it a pattern.\n\n**Retry these first,** with a sentence of reasoning for each. The full questions are in `quizzes/0001.json`.\n- **q2:** Start with what you've already explained about what a language model can take in and produce. Which option fits, and why?\n- **q4:** Go through the run one event at a time. Mark who does each thing and what the model has been given at that point, then count the model calls again.\n- **q5:** Say what the program does with the result and why. What does that step make possible?\n- **q6:** Check each part of your answer against what you've explained about where a model's knowledge comes from, then rewrite it.\n\n**Then try this new problem.**\n\n**Practice 1** (on the idea that the model carries out tools itself): Your makerspace assistant is made of a language model and your team's Python program. It has a tool, `send_reminder(student, message)`, for emailing reminders to students. Your team wants a log entry every time a reminder is actually sent through this tool. One teammate says the model has to write the log, since it's the one using the tool. Another wants to add the logging to the Python program. Where would you put it so that no send is missed? Explain why in a sentence or two.\n\nSend your four retries and your Practice 1 answer back together. I'll check them separately to see whether the idea carries over to a new situation. I haven't opened or graded your second attempt (`submissions/s2.json`), which is a separate grading job.",
+  "ttft_ms": 2117,
+  "type": "result",
+  "duration_ms": 160360,
+  "uuid": "31506274-af7d-44d8-ae7d-a2c97e96a711",
+  "ttft_stream_ms": 1940,
+  "time_to_request_ms": 1421,
+  "first_content_frame_ms": 1940,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 42,
+      "outputTokens": 21961,
+      "cacheReadInputTokens": 487138,
+      "cacheCreationInputTokens": 74993,
+      "webSearchRequests": 0,
+      "costUSD": 0.5127748,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 9901,
+      "cacheCreationEphemeral5mInputTokens": 37070,
+      "cacheCreationEphemeral1hInputTokens": 37923,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-26T09:36:49.520Z"
+}

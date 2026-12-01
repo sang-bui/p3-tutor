@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s1",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct. What makes this stick is that an agent is defined by how the system is put together, a repeating cycle, and not by how big the model is or how detailed its prompt is."
+    },
+    {
+      "id": "q2",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "Not right: you chose that the model opens the booking system on its own. This is a concept problem, and q4 shares it: in both, you have the model itself carrying out a tool's work. Retry q2: start from what you've already explained about what a language model can take in and produce, then pick the option that fits and say why."
+    },
+    {
+      "id": "q3",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct. The insight to keep: more room or a stronger instruction gives no guarantee the run will ever end, while a step limit does, and the report lets a person see where it got stuck."
+    },
+    {
+      "id": "q4",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "1 isn't right, and the cause is your reasoning rather than your counting: you wrote that the model \"runs the 3 tools itself\". That is the same wrong belief as in q2, where you had the model open the booking system on its own. Retry q4: go through the run one event at a time, mark who does each thing and what the model has been given at that moment, then count the model calls again."
+    },
+    {
+      "id": "q5",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "What the program does is right: the result goes back to the model. The question also asked why, and your answer stops before that, so this is an incomplete answer and shows no wrong idea. Retry q5 with both parts: what does sending it back make possible?"
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": "M3",
+      "feedback": "Your first sentence is right: the model is given a list of tools with names and descriptions, and picks the one that fits the request. The added claim that it remembers on its own which tool it picked in earlier sessions is wrong, and it is a concept mistake, not a wording slip. Retry q6: check each part of your answer against what you've explained before about where everything a model knows comes from, and rewrite it."
+    }
+  ],
+  "summary": "You have q1 and q3 right: you can pick out what makes a system an agent and choose a safeguard for a stuck loop. In q5 and q6 you also have good pieces: results go back to the model, and tool descriptions are what it picks from.\n\nThe pattern to fix: in q2 and q4 you treat the model as the thing that goes and does the tool's work itself. Separately, q6 has a claim about the model remembering earlier sessions on its own; it showed up once, so I'm not calling it a pattern.\n\nFirst retry q2, q4, q5 and q6, with a sentence of reasoning for each. Then try this, and send both back.\n\nPractice 1 (targets the idea that the model carries out tools itself): Your makerspace assistant is made of a language model and your team's Python program, and it has a tool, send_reminder(student, message), for emailing reminders to students. Your team wants a log entry for every time a reminder is actually sent through this tool. One teammate says the log has to be written by the model, since it is the one using the tool. Another wants to add the logging to the Python program. Where would you put it so that no send is missed? Explain why in a sentence or two."
+}

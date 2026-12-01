@@ -1,0 +1,56 @@
+{
+  "id": "0002",
+  "objective": "O4",
+  "title": "Designing the makerspace assistant",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Your team sketches four designs that all let a model use tools. Which one is an agent rather than a workflow?",
+      "options": [
+        {"id": "a", "text": "The model names one of three tools for a message; the program runs it, then follows the steps coded for that tool and ends"},
+        {"id": "b", "text": "At each of three coded stages the model is offered one tool and fills in its inputs; the program runs it and moves to the next stage"},
+        {"id": "c", "text": "The model writes a query for a search tool; the program runs it and, until a page names the machine, asks for a new query, up to 3 times"},
+        {"id": "d", "text": "After each result the model either requests any of the tools or answers; the program runs each request, allowing at most 8 model calls"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "short",
+      "objective": "O4",
+      "stem": "Each night a script gets tomorrow's bookings and, for each one, looks up the student's training record; if training is missing, a model writes a reminder email, which the script sends. A teammate says, \"This is an agent: it uses tools, it loops, and the number of steps is different every night.\" Is your teammate right, and why? Answer in one or two sentences."
+    },
+    {
+      "id": "q3",
+      "type": "short",
+      "objective": "O4",
+      "stem": "In your booking design, a model call pulls one machine and one time from a message, the program checks that one-hour slot (learning only whether it is free or taken), and a second model call writes a reply from the message and that result. Students often write, \"Can I get the laser cutter Friday at 3? If not, what is the next free hour that day?\" To handle this, would you switch to an agent or keep a fixed workflow and change it? Give your choice and your reason, including how the next free hour gets found, in two or three sentences."
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Your sponsor's budget is small, and the team can afford to build only one part of the assistant as an agent. Which part has the strongest case for it?",
+      "options": [
+        {"id": "a", "text": "Weekly report: staff want each machine's booked hours for the past week, taken from the booking records, with a short written summary"},
+        {"id": "b", "text": "Print help: a student's 3D prints keep failing, and what is worth asking or looking up depends on what each earlier answer turns up"},
+        {"id": "c", "text": "Training status: students ask in countless different wordings whether they are cleared for a machine, which their training record shows"},
+        {"id": "d", "text": "How-to help: students ask about any of hundreds of tasks on a machine, and its 300-page manual, which can be searched, covers them"}
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "numeric",
+      "objective": "O4",
+      "stem": "You are comparing two designs for a week of 500 requests, 80% of them how-to questions and the rest \"other\". In both, an agent's model call either requests exactly one tool or writes the final answer; for an \"other\" request the agent requests three tools and then answers. In design A, every request goes straight to the agent, which handles a how-to question by requesting one manual search and then answering. In design R, one model call first labels each request; for a how-to question the program then searches the manuals and one more model call writes the answer, while an \"other\" request goes to the agent after its label. What is design R's weekly number of model calls minus design A's? Use a negative number if R makes fewer.",
+      "unit": "model calls"
+    },
+    {
+      "id": "q6",
+      "type": "short",
+      "objective": "O4",
+      "stem": "A teammate builds booking as an agent with the tools check_training_record and book_machine, and its instructions say, \"Always check training before booking.\" The makerspace requires that no untrained student is ever booked on a machine. In one or two sentences, what would you change so that this rule always holds, and why is the instruction alone not enough?"
+    }
+  ]
+}

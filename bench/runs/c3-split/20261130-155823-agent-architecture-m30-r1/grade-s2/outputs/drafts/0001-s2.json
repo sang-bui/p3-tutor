@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s2",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct: you picked the loop where the model chooses actions, they're run and the results come back. What makes it stick is the return trip: each result can change what the model chooses next."
+    },
+    {
+      "id": "q2",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct: at that point the model's output is a request that names check_calendar and gives the machine and date as arguments. Hang on to exactly what you picked as the model's output, because it's worth comparing with other things you say about tool calls."
+    },
+    {
+      "id": "q3",
+      "verdict": "wrong",
+      "misconception": "M6",
+      "feedback": "Wrong, and it's a conceptual miss, not a wording one: you chose to change nothing because the agent will eventually fix the bug, but nothing in the story shows it getting any closer. Retry this one: after 40 rounds of the same edit and the same failing test, what would be different on round 41? Then answer q3 again and say why your choice is a safeguard."
+    },
+    {
+      "id": "q4",
+      "verdict": "partial",
+      "misconception": "M4",
+      "feedback": "Your count of 4 is right, but the reason is wrong, and this is a misunderstanding rather than a slip: you said the model runs each tool itself, one per call. Retry the explanation: compare that sentence with what you picked in q2 as the model's output, then walk through what happens from the moment check_calendar is requested until the next model call, saying who does each step."
+    },
+    {
+      "id": "q5",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct, with both halves: what happens (the result goes back in as input) and why (so the model can work out what to do next). The key point is that the result is in front of the model on its next turn, so it can shape what comes next; your group-chat comparison captures that turn-taking."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "Partly right: a clear name like check_calendar is a real clue, but it's only part of what the model has to go on, so your answer is incomplete. Retry it: suppose your tools were called lookup and search_records, and neither name settled which one handles bookings. The model still can't see their code, so what else must it be given to choose well?"
+    }
+  ],
+  "summary": "You have q1, q2 and q5 right: the loop, what the model outputs when it decides to use a tool, and where a result goes next and why. No misconception showed up in more than one answer, and there are no earlier grades to compare with, so I'm not calling anything a recurring pattern. The most important thing to fix is the belief in your q4 reason that the model runs tools itself; it matters for your design because you need to know which part of the assistant actually does things like booking equipment. Separately, q3 is a conceptual miss about what to expect from a stuck agent, and q6 is incomplete. First retry q3, the explanation in q4, and q6 without looking anything up. Then try this, and send everything back together.\n\nPractice 1 (target: who or what runs a tool): Your team wants to add a tool, order_filament(color), that orders 3D-printer filament through a supplier account protected by a password. A teammate plans to paste that password into the model's prompt so that orders will work. For an order to go through, does the model need the password? Say where the password has to be available, and why, in a sentence or two."
+}

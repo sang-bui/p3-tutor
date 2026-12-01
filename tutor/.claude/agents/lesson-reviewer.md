@@ -52,7 +52,7 @@ If you could not check something, say so; do not report it as passed.
 
 ## How to suggest fixes
 
-The lesson must still fit the requested minutes, and its visible words should stay near the budget of about 150 a minute.
+The lesson must still fit the requested minutes, which cover reading and working the exercises, so judge length by your table in check 6. Do not ask for more words to reach a number of words per minute; only the length range in `FORMATS.md` applies to visible words.
 So when a section is too dense, do not only suggest adding explanation: say what to cut, move to "Go further" or merge to make room, and which concepts matter most.
 Do not fix pace by squeezing the same ideas into fewer words, and do not suggest removing a stage of the practice progression.
 
