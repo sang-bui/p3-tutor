@@ -46,7 +46,7 @@ I think the grading loop was worth the additional 719.6k tokens because in s1 th
 Did the lesson get better by your own ratings, and what did the split cost against `c2-review`?
 Say in one sentence whether you would pay that price again.
 
-TODO: your answer to prompt 3.
+I don't think splitting the teach job paid off, with three of my ratings remaining the same and overall quality dropping from a 4 to a 3. While I preferred the new 3D printer challenge, some of the explanations felt overly condensed and pacing was still an issue. The lesson job used an additional 1.18M tokens (3.16M to 4.34M) and took 8.9 minutes longer while the factual score remained at 0.83. Based on these runs, I wouldn't pay that price again, though I do think the planner is worth exploring separately from the dedicated writer.
 
 ---
 
