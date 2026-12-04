@@ -64,7 +64,7 @@ TODO: your answer to prompt 4.
 Which component did you remove, and what did you predict would happen to quality and to cost before you ran it?
 Then the result, with the numbers of the ablation's run beside `final`'s, and what one run lets you claim and what it does not.
 
-TODO: your answer to prompt 5.
+I decided to remove the lesson planner since its individual contribution to lesson quality hasn't really been established. My prediction is that the factual score will remain relatively similar, though I expect the lesson to be somewhat less organized in terms of pacing and the progression of exercises. I also expect a reduction in token usage and generation time since the main agent will be responsible for both planning and writing without the additional subagent call.
 
 ---
 
