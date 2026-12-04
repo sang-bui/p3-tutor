@@ -1,0 +1,25 @@
+{
+  "name": "final-minus-lesson-planner",
+  "hash": "sha256:b13105eda74e1d4b7013ff636f400b6f3724b12feaebcba6517eda54c1ebfcdd",
+  "created_at": "2026-12-04T01:33:16Z",
+  "files": [
+    ".claude/agents/README.md",
+    ".claude/agents/grade-reviewer.md",
+    ".claude/agents/grader.md",
+    ".claude/hooks/keys_guard.py",
+    ".claude/settings.json",
+    ".claude/skills/grade/SKILL.md",
+    ".claude/skills/quiz/SKILL.md",
+    ".claude/skills/teach/SKILL.md",
+    ".claude/skills/teach/references/GLOSSARY-FORMAT.md",
+    ".claude/skills/teach/references/LEARNING-RECORD-FORMAT.md",
+    ".claude/skills/teach/references/LESSONS.md",
+    ".claude/skills/teach/references/MISSION-FORMAT.md",
+    ".claude/skills/teach/references/RESOURCES-FORMAT.md",
+    ".claude/skills/teach/references/lesson-template.html",
+    ".claude/skills/tutor/SKILL.md",
+    ".claude/tools/wordcount.py",
+    "CLAUDE.md",
+    "PREFERENCES.md"
+  ]
+}
