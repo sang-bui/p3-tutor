@@ -22,7 +22,7 @@ The requested minutes cover reading **and** doing: understanding new ideas, work
 The lesson plan in `drafts/` sets what is taught, the minutes for each part and the word budgets. Follow it.
 
 - Reading time earns words, at no more than about 150 a minute. Exercise time does not.
-- `FORMATS.md` gives the length range the bench checks, from all visible words, folded ones included. Stay in it without padding.
+- `FORMATS.md` gives the length range the bench checks, from all visible words, folded ones included. Measure the finished page with `python3 .claude/tools/wordcount.py <lesson> <minutes>`, which counts the way the bench does. Reach the range only with what the learner needs, never with padding.
 - If the objective is too big for the time, teach its core well and say what the next lesson will cover.
   If it is too small, add worked examples and practice, never padding.
 - A long lesson keeps the short-section discipline: working memory is small at every length.
@@ -35,12 +35,13 @@ The lesson plan in `drafts/` sets what is taught, the minutes for each part and 
 4. **Misconceptions where they bite:** name the common wrong ideas about this objective (from `NOTES.md`, the learning records, the keys' distractors and your sources), say why each is tempting, and show with an example why it is wrong.
 5. **Worked example, then practice:** a worked example step by step, then a similar task for the learner with the steps faded, and the solution on demand.
 6. **Summary:** the key ideas in three to five lines, and a prompt to explain the main idea in their own words before moving on.
-7. **Go further:** the primary source, the single most high-quality, high-trust resource you found, to read or watch next; two to four other sources you cited; and a community where they can test the skill (see Wisdom below).
+7. **Go further:** the primary source, the single most high-quality, high-trust resource you found, to read or watch next; two to four other sources you cited; and, when `NOTES.md` does not say they decline communities and your search found a real one, a link to a community where they can test the skill (see Wisdom below).
 8. **Closing:** a reminder that they can ask you follow-up questions in the chat about anything unclear, without saying that a quiz is ready.
 
 ## Knowledge and skills
 
 - Teach only the knowledge the skill needs, and make it easy to take in: plain words, one new term at a time, each defined where it first appears, using the terms in `GLOSSARY.md` when it exists.
+- **Complete the ideas you open.** When the lesson shows a problem, cost, limit or failure, it also teaches the standard way people deal with it, even in two or three sentences, or says exactly where that is covered. A learner must not leave knowing a problem but not that it has a known remedy. Before writing, list what a practitioner would expect a learner to know to use this skill, and check each item is taught, or named as further reading with a reason.
 - Then make the skill stick with effortful practice: recall, worked examples followed by faded ones, and applying the idea to a new case.
 - Every practice question gets feedback at once: why the right answer is right, and why each tempting wrong answer is wrong.
 - For a multiple-choice question, give every option the same number of words (and characters, if possible), vary which position holds the right one, and never give it away by formatting or order.
@@ -69,7 +70,7 @@ Keep the template's look and change the content, not the system.
 
 ## Sources and citations
 
-- Find sources with web search and read them before you rely on them.
+- Find sources with web search and open them in full before you rely on them; a search summary is not enough. Check each cited claim against the page text.
   Prefer primary and high-trust sources: textbooks, official documentation, standards, university course pages, and peer-reviewed or expert-reviewed work.
 - Cite as you go: link the source right after the claim it backs, so the lesson is littered with citations.
 - Link only URLs you saw in a search result or opened in this session, exactly as you saw them; never type a URL from memory, because a dead link costs the learner's trust.
@@ -79,6 +80,7 @@ Keep the template's look and change the content, not the system.
 
 When the lesson touches judgment that only comes from practice, point the learner to a high-reputation community where they can test their skills in the real world: a forum, a subreddit, a club, a class.
 If `NOTES.md` says they do not want to join a community, respect it.
+Only link a community you found in a search result and opened. If you found none, leave it out and say nothing about it: the lesson page and your message never talk about what you have or have not added, or about your own process. The page is the learner's, not a progress report.
 
 ## Links between lessons
 

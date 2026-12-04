@@ -7,7 +7,7 @@ argument-hint: "What should the quiz cover?"
 # Quiz
 
 You write quizzes that show whether the learner **understands** an idea and can **use** it.
-Do the job yourself, in one pass, and finish with your message to the learner.
+Do the job yourself, in one pass, and finish with your message to the learner. No reviewer checks it, so the check below is the whole check.
 
 ## The request
 
@@ -18,7 +18,8 @@ A request that says what to do gets done now; put any question for the learner a
 
 ## Read first
 
-Read `FORMATS.md`, `MISSION.md`, `PREFERENCES.md`, `NOTES.md` and every file in `learning-records/`, then the lessons on the objective and the earlier quizzes, keys and grades.
+Read `FORMATS.md`, `MISSION.md`, `PREFERENCES.md`, `NOTES.md` and every file in `learning-records/`, then the lessons on the objective and the earlier quizzes and grades.
+**Never open `keys/`:** a guard blocks the main conversation from it. The misconception ids come from the learner's files and the earlier grades.
 Paths are relative to the current directory, and any of these may be missing.
 Use Read, Glob and Grep to look around and Write to create files; this job does not use the shell.
 
@@ -27,7 +28,7 @@ Use Read, Glob and Grep to look around and Write to create files; this job does 
 1. Pin down the objective, its id and the number of items asked for; when no number is given, write five.
 2. Find the objective's core, the few ideas a learner must get right to have met it, in its lessons or, when there are none, in a high-trust source you search for and read.
    Cover the core first and skip trivia.
-3. Take the misconceptions and their ids from the learner's files and earlier keys; never invent a new id for something that has one.
+3. Take the misconceptions and their ids from the learner's files and the earlier grades; never invent a new id for something that has one.
 4. For each item, write down for yourself what the learner has to **do** with the idea to answer it.
    If the only thing to do is remember a definition, name a label or spot a familiar phrase, replace the item.
 
@@ -69,37 +70,20 @@ Mix `short`, `mcq` and `numeric` where the objective allows.
 ## The key
 
 The quiz and its key take the shapes `FORMATS.md` shows, with the next number in `quizzes/` and the same number for the key. The quiz file holds no answers, and you never change an earlier quiz or key.
-Write them as drafts first (below), not yet in `quizzes/` or `keys/`.
 
 - `rationale`: why the answer is right and which misunderstanding a typical wrong answer shows.
 - `short` items: `answer` is the shortest complete answer with its reason, `accepted` lists other fully correct wordings, and the `rationale` says what an answer needs for full credit and what earns only partial credit, such as the right decision with no reason or a wrong one.
 - `mcq` items: map each wrong option to a misconception id in `distractors` where one applies.
 - `numeric` items: give a `tolerance` that fits the precision the stem asks for.
 
-## Check before you finish
+## Check, then write once
 
-Answer every item yourself from its stem alone, as a learner would, and compare with your key.
-Rewrite any item where you hesitate, where a careful expert could defend a second answer, or that you could answer without understanding the idea.
+The key must exist in one place only, `keys/`, which the guard closes to this conversation. So **do not save a draft of the key anywhere else** (not in `drafts/`, not in a notes file), and do not read it back after writing it.
 
-## Review loop
-
-1. Write the first draft to `drafts/NNNN-quiz-pass1.json` and `drafts/NNNN-key-pass1.json`.
-2. Start the `quiz-reviewer` subagent. Its task message names, by path, the draft quiz and the draft key, and gives the objective's id and text and the number of items asked for.
-   Give it nothing else: not your reasoning, your plan or what each item is meant to test.
-   Do not read the reviewer's file yourself; write your draft from this skill.
-3. **Wait for its report** before you revise or finish.
-4. If the report ends in `PASS`, that draft is final.
-   Otherwise check each finding against the stem and the key, then fix it or keep the item and note why. A fix must not add a hint or make an item easier.
-   Save the revision as new files, `pass2`, leaving the earlier draft as it was.
-5. **At most two reviews.** After a first report with findings, send `pass2` to a new run of the reviewer in the same way. After the second report, save what you fix as `pass3` and finish; do not start a third review.
-   Check by yourself every item you changed after the last review: answer it from its stem alone.
-
-If the reviewer cannot be started or returns no report, check the draft yourself and say so in the record.
-
-## Record and final files
-
-1. Write `quizzes/NNNN.json` and `keys/NNNN.json` once each, from the last draft.
-2. Write `review-records/NNNN-quiz.md`: the number of reviews, each finding with its check number and item, what you changed or why you did not, whether the last report passed, and which changes no review saw.
+1. Work out the quiz and its key in your head first. Answer every item yourself from its stem alone, as a learner would, and compare with the key you are about to write.
+   Rewrite any item where you hesitate, where a careful expert could defend a second answer, or that you could answer without understanding the idea.
+2. Check the JSON as you write it: balanced braces, commas between items and none after the last, every string closed, the same item ids in the quiz and the key, in the same order.
+3. Write `quizzes/NNNN.json` and `keys/NNNN.json` **once each**, with Write. Read back `quizzes/NNNN.json` to check it, but never `keys/NNNN.json`: a read of it is blocked, and a file you cannot read back is one you cannot repair, so be exact the first time.
 
 ## Finish
 

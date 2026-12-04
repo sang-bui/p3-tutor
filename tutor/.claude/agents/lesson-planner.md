@@ -22,7 +22,7 @@ You do not need anything in `keys/`, `submissions/`, `quizzes/` or `grades/`, so
    - **teach:** needed to meet the objective or to do the final challenge;
    - **further reading:** useful, but the learner can meet the objective without it;
    - **leave out.**
-3. Every part of the objective stays in **teach**. For each taught idea, say what the learner must understand, including what it implies for their design, such as what it costs in money, time, reliability or limits, where that applies. An implication you list must get words and minutes in the plan.
+3. Every part of the objective stays in **teach**. For each taught idea, say what the learner must understand, including what it implies for their design, such as what it costs in money, time, reliability or limits, where that applies. An implication you list must get words and minutes in the plan. **Complete what you open:** for each problem, cost, limit or failure the plan teaches, also put in **teach** the standard way to deal with it, or say which part of the plan or which later lesson covers it. List what a practitioner would expect a learner to know to use this skill, and mark each item as taught, further reading with a reason, or left out with a reason.
 4. Count the new terms. A newcomer cannot take in many at once, so cut or move ideas until no section rushes.
 
 ## 2. Give everything realistic minutes
@@ -48,9 +48,11 @@ For each, describe the situation, what the learner does and which ideas it uses.
 
 Words follow from the minutes: only reading time earns words, and exercise time does not.
 For each section give a budget for the text the learner is meant to read in the time.
-List separately the text that is not read in the time, such as folded solutions and further reading.
+List separately the text that is not read in the time, such as folded solutions and feedback.
 
-`FORMATS.md` also gives a length range that counts all visible words, folded ones included. Give the estimated total and check that it falls in that range. If it does not, say so in the plan. Never add padding to reach it.
+`FORMATS.md` also gives a length range that counts all visible words, folded ones included. Work out the range for the requested minutes (the floor is 0.6 x 150 x minutes) and the estimated total of your plan.
+If the total is under the floor, close the gap **only with what the learner needs**: the reasoning in worked solutions, the feedback for each check, definitions. Say where those words go and how many. **Never** close it with further reading, ideas the plan left out, or text with no job. If the gap cannot be closed that way, say so in the plan and leave the total where it is: an honest plan under the floor is better than padding.
+After writing, the lesson will be measured with the bench's own counter, so the budgets should be ones a careful writer can keep.
 
 ## Write the plan
 
