@@ -138,11 +138,11 @@ TODO
 
 ### Session 1
 
-**Date:** TODO
+**Date:** 2026-12-05
 
-**Topic:** TODO
+**Topic:** hypothesis-testing-mean — Sequential hypothesis testing
 
-TODO
+I asked the tutor for a 30-minute introductory lesson on sequential hypothesis testing, particularly its mathematical foundations and applications to A/B testing and software deployments. I really liked how the tutor built upon the initial lesson through our conversation, especially when deriving Wald's identities one step at a time and comparing the approximate expected sample sizes against numerical results that account for overshoot. The quiz submission received a 5/5, and I appreciated that the feedback went beyond confirming the answers by asking more challenging questions about the underlying assumptions. Though one thing I would improve is how the lesson communicates the assumptions behind its numerical examples, particularly the 14% false positive rate, which was only properly contextualized after a follow-up question.
 
 ### Session 2
 
