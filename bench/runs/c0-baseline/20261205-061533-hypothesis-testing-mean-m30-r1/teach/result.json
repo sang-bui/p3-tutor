@@ -1,0 +1,180 @@
+{
+  "duration_api_ms": 245073,
+  "stop_reason": "end_turn",
+  "session_id": "1c3a80af-0906-4a15-9fa1-d2cefd58b64b",
+  "total_cost_usd": 0.76913035,
+  "usage": {
+    "input_tokens": 20,
+    "cache_creation_input_tokens": 82721,
+    "cache_read_input_tokens": 546424,
+    "output_tokens": 29144,
+    "output_tokens_details": {
+      "thinking_tokens": 5387
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 82721,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 588,
+        "cache_read_input_tokens": 92247,
+        "cache_creation_input_tokens": 1480,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1480
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 20,
+      "outputTokens": 29144,
+      "cacheReadInputTokens": 546424,
+      "cacheCreationInputTokens": 82721,
+      "webSearchRequests": 0,
+      "costUSD": 0.6770063999999999,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 5387,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 82721,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 81873,
+      "outputTokens": 12359,
+      "cacheReadInputTokens": 17515,
+      "cacheCreationInputTokens": 60656,
+      "webSearchRequests": 7,
+      "costUSD": 0.09212395,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 4053,
+      "cacheCreationEphemeral5mInputTokens": 60656,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [
+    {
+      "tool_name": "Bash",
+      "tool_use_id": "toolu_01KUoqUE7oVcAd2bUw166bLk",
+      "tool_input": {
+        "command": "cd /tmp/p3-acw_pnnn; for f in quizzes/0001.json keys/0001.json submissions/s1.json; do echo \"== $f\"; cat $f; done; ls -d lessons assets cheatsheets grades RESOURCES.md GLOSSARY.md 2>&1",
+        "description": "Show earlier quiz, key, submission and list folders"
+      }
+    },
+    {
+      "tool_name": "Bash",
+      "tool_use_id": "toolu_0194TRtb1zCXiiSvEmgQC6kw",
+      "tool_input": {
+        "command": "mkdir -p /tmp/p3-acw_pnnn/lessons /tmp/p3-acw_pnnn/cheatsheets; python3 -c \"\nimport math,statistics as s\nfor d in ([50,48,44,56,61,52,53,55,67,51],):\n  print(s.mean(d),s.stdev(d),(s.mean(d)-50)/(s.stdev(d)/math.sqrt(len(d))))\nprint((503.1-500)/(8/math.sqrt(16)))\nprint((41.2-40)/(3/math.sqrt(25)))\nd=[12.3,12.1,12.6,12.4,12.2,12.8,12.5,12.3,12.7]\nm=s.mean(d);sd=s.stdev(d);print(m,sd,(m-12.2)/(sd/3))\n\"",
+        "description": "Create folders and check example arithmetic"
+      }
+    },
+    {
+      "tool_name": "Bash",
+      "tool_use_id": "toolu_012LH1KkN89FaEzYt6pAzMFF",
+      "tool_input": {
+        "command": "sed -e '/<style>/,/<\\/style>/d' -e '/<script>/,/<\\/script>/d' -e 's/<[^>]*>/ /g' /tmp/p3-acw_pnnn/lessons/0001-one-sample-z-or-t.html | wc -w",
+        "description": "Count visible words in the lesson"
+      }
+    }
+  ],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 3,
+    "requested": {
+      "background": 0,
+      "foreground": 3,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 3,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "web-fetch": 3
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 30,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I wrote your 30-minute lesson on O2: **`lessons/0001-one-sample-z-or-t.html`**. Open it in a browser.\n\nBy the end, you should be able to look at an experiment, choose z, t or neither, calculate the statistic and explain your choice. It covers:\n\n- **Standard deviation vs. standard error**, using a bottle-filling machine\n- **z vs. t**, which depends on whether the population standard deviation is known, and why t has heavier tails\n- **Assumptions:** random sampling, independence, shape, sample size and outliers\n- **Practice:** a worked spacer-thickness example, a partly started problem and three mixed cases\n\nIt stops at calculating and interpreting the statistic. P-values and full conclusions are a good next lesson.\n\nThe main source is [OpenStax section 9.3](https://openstax.org/books/introductory-statistics-2e/pages/9-3-probability-distribution-needed-for-hypothesis-testing). The sample-size guidelines come from [Stat Trek](https://stattrek.com/hypothesis-test/mean) and are rough guides, not strict cutoffs. I also made a one-page cheat sheet at `cheatsheets/one-sample-z-t.html`.\n\nA five-question quiz (**quiz 0002**) is ready when you want it. You can also ask me about any part of the lesson.\n\nYour earlier quiz on hypotheses (`submissions/s1.json`) hasn't been graded yet. Would you like me to grade it next?",
+  "ttft_ms": 1514,
+  "type": "result",
+  "duration_ms": 236203,
+  "uuid": "8f1f3083-1750-4f6f-9afd-fdd58a40853f",
+  "ttft_stream_ms": 766,
+  "time_to_request_ms": 209,
+  "first_content_frame_ms": 767,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 20,
+      "outputTokens": 29144,
+      "cacheReadInputTokens": 546424,
+      "cacheCreationInputTokens": 82721,
+      "webSearchRequests": 0,
+      "costUSD": 0.6770063999999999,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 5387,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 82721,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 81873,
+      "outputTokens": 12359,
+      "cacheReadInputTokens": 17515,
+      "cacheCreationInputTokens": 60656,
+      "webSearchRequests": 7,
+      "costUSD": 0.09212395,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 4053,
+      "cacheCreationEphemeral5mInputTokens": 60656,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-26T09:36:48.883Z",
+  "written_at": "2026-12-05T06:19:32.980Z"
+}

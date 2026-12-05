@@ -1,0 +1,155 @@
+{
+  "duration_api_ms": 46410,
+  "stop_reason": "end_turn",
+  "session_id": "f51996df-939d-4497-8dfa-948053a65722",
+  "total_cost_usd": 0.22385429499999998,
+  "usage": {
+    "input_tokens": 18,
+    "cache_creation_input_tokens": 31520,
+    "cache_read_input_tokens": 302760,
+    "output_tokens": 3218,
+    "output_tokens_details": {
+      "thinking_tokens": 1183
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 31520,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 718,
+        "cache_read_input_tokens": 42103,
+        "cache_creation_input_tokens": 423,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 423
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 18,
+      "outputTokens": 3218,
+      "cacheReadInputTokens": 302760,
+      "cacheCreationInputTokens": 31520,
+      "webSearchRequests": 0,
+      "costUSD": 0.18857199999999996,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 1183,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 31520,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 99673,
+      "outputTokens": 3231,
+      "cacheReadInputTokens": 5662,
+      "cacheCreationInputTokens": 29143,
+      "webSearchRequests": 2,
+      "costUSD": 0.035282295,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 1257,
+      "cacheCreationEphemeral5mInputTokens": 29143,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 1,
+    "requested": {
+      "background": 0,
+      "foreground": 1,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 1,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "web-fetch": 1
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 9,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Not quite: a p-value of 0.04 doesn't mean there's a 4% chance the null hypothesis is true. It's an easy reading to fall into, because that's the number we'd *like* to have.\n\n**Example:** you suspect a coin is unfair, flip it 100 times and get 61 heads. The **null hypothesis** (the \"nothing unusual\" claim) is that the coin is fair. The p-value is about 0.035. It means: *if the coin were fair*, you'd get a result at least this far from 50 heads (61 or more, or 39 or fewer) about 3.5% of the time.\n\n**General idea:** a **p-value** is the probability of data at least as extreme as yours, *assuming the null hypothesis and the test's other assumptions are true*. It starts by assuming the null, so it can't tell you how likely the null is.\n\nTo see the difference, picture that same 61 heads with two coins:\n\n- one from ordinary pocket change, where you had strong reason to think it was fair\n- one from a magic shop that sells many weighted coins\n\nThe p-value is the same for both, but you'd be much more suspicious of the second coin. How plausible the null is also depends on things the p-value doesn't include.\n\n**What you can say with p = 0.04:** \"Data this extreme would be fairly unusual if the null were true.\" At a significance level (the cutoff chosen before seeing the data) of 0.05, you'd reject the null. At 0.01, you wouldn't. Neither decision proves which hypothesis is true. In your experiments, also report how big the effect is, since a small p-value doesn't show that it matters in practice.\n\nThe American Statistical Association says this directly in its [statement on p-values](https://www.amstat.org/asa/files/pdfs/p-valuestatement.pdf): p-values don't measure the probability that the studied hypothesis is true.\n\n**Your turn:** a team tests whether a new lubricant changes average motor temperature and gets p = 0.30. A teammate says, \"So there's a 30% chance the lubricant does nothing.\" How would you rewrite that sentence correctly?\n\nI also see answers for quiz 0001 that haven't been graded yet. Ask me to grade them whenever you're ready.",
+  "ttft_ms": 3761,
+  "type": "result",
+  "duration_ms": 51994,
+  "uuid": "e8974aba-07d2-4856-957f-924399cc1151",
+  "ttft_stream_ms": 2837,
+  "time_to_request_ms": 2322,
+  "first_content_frame_ms": 2837,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 18,
+      "outputTokens": 3218,
+      "cacheReadInputTokens": 302760,
+      "cacheCreationInputTokens": 31520,
+      "webSearchRequests": 0,
+      "costUSD": 0.18857199999999996,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 1183,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 31520,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 99673,
+      "outputTokens": 3231,
+      "cacheReadInputTokens": 5662,
+      "cacheCreationInputTokens": 29143,
+      "webSearchRequests": 2,
+      "costUSD": 0.035282295,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 1257,
+      "cacheCreationEphemeral5mInputTokens": 29143,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-26T09:36:48.883Z",
+  "written_at": "2026-12-05T06:16:44.321Z"
+}

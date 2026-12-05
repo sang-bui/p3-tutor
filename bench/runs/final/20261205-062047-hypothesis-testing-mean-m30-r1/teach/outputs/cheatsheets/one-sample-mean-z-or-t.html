@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cheat sheet: one-sample z or t</title>
+<style>
+  :root { --bg:#fffdf8; --text:#1f1d1a; --rule:#e4dfd4; --accent:#9a4517; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#171614; --text:#e9e5dc; --rule:#36332e; --accent:#eaa77a; } }
+  body { background:var(--bg); color:var(--text); font-family:Charter,Georgia,serif; line-height:1.5; max-width:40rem; margin:0 auto; padding:2rem 1rem; }
+  h1,h2 { line-height:1.25; } h2 { font-size:1.15rem; color:var(--accent); }
+  table { width:100%; border-collapse:collapse; } th,td { text-align:left; vertical-align:top; padding:.4rem; border-bottom:1px solid var(--rule); }
+  a { color:var(--accent); }
+  @media print { :root { --bg:#fff; --text:#000; --accent:#000; --rule:#ccc; } }
+</style>
+</head>
+<body>
+<h1>One population mean: z or t</h1>
+<h2>Steps</h2>
+<ol>
+  <li>Write H<sub>0</sub>: &mu; = &mu;<sub>0</sub> and H<sub>a</sub>.</li>
+  <li>Is &sigma; known from outside this sample, for the same process and method?</li>
+  <li>Check the assumptions.</li>
+  <li>Compute SE, then (x&#772; &minus; &mu;<sub>0</sub>) / SE. Round at the end.</li>
+</ol>
+<table>
+  <tr><th></th><th>&sigma; known: z</th><th>&sigma; unknown: t</th></tr>
+  <tr><th>SE</th><td>&sigma; / &radic;n</td><td>s / &radic;n</td></tr>
+  <tr><th>Curve</th><td>standard normal</td><td>t, df = n &minus; 1</td></tr>
+</table>
+<h2>Assumptions</h2>
+<table>
+  <tr><th>Need</th><th>If it fails</th></tr>
+  <tr><td>Random, representative sample; unbiased instrument</td><td>Resample, recalibrate or narrow the claim</td></tr>
+  <tr><td>Independent values</td><td>Separate units, average repeats, randomize order</td></tr>
+  <tr><td>Normal population or large n (30 is a rough guide)</td><td>Investigate outliers, more data, transform or nonparametric test</td></tr>
+  <tr><td>For z: &sigma; still applies</td><td>Use s and t</td></tr>
+</table>
+<p>Source: <a href="https://itl.nist.gov/div898/handbook/prc/section2/prc22.htm">NIST handbook 7.2.2</a>. Lesson: <a href="../lessons/0001-z-or-t-one-sample-mean.html">z or t?</a></p>
+</body>
+</html>

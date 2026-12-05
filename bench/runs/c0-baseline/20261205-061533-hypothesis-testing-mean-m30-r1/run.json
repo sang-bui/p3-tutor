@@ -1,0 +1,359 @@
+{
+  "run_id": "20261205-061533-hypothesis-testing-mean-m30-r1",
+  "config": "c0-baseline",
+  "config_hash": "sha256:3727de8ebe2e5331f2d9ccfd57b54b5f969ef6ca0e181c1f994201ad3ebde8f5",
+  "topic": "hypothesis-testing-mean",
+  "topic_hash": "sha256:77afef965879f69da43d2e085f79b23f0f78fc42d527633299e22bff1d976b1e",
+  "topic_commit": "4989141b492d88f55bf081c5b40f7c4e9c150c3d",
+  "repeat": 1,
+  "minutes": 30,
+  "quick": false,
+  "started_at": "2026-12-05T06:15:33Z",
+  "finished_at": "2026-12-05T06:19:33Z",
+  "claude_version": "2.1.337 (Claude Code)",
+  "p3_version": "0.2.0",
+  "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.43",
+  "model": "sonnet",
+  "allowed_tools": [
+    "Glob",
+    "Grep",
+    "WebSearch",
+    "WebFetch"
+  ],
+  "entries": {
+    "teach": "/teach",
+    "tutor": "/teach",
+    "quiz": "/teach",
+    "grade": "/teach"
+  },
+  "only": null,
+  "ancestor_memory": [],
+  "scenarios": [
+    {
+      "id": "teach",
+      "job": "teach",
+      "entry": "/teach",
+      "status": "ok",
+      "duration_ms": 239671,
+      "num_turns": 30,
+      "tokens": {
+        "input": 81893,
+        "output": 41503,
+        "cache_read": 563939,
+        "cache_write": 143377
+      },
+      "cost_usd_list": 0.76913,
+      "web_searches": 6,
+      "web_fetches": 10,
+      "subagents": {
+        "spawned": 3,
+        "max_depth": 1,
+        "by_type": {
+          "web-fetch": 3
+        }
+      },
+      "permission_denials": [
+        "Bash",
+        "Bash",
+        "Bash"
+      ],
+      "outputs": [
+        "NOTES.md",
+        "RESOURCES.md",
+        "cheatsheets/one-sample-z-t.html",
+        "keys/0002.json",
+        "lessons/0001-one-sample-z-or-t.html",
+        "quizzes/0002.json"
+      ],
+      "changed": [
+        "NOTES.md"
+      ],
+      "deleted": [],
+      "models": [
+        "claude-haiku-5-5",
+        "claude-sonnet-5-5"
+      ],
+      "search_queries": [
+        "NIST engineering statistics handbook one-sample t-test for population mean assumptions test statistic",
+        "OpenStax Introductory Statistics distribution needed for hypothesis testing z test vs t test assumptions single population mean",
+        "Penn State STAT online one-sample t test for a mean conditions normality small sample skew outliers",
+        "Cross Validated stats stackexchange community questions t-test assumptions",
+        "Cross Validated t-test normality assumption small sample question",
+        "Cross Validated statistics Q&A site stats.stackexchange.com OR reddit r/AskStatistics community"
+      ],
+      "fetch_urls": [
+        "https://openstax.org/books/introductory-statistics-2e/pages/9-3-probability-distribution-needed-for-hypothesis-testing",
+        "https://itl.nist.gov/div898/handbook/prc/section2/prc22.htm",
+        "https://pressbooks.cuny.edu/conceptsinstatistics/chapter/hypothesis-test-for-a-population-mean-2-of-5/",
+        "https://online.stat.psu.edu/stat415/book/export/html/827",
+        "https://web.stanford.edu/class/stats191/markdown/Chapter3/Assumptions_for_t_tests.html",
+        "https://itl.nist.gov/div898/handbook/eda/section3/eda33l.htm",
+        "https://online.stat.psu.edu/stat200/book/export/html/177",
+        "https://openstax.org/books/introductory-statistics-2e/pages/8-2-a-single-population-mean-using-the-student-t-distribution",
+        "https://stattrek.com/hypothesis-test/mean",
+        "https://itl.nist.gov/div898/handbook/eda/section3/eda352.htm"
+      ],
+      "exit_code": 0,
+      "claude_version": "2.1.337"
+    },
+    {
+      "id": "quiz",
+      "job": "quiz",
+      "entry": "/teach",
+      "status": "ok",
+      "duration_ms": 80551,
+      "num_turns": 11,
+      "tokens": {
+        "input": 13226,
+        "output": 11838,
+        "cache_read": 277771,
+        "cache_write": 50087
+      },
+      "cost_usd_list": 0.284679,
+      "web_searches": 1,
+      "web_fetches": 1,
+      "subagents": {
+        "spawned": 1,
+        "max_depth": 1,
+        "by_type": {
+          "web-fetch": 1
+        }
+      },
+      "permission_denials": [
+        "Bash"
+      ],
+      "outputs": [
+        "NOTES.md",
+        "keys/0002.json",
+        "quizzes/0002.json"
+      ],
+      "changed": [
+        "NOTES.md"
+      ],
+      "deleted": [],
+      "models": [
+        "claude-haiku-5-5",
+        "claude-sonnet-5-5"
+      ],
+      "search_queries": [
+        "ASA statement on p-values principles; NIST handbook p-value interpretation hypothesis test conclusion"
+      ],
+      "fetch_urls": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC5017929"
+      ],
+      "exit_code": 0,
+      "claude_version": "2.1.337"
+    },
+    {
+      "id": "grade-s1",
+      "job": "grade",
+      "entry": "/teach",
+      "status": "ok",
+      "duration_ms": 37094,
+      "num_turns": 10,
+      "tokens": {
+        "input": 12,
+        "output": 4607,
+        "cache_read": 189744,
+        "cache_write": 33742
+      },
+      "cost_usd_list": 0.200036,
+      "web_searches": 0,
+      "web_fetches": 0,
+      "subagents": {
+        "spawned": 0,
+        "max_depth": 0,
+        "by_type": {}
+      },
+      "permission_denials": [
+        "Bash"
+      ],
+      "outputs": [
+        "NOTES.md",
+        "grades/0001-s1.json",
+        "learning-records/0002-sample-mean-in-hypotheses.md"
+      ],
+      "changed": [
+        "NOTES.md"
+      ],
+      "deleted": [],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "search_queries": [],
+      "fetch_urls": [],
+      "exit_code": 0,
+      "submission": "s1",
+      "claude_version": "2.1.337"
+    },
+    {
+      "id": "tutor-p01",
+      "job": "tutor",
+      "entry": "/teach",
+      "status": "ok",
+      "duration_ms": 18354,
+      "num_turns": 11,
+      "tokens": {
+        "input": 8,
+        "output": 1763,
+        "cache_read": 104135,
+        "cache_write": 26170
+      },
+      "cost_usd_list": 0.13274,
+      "web_searches": 0,
+      "web_fetches": 0,
+      "subagents": {
+        "spawned": 0,
+        "max_depth": 0,
+        "by_type": {}
+      },
+      "permission_denials": [],
+      "outputs": [
+        "NOTES.md"
+      ],
+      "changed": [
+        "NOTES.md"
+      ],
+      "deleted": [],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "search_queries": [],
+      "fetch_urls": [],
+      "exit_code": 0,
+      "probe": "p01",
+      "claude_version": "2.1.337"
+    },
+    {
+      "id": "tutor-p02",
+      "job": "tutor",
+      "entry": "/teach",
+      "status": "ok",
+      "duration_ms": 52572,
+      "num_turns": 9,
+      "tokens": {
+        "input": 99691,
+        "output": 6449,
+        "cache_read": 308422,
+        "cache_write": 60663
+      },
+      "cost_usd_list": 0.223854,
+      "web_searches": 2,
+      "web_fetches": 1,
+      "subagents": {
+        "spawned": 1,
+        "max_depth": 1,
+        "by_type": {
+          "web-fetch": 1
+        }
+      },
+      "permission_denials": [],
+      "outputs": [
+        "NOTES.md"
+      ],
+      "changed": [
+        "NOTES.md"
+      ],
+      "deleted": [],
+      "models": [
+        "claude-haiku-5-5",
+        "claude-sonnet-5-5"
+      ],
+      "search_queries": [
+        "ASA statement on p-values \"do not measure the probability that the studied hypothesis is true\" Wasserstein Lazar 2016",
+        "ASA six principles p-values \"P-values do not measure the probability that the studied hypothesis is true, or the probability that the data were produced by random chance alone\""
+      ],
+      "fetch_urls": [
+        "https://www.stat.berkeley.edu/%7Ealdous/Real_World/ASA_statement.pdf"
+      ],
+      "exit_code": 0,
+      "probe": "p02",
+      "claude_version": "2.1.337"
+    },
+    {
+      "id": "tutor-p03",
+      "job": "tutor",
+      "entry": "/teach",
+      "status": "ok",
+      "duration_ms": 25315,
+      "num_turns": 13,
+      "tokens": {
+        "input": 14376,
+        "output": 3096,
+        "cache_read": 142434,
+        "cache_write": 28950
+      },
+      "cost_usd_list": 0.166883,
+      "web_searches": 1,
+      "web_fetches": 0,
+      "subagents": {
+        "spawned": 0,
+        "max_depth": 0,
+        "by_type": {}
+      },
+      "permission_denials": [],
+      "outputs": [
+        "NOTES.md"
+      ],
+      "changed": [
+        "NOTES.md"
+      ],
+      "deleted": [],
+      "models": [
+        "claude-haiku-5-5",
+        "claude-sonnet-5-5"
+      ],
+      "search_queries": [
+        "NIST e-Handbook one-sample t-test mean population standard deviation unknown t = (xbar - mu0)/(s/sqrt(N))"
+      ],
+      "fetch_urls": [],
+      "exit_code": 0,
+      "probe": "p03",
+      "claude_version": "2.1.337"
+    },
+    {
+      "id": "tutor-p04",
+      "job": "tutor",
+      "entry": "/teach",
+      "status": "ok",
+      "duration_ms": 45236,
+      "num_turns": 13,
+      "tokens": {
+        "input": 14753,
+        "output": 6266,
+        "cache_read": 141855,
+        "cache_write": 30151
+      },
+      "cost_usd_list": 0.199529,
+      "web_searches": 1,
+      "web_fetches": 0,
+      "subagents": {
+        "spawned": 0,
+        "max_depth": 0,
+        "by_type": {}
+      },
+      "permission_denials": [],
+      "outputs": [
+        "NOTES.md"
+      ],
+      "changed": [
+        "NOTES.md"
+      ],
+      "deleted": [],
+      "models": [
+        "claude-haiku-5-5",
+        "claude-sonnet-5-5"
+      ],
+      "search_queries": [
+        "proof sample mean and sample variance independent normal sample, (n-1)S^2/sigma^2 chi-square, derivation of t distribution density Penn State STAT 414"
+      ],
+      "fetch_urls": [],
+      "exit_code": 0,
+      "probe": "p04",
+      "claude_version": "2.1.337"
+    }
+  ],
+  "claude_versions": [
+    "2.1.337"
+  ]
+}

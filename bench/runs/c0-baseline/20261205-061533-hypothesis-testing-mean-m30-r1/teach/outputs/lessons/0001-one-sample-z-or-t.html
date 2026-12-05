@@ -1,0 +1,418 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="p3-minutes" content="30">
+  <meta name="p3-objective" content="O2">
+  <title>z or t? Testing one population mean</title>
+  <style>
+    :root { --bg:#fffdf8; --text:#1f1d1a; --muted:#6b665e; --rule:#e4dfd4; --accent:#9a4517; --accent-soft:#f7ede4; --warn:#8c2f39; --warn-soft:#f9eaec; --ok:#2f6b3a; --ok-soft:#e7f2e9;
+      --serif: Charter, "Bitstream Charter", "Iowan Old Style", Cambria, Georgia, serif; --sans: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
+    @media (prefers-color-scheme: dark) { :root { --bg:#171614; --text:#e9e5dc; --muted:#a49e93; --rule:#36332e; --accent:#eaa77a; --accent-soft:#2c231d; --warn:#f0a3ac; --warn-soft:#2f1f22; --ok:#9fd3a8; --ok-soft:#1c2a1f; } }
+    * { box-sizing:border-box; }
+    html { font-size:19px; -webkit-text-size-adjust:100%; }
+    body { margin:0; background:var(--bg); color:var(--text); font-family:var(--serif); line-height:1.6; }
+    main { max-width:40rem; margin:0 auto; padding:3rem 1.25rem 4rem; }
+    a { color:var(--accent); text-underline-offset:2px; }
+    h1,h2,h3 { line-height:1.25; font-weight:600; }
+    h1 { font-size:2.1rem; margin:.25rem 0 1rem; } h2 { font-size:1.45rem; margin:3rem 0 .75rem; } h3 { font-size:1.1rem; margin:2rem 0 .5rem; }
+    .kicker,.label,.meta,.section-time,figcaption,summary,th,nav.toc,footer.closing { font-family:var(--sans); }
+    .kicker { font-size:.78rem; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); }
+    .lead { font-size:1.15rem; }
+    .meta { display:flex; flex-wrap:wrap; gap:.5rem 1.25rem; font-size:.85rem; color:var(--muted); border-top:1px solid var(--rule); border-bottom:1px solid var(--rule); padding:.5rem 0; margin:1.5rem 0; }
+    nav.toc { font-size:.9rem; margin:1.5rem 0 2rem; } nav.toc ol { padding-left:1.2rem; margin:.4rem 0 0; }
+    .section-time { font-size:.8rem; font-weight:400; color:var(--muted); margin-left:.4rem; white-space:nowrap; }
+    dfn { font-style:normal; font-weight:600; }
+    aside.note { font-size:.9rem; color:var(--muted); border-left:2px solid var(--rule); padding-left:1rem; margin:1.25rem 0; }
+    .box,.check { border-radius:6px; padding:1rem 1.25rem; margin:1.75rem 0; }
+    .box > :first-child { margin-top:0; } .box > :last-child { margin-bottom:0; }
+    .label { display:block; font-size:.72rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; margin-bottom:.4rem; }
+    .mission { background:var(--accent-soft); } .mission .label,.check .label { color:var(--accent); }
+    .misconception { background:var(--warn-soft); border-left:4px solid var(--warn); } .misconception .label { color:var(--warn); }
+    .worked,.summary,.check { border:1px solid var(--rule); }
+    .formula { text-align:center; font-size:1.15rem; margin:1.25rem 0; padding:.6rem; background:var(--accent-soft); border-radius:6px; }
+    figure { margin:2rem 0; } figure svg { display:block; width:100%; height:auto; }
+    figcaption { font-size:.85rem; color:var(--muted); margin-top:.5rem; }
+    table { width:100%; border-collapse:collapse; font-size:.9rem; margin:1.5rem 0; }
+    th,td { text-align:left; vertical-align:top; padding:.45rem .5rem; border-bottom:1px solid var(--rule); }
+    th { font-size:.75rem; letter-spacing:.05em; text-transform:uppercase; color:var(--muted); }
+    .choices { list-style:none; padding:0; margin:.75rem 0 0; display:grid; gap:.5rem; }
+    .choices button { width:100%; text-align:left; font:inherit; font-size:.95rem; color:inherit; background:transparent; border:1px solid var(--rule); border-radius:6px; padding:.55rem .8rem; cursor:pointer; }
+    .choices button:hover { border-color:var(--accent); } .choices button:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+    .choices button.right { border-color:var(--ok); background:var(--ok-soft); } .choices button.wrong { border-color:var(--warn); background:var(--warn-soft); }
+    .feedback { font-size:.95rem; margin:.6rem 0 0; }
+    details { margin-top:.75rem; } summary { font-size:.85rem; color:var(--accent); cursor:pointer; }
+    footer.closing { margin-top:3rem; padding-top:1rem; border-top:1px solid var(--rule); font-size:.9rem; color:var(--muted); }
+    @media (max-width:32rem) { html { font-size:17px; } h1 { font-size:1.75rem; } }
+    @media print { :root { --bg:#fff; --text:#000; --muted:#444; --rule:#ccc; --accent:#000; --accent-soft:#f2f2f2; --warn:#000; --warn-soft:#f2f2f2; } html { font-size:11.5pt; } nav.toc { display:none; } .box,.check,figure,table { break-inside:avoid; } }
+  </style>
+</head>
+<body>
+<main>
+<header>
+  <div class="kicker">Lesson 1 &middot; 30 minutes</div>
+  <h1>z or t? Testing one population mean</h1>
+  <p class="lead">By the end of this lesson you can look at an experiment, decide whether a one-sample z or t statistic is appropriate (or neither), calculate it, and say why.</p>
+  <div class="meta">
+    <span>Objective O2</span><span>About 30 minutes</span><span>Cheat sheet: <a href="../cheatsheets/one-sample-z-t.html">one-sample z and t</a></span>
+  </div>
+  <div class="box mission">
+    <span class="label">Why this matters for you</span>
+    <p>You want to decide whether experimental data give enough evidence for a claim. The test statistic is the number that measures how far your data landed from the claim. If you pick the wrong one, or use it on data it can't handle, the conclusion built on it can mislead you.</p>
+  </div>
+</header>
+
+<nav class="toc" aria-label="In this lesson">
+  <strong>In this lesson</strong>
+  <ol>
+    <li><a href="#warm-up">Warm-up</a></li>
+    <li><a href="#s1">Spread of parts versus spread of averages</a></li>
+    <li><a href="#s2">One question picks z or t</a></li>
+    <li><a href="#s3">Why t has heavier tails</a></li>
+    <li><a href="#s4">Checking the assumptions</a></li>
+    <li><a href="#practice">Worked example and practice</a></li>
+    <li><a href="#summary">Summary</a></li>
+  </ol>
+</nav>
+
+<section id="warm-up">
+  <h2>Warm-up <span class="section-time">3 min</span></h2>
+  <p>Answer from memory before opening the solutions. Trying first is what makes the idea stick, even if you get it wrong.</p>
+  <div class="check">
+    <span class="label">Recall 1</span>
+    <p>A supplier says its cables have a mean breaking load of 900 N. You test 20 cables and get an average of 884 N. You want to know whether the true mean is below the claim. Write H<sub>0</sub> and H<sub>a</sub>.</p>
+    <details>
+      <summary>Check your answer</summary>
+      <p>H<sub>0</sub>: &mu; = 900 N and H<sub>a</sub>: &mu; &lt; 900 N, where &mu; is the mean breaking load of <em>all</em> the supplier's cables. Some books write the null as &mu; &ge; 900. Hypotheses are about the population mean &mu;. The 884 N is the sample mean x&#772;. It is your evidence, so it never appears inside a hypothesis.</p>
+    </details>
+  </div>
+  <div class="check">
+    <span class="label">Recall 2</span>
+    <p>If you drew a new sample of 20 cables, would you get 884 N again? What do we call the distribution of all the averages you could get?</p>
+    <details>
+      <summary>Check your answer</summary>
+      <p>Almost surely not. The average changes from sample to sample. The distribution of those possible averages is the <dfn>sampling distribution of the sample mean</dfn>. Today's whole method rests on it.</p>
+    </details>
+  </div>
+</section>
+
+<section id="s1">
+  <h2>Spread of parts versus spread of averages <span class="section-time">5 min</span></h2>
+  <p>Start with a filling machine. It is meant to put 500 mL into each bottle. Individual bottles vary, with a standard deviation of 8 mL.</p>
+  <p>You pull 16 bottles and average them. The average is 503.1 mL. Is that surprising if the machine is really centred on 500 mL?</p>
+  <p>A single bottle that is 3.1 mL high would be nothing special, since bottles often miss by 8 mL or so. But an <em>average</em> of 16 bottles is much steadier than one bottle. High bottles and low bottles partly cancel.</p>
+  <p>We need two different measures of spread:</p>
+  <p>The <dfn>standard deviation</dfn> describes how much individual measurements vary. We write &sigma; for the population value and s for the value calculated from your sample.</p>
+  <p>The <dfn>standard error</dfn> of the mean describes how much the sample average varies from one sample to the next. It is the standard deviation divided by the square root of the sample size n.</p>
+  <div class="formula">standard error = &sigma; / &radic;n &nbsp; (or, estimated from data, s / &radic;n)</div>
+  <p>For the bottles, the standard error is 8 / &radic;16 = 8 / 4 = 2 mL. So a typical 16-bottle average misses the true mean by about 2 mL, not 8 mL.</p>
+
+  <figure>
+    <svg viewBox="0 0 640 300" role="img" aria-labelledby="f1t">
+      <title id="f1t">A wide curve for single bottles and a narrow, tall curve for averages of sixteen bottles, both centred on 500 mL</title>
+      <line x1="30" y1="250" x2="610" y2="250" stroke="currentColor"/>
+      <path d="M40,248 C140,244 200,190 250,176 C285,166 300,164 320,164 C340,164 355,166 390,176 C440,190 500,244 600,248" fill="none" stroke="currentColor" stroke-width="2"/>
+      <path d="M240,249 C275,245 288,40 320,40 C352,40 365,245 400,249" fill="none" style="stroke:var(--accent)" stroke-width="3"/>
+      <line x1="351" y1="40" x2="351" y2="250" stroke="currentColor" stroke-dasharray="5 5"/>
+      <g fill="currentColor" font-family="system-ui, sans-serif" font-size="19">
+        <text x="320" y="278" text-anchor="middle">500</text>
+        <text x="358" y="278">503.1</text>
+        <text x="30" y="150">single bottles</text><text x="30" y="174">SD = 8 mL</text>
+        <text x="390" y="70" style="fill:var(--accent)">averages of 16</text><text x="390" y="94" style="fill:var(--accent)">SE = 2 mL</text>
+      </g>
+    </svg>
+    <figcaption>Figure 1 (sketch). The same 503.1 mL is unremarkable for one bottle but further out on the narrower curve for averages.</figcaption>
+  </figure>
+
+  <p>Now we can measure the surprise. A <dfn>test statistic</dfn> is a single number that says how far your result is from what the null hypothesis expects, in units of standard error.</p>
+  <div class="formula">test statistic = (sample mean &minus; hypothesized mean) / standard error</div>
+  <p>The <dfn>hypothesized mean</dfn>, written &mu;<sub>0</sub>, is the value in the null hypothesis. For the bottles, with H<sub>0</sub>: &mu; = 500:</p>
+  <p>(503.1 &minus; 500) / 2 = <strong>1.55</strong>.</p>
+  <p>Read it as a sentence: "My average is 1.55 standard errors above the claimed mean." A value near 0 means the data sit close to the claim. A value far from 0, in the direction of H<sub>a</sub>, counts as stronger evidence against H<sub>0</sub>. How far is "far enough" is the job of p-values and critical values, a later step.</p>
+  <p>Keep the sign. A negative statistic simply means your average came out below &mu;<sub>0</sub>.</p>
+
+  <div class="box misconception">
+    <span class="label">A common mix-up: standard deviation instead of standard error</span>
+    <p>It is tempting to divide by 8, because 8 is the number printed in the problem. That gives 3.1 / 8 = 0.39. But 0.39 compares your <em>average</em> with the scatter of <em>single bottles</em>. You tested an average, so divide by the spread of averages: 8 / &radic;16.</p>
+    <p>A quick check: with n &gt; 1, the standard error is always smaller than the standard deviation. If your denominator didn't shrink, you skipped &radic;n.</p>
+  </div>
+
+  <div class="check" data-check>
+    <span class="label">Check yourself</span>
+    <p>Bolt clamp forces in a sample of 36 joints have s = 12 N. What is the standard error of the mean?</p>
+    <ul class="choices">
+      <li><button type="button" data-correct="false" data-why="This divides by n = 36 itself. The formula uses the square root of n, which is 6.">About 0.33 newtons</button></li>
+      <li><button type="button" data-correct="false" data-why="That is s, the spread of individual joints. The average of 36 joints varies much less.">About 12.0 newtons</button></li>
+      <li><button type="button" data-correct="true" data-why="12 divided by the square root of 36 is 12 / 6 = 2.0 N.">About 2.00 newtons</button></li>
+    </ul>
+    <p class="feedback" aria-live="polite"></p>
+    <details><summary>Show the answer</summary><p>2.00 N, from 12 / &radic;36.</p></details>
+  </div>
+  <p>Notice what &radic;n does. To cut the standard error in half, you need four times as many measurements, not twice as many. That is useful when you plan an experiment.</p>
+</section>
+
+<section id="s2">
+  <h2>One question picks z or t <span class="section-time">5 min</span></h2>
+  <p>In the bottle example, we were told the standard deviation of all bottles was 8 mL. Suppose that came from years of records on this machine. Then &sigma; is treated as <em>known</em>.</p>
+  <p>Now suppose you have a brand-new machine with no history. All you have is your 16 bottles. You can calculate s from them, but s is only an estimate of &sigma;. A different 16 bottles would give a different s.</p>
+  <p>That difference decides the statistic. For a single mean, <a href="https://openstax.org/books/introductory-statistics-2e/pages/9-3-probability-distribution-needed-for-hypothesis-testing">OpenStax</a> uses the normal distribution when &sigma; is known and Student's t-distribution when it is unknown, provided the assumptions in the next sections hold.</p>
+  <table>
+    <thead><tr><th></th><th>One-sample z</th><th>One-sample t</th></tr></thead>
+    <tbody>
+      <tr><td>Use when</td><td>&sigma; is known</td><td>&sigma; is unknown; you use s</td></tr>
+      <tr><td>Statistic</td><td>z = (x&#772; &minus; &mu;<sub>0</sub>) / (&sigma;/&radic;n)</td><td>t = (x&#772; &minus; &mu;<sub>0</sub>) / (s/&radic;n)</td></tr>
+      <tr><td>Reference curve</td><td>Standard normal</td><td>t with n &minus; 1 degrees of freedom</td></tr>
+    </tbody>
+  </table>
+  <p>Both formulas appear in the <a href="https://itl.nist.gov/div898/handbook/prc/section2/prc22.htm">NIST engineering statistics handbook</a>. They have the same shape: signal on top, standard error on the bottom. Only the source of the spread changes.</p>
+  <p>The <dfn>standard normal</dfn> is the bell curve with mean 0 and standard deviation 1. <dfn>Degrees of freedom</dfn> (df) here equals n &minus; 1. It roughly counts how much independent information went into s: once you know the sample mean and all but one of the deviations from it, the last deviation is fixed (<a href="https://openstax.org/books/introductory-statistics-2e/pages/8-2-a-single-population-mean-using-the-student-t-distribution">OpenStax on the t-distribution</a>).</p>
+
+  <figure>
+    <svg viewBox="0 0 640 400" role="img" aria-labelledby="f2t">
+      <title id="f2t">Decision path: first check the sample is random and independent, then check shape and sample size, then ask whether sigma is known to choose z or t</title>
+      <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs>
+      <g fill="none" stroke="currentColor" stroke-width="1.5">
+        <rect x="40" y="10" width="360" height="60" rx="8"/>
+        <rect x="40" y="120" width="360" height="60" rx="8"/>
+        <rect x="40" y="230" width="360" height="50" rx="8"/>
+        <rect x="40" y="330" width="170" height="55" rx="8" style="stroke:var(--accent)"/>
+        <rect x="230" y="330" width="170" height="55" rx="8" style="stroke:var(--accent)"/>
+        <path d="M220,70 V117" marker-end="url(#ar)"/><path d="M220,180 V227" marker-end="url(#ar)"/>
+        <path d="M130,280 V327" marker-end="url(#ar)"/><path d="M310,280 V327" marker-end="url(#ar)"/>
+        <path d="M400,40 H447" marker-end="url(#ar)"/><path d="M400,150 H447" marker-end="url(#ar)"/>
+      </g>
+      <g fill="currentColor" font-family="system-ui, sans-serif" font-size="19" text-anchor="middle">
+        <text x="220" y="46">1. Random and independent?</text>
+        <text x="220" y="156">2. Mean roughly normal?</text>
+        <text x="220" y="262">3. Is &#963; known?</text>
+        <text x="125" y="364" style="fill:var(--accent)">yes: use z</text>
+        <text x="315" y="364" style="fill:var(--accent)">no: use t</text>
+        <text x="540" y="34">no: fix the</text><text x="540" y="58">data collection</text>
+        <text x="540" y="144">no: neither;</text><text x="540" y="168">rethink</text>
+      </g>
+    </svg>
+    <figcaption>Figure 2. The z-or-t question comes last. It only matters once the data can support either test.</figcaption>
+  </figure>
+
+  <div class="box misconception">
+    <span class="label">A common mix-up: "n is over 30, so use z"</span>
+    <p>This rule is tempting because many courses teach it, and with large samples z and t give very similar answers. Older practice used the normal curve as an approximation for large samples (<a href="https://openstax.org/books/introductory-statistics-2e/pages/8-2-a-single-population-mean-using-the-student-t-distribution">OpenStax</a>).</p>
+    <p>But the choice between z and t is about <em>what you know about &sigma;</em>. If you are using s, call it t, even with n = 200. Software handles the large df easily. Sample size matters for a different question: whether the shape assumption is safe.</p>
+  </div>
+
+  <p>In real engineering experiments, &sigma; is rarely truly known (<a href="https://openstax.org/books/introductory-statistics-2e/pages/9-3-probability-distribution-needed-for-hypothesis-testing">OpenStax</a>). A long, stable process record or a stated assumption in a problem can justify z. A standard deviation computed from today's sample cannot. Also ask whether old records still apply: a new operator, material or machine setting might change the spread.</p>
+
+  <div class="check" data-check>
+    <span class="label">Check yourself</span>
+    <p>You time 50 randomly chosen runs of a new 3D-print profile. You compute a mean and a standard deviation from those runs. No earlier data exist. Which statistic fits?</p>
+    <ul class="choices">
+      <li><button type="button" data-correct="true" data-why="Sigma is unknown and s came from this sample, so use t with 50 - 1 = 49 degrees of freedom.">A t statistic, df 49</button></li>
+      <li><button type="button" data-correct="false" data-why="The large sample does not make sigma known. It only makes z and t numerically close in how they are judged.">A z statistic, n large</button></li>
+      <li><button type="button" data-correct="false" data-why="The statistic is right, but degrees of freedom are n - 1 = 49, because the mean was estimated from the data.">A t statistic, df 50</button></li>
+    </ul>
+    <p class="feedback" aria-live="polite"></p>
+    <details><summary>Show the answer</summary><p>t with 49 degrees of freedom.</p></details>
+  </div>
+</section>
+
+<section id="s3">
+  <h2>Why t has heavier tails <span class="section-time">3 min</span></h2>
+  <p>Imagine measuring only 5 samples of a coating's thickness. By luck, those 5 might be unusually similar. Then s is too small, the standard error is too small, and your statistic comes out too big.</p>
+  <p>So when s stands in for &sigma;, large values of the statistic happen by chance more often than the normal curve predicts. The t-distribution accounts for this. It is a bell curve centred at 0, with a lower middle and <dfn>heavier tails</dfn>: more probability far from the centre. As df grows, it approaches the standard normal (<a href="https://openstax.org/books/introductory-statistics-2e/pages/8-2-a-single-population-mean-using-the-student-t-distribution">OpenStax</a>).</p>
+
+  <figure>
+    <svg viewBox="0 0 640 280" role="img" aria-labelledby="f3t">
+      <title id="f3t">The t curve with 4 degrees of freedom is lower at the centre and higher in the tails than the standard normal curve</title>
+      <line x1="30" y1="220" x2="610" y2="220" stroke="currentColor"/>
+      <polyline fill="none" stroke="currentColor" stroke-width="2" points="40,219.5 80,218 120,211 160,193 200,155 240,99 280,44 320,20 360,44 400,99 440,155 480,193 520,211 560,218 600,219.5"/>
+      <polyline fill="none" style="stroke:var(--accent)" stroke-width="3" stroke-dasharray="8 4" points="40,214 80,210 120,202 160,187 200,158 240,112 280,59 320,32 360,59 400,112 440,158 480,187 520,202 560,210 600,214"/>
+      <g fill="currentColor" font-family="system-ui, sans-serif" font-size="19" text-anchor="middle">
+        <text x="80" y="246">&#8722;3</text><text x="160" y="246">&#8722;2</text><text x="240" y="246">&#8722;1</text><text x="320" y="246">0</text><text x="400" y="246">1</text><text x="480" y="246">2</text><text x="560" y="246">3</text>
+        <text x="500" y="60">solid: normal</text><text x="500" y="88" style="fill:var(--accent)">dashed: t, df = 4</text>
+        <text x="560" y="180" style="fill:var(--accent)">heavier tail</text>
+      </g>
+    </svg>
+    <figcaption>Figure 3. Compare the two curves beyond &plusmn;2. A t value must travel further than a z value to be equally unusual.</figcaption>
+  </figure>
+
+  <p>Here is one concrete size. For a two-sided test at the 5% level, the normal cutoff is about 1.96. With 10 measurements (df = 9), the t cutoff is 2.262 (<a href="https://itl.nist.gov/div898/handbook/prc/section2/prc22.htm">NIST example</a>). A <dfn>cutoff</dfn> (or critical value) is the distance from zero the statistic must reach to reject H<sub>0</sub>.</p>
+  <p>A statistic of 2.10 would pass the normal cutoff but not the t cutoff. Using z when you should use t makes you overconfident: you would reject a true null more often than the 5% you intended. That is a higher Type I error rate.</p>
+
+  <div class="check" data-check>
+    <span class="label">Check yourself</span>
+    <p>Two studies use t. One has 6 measurements and one has 60. Which reference curve is closer to the standard normal?</p>
+    <ul class="choices">
+      <li><button type="button" data-correct="false" data-why="Fewer measurements mean a shakier s, so that curve has heavier tails and sits further from normal.">The 6-measurement study's curve</button></li>
+      <li><button type="button" data-correct="true" data-why="With df = 59, s is a much steadier estimate of sigma, so the t curve is close to normal.">The 60-measurement study's curve</button></li>
+      <li><button type="button" data-correct="false" data-why="The t curve changes with degrees of freedom. df = 5 and df = 59 give different curves.">Neither; both curves are identical</button></li>
+    </ul>
+    <p class="feedback" aria-live="polite"></p>
+    <details><summary>Show the answer</summary><p>The 60-measurement study, with df = 59.</p></details>
+  </div>
+</section>
+
+<section id="s4">
+  <h2>Checking the assumptions <span class="section-time">7 min</span></h2>
+  <p>You can type any numbers into a formula and get an answer. An <dfn>assumption</dfn> is a condition that must be reasonably true for that answer to mean what you think it means. Check three things, plus the type of data: a mean test needs numerical measurements, such as grams or volts.</p>
+
+  <h3>1. The sample is random</h3>
+  <p>A <dfn>simple random sample</dfn> gives every group of n items in the population the same chance of being chosen. OpenStax requires it for both the z and t tests (<a href="https://openstax.org/books/introductory-statistics-2e/pages/9-3-probability-distribution-needed-for-hypothesis-testing">source</a>).</p>
+  <p>Think of tasting soup. One spoonful works if the pot is stirred. If you skim only the top, a bigger spoon does not help.</p>
+  <p>In a lab, ask what population your sample can speak for. Ten parts from one batch tell you about that batch. They may not tell you about next month's production.</p>
+
+  <h3>2. The observations are independent</h3>
+  <p><dfn>Independent</dfn> means one measurement's error tells you nothing about the next one's. Suppose a sensor slowly drifts upward while you log it. Neighbouring readings are then alike. A thousand readings may carry far less information than a thousand separate trials, and s / &radic;n no longer describes the real uncertainty.</p>
+  <p>Repeated readings of <em>one</em> part also mostly show the instrument's scatter. They do not show how parts differ from each other.</p>
+  <p>You check independence mainly by examining how the data were collected. A plot of readings in time order can reveal drifts or cycles.</p>
+
+  <h3>3. The sample mean is roughly normal</h3>
+  <p>The z test needs a normal population <em>or</em> a sufficiently large sample. For the t test, OpenStax asks for an approximately normal population, and notes that with a sufficiently large sample it still works when the population is not (<a href="https://openstax.org/books/introductory-statistics-2e/pages/9-3-probability-distribution-needed-for-hypothesis-testing">source</a>).</p>
+  <p>Why does size help? By the <dfn>central limit theorem</dfn>, averages of many independent observations tend toward a normal shape, even when single observations are skewed. <dfn>Skewed</dfn> means one tail stretches much further than the other.</p>
+  <p>How large is "sufficiently large"? There is no magic number. One practical guide, from <a href="https://stattrek.com/hypothesis-test/mean">Stat Trek</a>, is:</p>
+  <table>
+    <thead><tr><th>Sample size</th><th>What the data should look like</th></tr></thead>
+    <tbody>
+      <tr><td>15 or fewer</td><td>Symmetric, one peak, no outliers</td></tr>
+      <tr><td>16 to 29</td><td>At most moderate skew, one peak, no outliers</td></tr>
+      <tr><td>30 or more</td><td>Usually fine if there are no outliers</td></tr>
+    </tbody>
+  </table>
+  <p>An <dfn>outlier</dfn> is a value far from the rest. Treat the table as a guide. Extremely skewed data may need far more than 30 observations. The same source says that for a small sample from a clearly non-normal population, neither z nor t is appropriate.</p>
+  <p>Stat Trek also asks that the population be at least 20 times the sample size. This matters when you sample a large fraction of a small lot.</p>
+
+  <h3>How to look</h3>
+  <p>Plot the raw data before calculating. A dot plot or histogram shows skew and outliers. A <dfn>normal probability plot</dfn> graphs your sorted data against the values expected from a normal distribution. Roughly a straight line supports normality; clear bends or stray points count against it (<a href="https://itl.nist.gov/div898/handbook/eda/section3/eda33l.htm">NIST</a>). With very few points, no plot can prove normality, so knowledge of the process matters too.</p>
+
+  <figure>
+    <svg viewBox="0 0 640 230" role="img" aria-labelledby="f4t">
+      <title id="f4t">Two dot plots: one roughly symmetric and compact, one bunched on the left with a single point far to the right</title>
+      <g stroke="currentColor"><line x1="30" y1="80" x2="610" y2="80"/><line x1="30" y1="190" x2="610" y2="190"/></g>
+      <g fill="currentColor">
+        <circle cx="190" cy="68" r="8"/><circle cx="240" cy="68" r="8"/><circle cx="285" cy="68" r="8"/><circle cx="285" cy="50" r="8"/><circle cx="320" cy="68" r="8"/><circle cx="320" cy="50" r="8"/><circle cx="355" cy="68" r="8"/><circle cx="355" cy="50" r="8"/><circle cx="400" cy="68" r="8"/><circle cx="450" cy="68" r="8"/>
+        <circle cx="80" cy="178" r="8"/><circle cx="100" cy="178" r="8"/><circle cx="100" cy="160" r="8"/><circle cx="122" cy="178" r="8"/><circle cx="122" cy="160" r="8"/><circle cx="145" cy="178" r="8"/><circle cx="175" cy="178" r="8"/><circle cx="220" cy="178" r="8"/><circle cx="285" cy="178" r="8"/>
+      </g>
+      <circle cx="570" cy="178" r="8" style="fill:var(--warn)"/>
+      <g fill="currentColor" font-family="system-ui, sans-serif" font-size="19"><text x="30" y="26">Sample A: roughly symmetric</text><text x="30" y="125">Sample B: skewed, with an outlier</text><text x="570" y="152" text-anchor="middle" style="fill:var(--warn)">outlier</text><text x="320" y="218" text-anchor="middle">measured value &#8594;</text></g>
+    </svg>
+    <figcaption>Figure 4. With n = 10, Sample A gives no clear reason to doubt a t test. Sample B does: one point would pull the mean and inflate s.</figcaption>
+  </figure>
+
+  <p>If you find an outlier, investigate it. Was it a typo, a loose clamp, a different material? Fix or exclude a value only for a documented reason, and report what you did. Never delete a point just because it spoils the result. If it is real, options include collecting more data or using a method that does not assume normality.</p>
+
+  <div class="box misconception">
+    <span class="label">A common mix-up: "a big sample fixes everything"</span>
+    <p>Because a large n helps with shape, it is tempting to think it cures any problem. It does not make a biased sample random, make drifting readings independent, or correct a miscalibrated gauge. A large biased sample gives a very precise answer to the wrong question.</p>
+  </div>
+
+  <div class="check" data-check>
+    <span class="label">Check yourself</span>
+    <p>To estimate mean strength for a whole month of production, a technician tests 80 parts, all taken from the first hour of the first day. What is the main problem?</p>
+    <ul class="choices">
+      <li><button type="button" data-correct="false" data-why="80 is a fairly large sample. Size is not the weak point here.">The sample is too small</button></li>
+      <li><button type="button" data-correct="false" data-why="An unknown sigma is normal; the t test is built for that. It would not fix where the parts came from.">The sigma value is unknown</button></li>
+      <li><button type="button" data-correct="true" data-why="First-hour parts were not randomly drawn from the month, so they cannot be trusted to represent it. A large n does not repair that.">The sample is not representative</button></li>
+    </ul>
+    <p class="feedback" aria-live="polite"></p>
+    <details><summary>Show the answer</summary><p>It is not a random sample of the month's production.</p></details>
+  </div>
+</section>
+
+<section id="practice">
+  <h2>Worked example and practice <span class="section-time">5 min</span></h2>
+  <div class="box worked">
+    <span class="label">Worked example</span>
+    <p>A spacer is designed to be 12.35 mm thick. You randomly pick 9 spacers from a large production run and measure each once, in mm:</p>
+    <p>12.2, 12.3, 12.4, 12.4, 12.5, 12.6, 12.6, 12.7, 12.8</p>
+    <p>Is there evidence the mean thickness differs from the design value? Find the right statistic.</p>
+    <ol>
+      <li><strong>Hypotheses.</strong> H<sub>0</sub>: &mu; = 12.35 and H<sub>a</sub>: &mu; &ne; 12.35, where &mu; is the mean thickness of all spacers in the run.</li>
+      <li><strong>Assumptions.</strong> The spacers were randomly picked, each is a separate part, and 9 is a small share of a large run. The values are symmetric around the middle with no outliers. So a mean test is reasonable, though 9 points can't prove normality.</li>
+      <li><strong>Choose.</strong> No &sigma; is given. We must estimate it, so use t.</li>
+      <li><strong>Sample mean.</strong> The values add to 112.5, so x&#772; = 112.5 / 9 = 12.50 mm.</li>
+      <li><strong>Sample standard deviation.</strong> Deviations from 12.5 are &minus;0.3, &minus;0.2, &minus;0.1, &minus;0.1, 0, 0.1, 0.1, 0.2, 0.3. Their squares add to 0.30. Divide by n &minus; 1 = 8 to get 0.0375. The square root is s = 0.1936 mm.</li>
+      <li><strong>Standard error.</strong> 0.1936 / &radic;9 = 0.1936 / 3 = 0.0645 mm.</li>
+      <li><strong>Statistic.</strong> t = (12.50 &minus; 12.35) / 0.0645 = <strong>2.32</strong>, with df = 8.</li>
+      <li><strong>Say it.</strong> "The sample mean is 2.32 estimated standard errors above the design thickness." The decision still needs a p-value or cutoff for df = 8.</li>
+    </ol>
+  </div>
+  <p>Keep extra digits during the calculation and round at the end. Rounding the standard error early can shift the final answer.</p>
+
+  <div class="check">
+    <span class="label">Your turn, with a start given</span>
+    <p>This data set is the worked example in the <a href="https://itl.nist.gov/div898/handbook/prc/section2/prc22.htm">NIST handbook</a>. Ten random measurements are: 50, 48, 44, 56, 61, 52, 53, 55, 67, 51. Test H<sub>0</sub>: &mu; = 50 against H<sub>a</sub>: &mu; &ne; 50. Assume the measurements are independent.</p>
+    <p>Given: x&#772; = 53.7 and s = 6.567. On paper, choose the statistic, name one assumption you should still check, then calculate the standard error, the statistic and df.</p>
+    <details>
+      <summary>Show a solution</summary>
+      <p>&sigma; is unknown, so use t. With only 10 values, plot them and look for strong skew or outliers; 67 is the one to look at.</p>
+      <p>Standard error = 6.567 / &radic;10 = 2.077. Then t = (53.7 &minus; 50) / 2.077 = 1.78, with df = 9.</p>
+      <p>NIST compares this with the cutoff 2.262 at the 5% level and does not reject H<sub>0</sub>. That is not proof that &mu; equals 50. It means these data are not strong enough evidence of a difference.</p>
+    </details>
+  </div>
+
+  <h3>Mixed cases: decide first, then calculate</h3>
+  <p>Real problems don't announce which method they need. For each, decide z, t or neither before opening the answer.</p>
+  <div class="check">
+    <span class="label">Case A</span>
+    <p>A scale's readings of a reference mass are known from long calibration records to be normal with &sigma; = 0.5 g. Four independent readings of a 10 g mass average 10.4 g. Test whether the mean reading differs from 10 g.</p>
+    <details><summary>Show a solution</summary><p>z, because &sigma; is known. The small n is acceptable because the readings are known to be normal. Standard error = 0.5 / &radic;4 = 0.25 g. z = (10.4 &minus; 10) / 0.25 = 1.60.</p></details>
+  </div>
+  <div class="check">
+    <span class="label">Case B</span>
+    <p>A random sample of 100 commute times from a large city shows mild skew and no outliers. The mean is 27 minutes and s = 15 minutes. Test whether the mean is below 30 minutes.</p>
+    <details><summary>Show a solution</summary><p>t, because &sigma; is unknown. With n = 100, mild skew is not a serious concern. Standard error = 15 / &radic;100 = 1.5. t = (27 &minus; 30) / 1.5 = &minus;2.00, with df = 99. The negative sign matches the direction of H<sub>a</sub>.</p></details>
+  </div>
+  <div class="check">
+    <span class="label">Case C</span>
+    <p>Seven repair times are 2, 2, 3, 3, 4, 5 and 41 hours. A colleague wants to test whether the mean repair time exceeds 4 hours.</p>
+    <details><summary>Show a solution</summary><p>Neither, on these data as they stand. The sample is tiny, strongly skewed and has an extreme value. Check the 41-hour record, think about the process, and gather more data or use a method that does not rely on normality. Having an unknown &sigma; does not by itself make t valid.</p></details>
+  </div>
+</section>
+
+<section id="summary">
+  <h2>Summary <span class="section-time">2 min</span></h2>
+  <div class="box summary">
+    <ul>
+      <li>A test statistic counts how many standard errors x&#772; lies from &mu;<sub>0</sub>.</li>
+      <li>Standard deviation describes individual values. Standard error, SD / &radic;n, describes averages.</li>
+      <li>&sigma; known: z. &sigma; unknown, using s: t with df = n &minus; 1.</li>
+      <li>First check random sampling, independence, and shape for your sample size.</li>
+      <li>A large n helps with shape. It does not fix bias or dependence.</li>
+    </ul>
+    <p><strong>Say it in your own words:</strong> without looking, explain to a lab partner why you divide by s / &radic;n, and why using s leads you to t instead of z. Then pick one experiment from your courses and name the assumption you'd worry about most.</p>
+  </div>
+</section>
+
+<section id="further">
+  <h2>Go further</h2>
+  <p><strong>Read next:</strong> <a href="https://openstax.org/books/introductory-statistics-2e/pages/9-3-probability-distribution-needed-for-hypothesis-testing">OpenStax, Introductory Statistics 2e, section 9.3</a>. It is a short, free textbook statement of which distribution to use and what each test assumes.</p>
+  <ul>
+    <li><a href="https://itl.nist.gov/div898/handbook/prc/section2/prc22.htm">NIST handbook 7.2.2</a>: both formulas and an engineering-style worked example.</li>
+    <li><a href="https://openstax.org/books/introductory-statistics-2e/pages/8-2-a-single-population-mean-using-the-student-t-distribution">OpenStax 8.2</a>: the t-distribution and degrees of freedom.</li>
+    <li><a href="https://itl.nist.gov/div898/handbook/eda/section3/eda33l.htm">NIST on normal probability plots</a>: how to look for non-normality.</li>
+    <li><a href="https://stattrek.com/hypothesis-test/mean">Stat Trek, test of a mean</a>: practical sample-size and shape conditions.</li>
+  </ul>
+  <p><strong>Test it with others:</strong> Cross Validated, the statistics question site on Stack Exchange, is a good place to ask about a real data set. Say how the data were collected and show a plot. A lab instructor or classmate can challenge your assumption checks too.</p>
+</section>
+
+<footer class="closing">
+  <p>Anything unclear? Ask me in the chat. I can explain any part again, another way, or go deeper.</p>
+  <p>A short quiz on this lesson is ready (quiz 0002). Ask me for it when you want to check what stuck.</p>
+</footer>
+</main>
+<script>
+  document.querySelectorAll("[data-check]").forEach(function (box) {
+    var buttons = box.querySelectorAll("button[data-correct]");
+    var out = box.querySelector(".feedback");
+    buttons.forEach(function (button) {
+      button.addEventListener("click", function () {
+        buttons.forEach(function (b) { b.classList.remove("right", "wrong"); });
+        var right = button.getAttribute("data-correct") === "true";
+        button.classList.add(right ? "right" : "wrong");
+        out.textContent = (right ? "Yes. " : "Not quite. ") + button.getAttribute("data-why");
+      });
+    });
+  });
+</script>
+</body>
+</html>

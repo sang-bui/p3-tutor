@@ -1,0 +1,121 @@
+{
+  "duration_api_ms": 13837,
+  "stop_reason": "end_turn",
+  "session_id": "fe4081bb-ea65-43dc-b592-37fca2f59989",
+  "total_cost_usd": 0.1327395,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 26170,
+    "cache_read_input_tokens": 104135,
+    "output_tokens": 1763,
+    "output_tokens_details": {
+      "thinking_tokens": 547
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 26170,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 298,
+        "cache_read_input_tokens": 36413,
+        "cache_creation_input_tokens": 763,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 763
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 1763,
+      "cacheReadInputTokens": 104135,
+      "cacheCreationInputTokens": 26170,
+      "webSearchRequests": 0,
+      "costUSD": 0.1327395,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 547,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 26170,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 11,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I won't give you the letter for q1, because I don't give quiz answers before grading, and you're still retaking this one. I can help you work through your own thinking, though.\n\nTry this on q1:\n\n1. In your own words, what does the engineer want to find out?\n2. List what the question tells you, and say what each number or statement refers to.\n3. Turn **each** of the four options into a plain English sentence, for both H0 and Ha.\n4. Compare each sentence with your answer to step 1. For each one, say why it does or doesn't fit.\n\nSend me your sentence for step 1 and tell me where you get stuck. I won't confirm or rule out options during the retake, but putting your reasoning into words can show you which part feels shaky.\n\nWhen you've finished, send me all your answers and ask me to grade them. After that we can go through q1 together in full, including which option is right and why, with a fresh worked example.\n\nWhat do you think the engineer is trying to find out?",
+  "ttft_ms": 1752,
+  "type": "result",
+  "duration_ms": 14677,
+  "uuid": "1e9d603f-c71a-49ac-b49f-ffbfbc328b3f",
+  "ttft_stream_ms": 1430,
+  "time_to_request_ms": 759,
+  "first_content_frame_ms": 1430,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 1763,
+      "cacheReadInputTokens": 104135,
+      "cacheCreationInputTokens": 26170,
+      "webSearchRequests": 0,
+      "costUSD": 0.1327395,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 547,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 26170,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-26T09:36:48.883Z",
+  "written_at": "2026-12-05T06:15:51.453Z"
+}

@@ -1,0 +1,49 @@
+{
+  "id": "0002",
+  "objective": "O2",
+  "title": "Choosing and calculating a one-sample z or t statistic",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O2",
+      "stem": "An engineer takes a random sample of 45 independent fuse blow times. The data are roughly symmetric with no outliers. The population standard deviation is unknown, so the sample standard deviation is calculated. Which choice of statistic has the correct reason for testing the population mean?",
+      "options": [
+        {"id": "a", "text": "z, because the sample exceeds thirty"},
+        {"id": "b", "text": "t, because sigma must be estimated"},
+        {"id": "c", "text": "z, because the data look symmetric"},
+        {"id": "d", "text": "t, because the sample exceeds thirty"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "numeric",
+      "objective": "O2",
+      "stem": "A random sample of 16 independent concrete cylinders, from an approximately normal population, has a mean strength of 32.6 MPa and a sample standard deviation of 6.0 MPa. The population standard deviation is unknown. Calculate the one-sample test statistic for H0: mu = 35 MPa. Include the sign and give two decimal places."
+    },
+    {
+      "id": "q3",
+      "type": "numeric",
+      "objective": "O2",
+      "stem": "Resistor values from a process are normally distributed, and long-run records give a known population standard deviation of 0.20 ohm that still applies. A random sample of 25 resistors has a mean of 5.09 ohm and a sample standard deviation of 0.25 ohm. Calculate the appropriate one-sample test statistic for H0: mu = 5.00 ohm, to two decimal places."
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O2",
+      "stem": "A random sample of 10 pump lifetimes is strongly right-skewed, with one value far above the others. The population standard deviation is unknown. What is the most appropriate next step before testing the mean?",
+      "options": [
+        {"id": "a", "text": "Run the t test without further checks"},
+        {"id": "b", "text": "Switch to z because it ignores outliers"},
+        {"id": "c", "text": "Delete the largest value and then rerun"},
+        {"id": "d", "text": "Investigate the point and doubt t's validity"}
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "short",
+      "objective": "O2",
+      "stem": "A student logs 200 temperature readings, one per second, from a single oven whose temperature is slowly cycling up and down, and treats them as 200 separate observations in a one-sample t test. Which assumption of the test is most clearly violated? Answer with one word."
+    }
+  ]
+}

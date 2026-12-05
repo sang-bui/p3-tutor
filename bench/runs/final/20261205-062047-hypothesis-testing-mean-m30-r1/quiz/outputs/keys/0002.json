@@ -1,0 +1,44 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "b",
+      "rationale": "The simulation assumes H0 is true, so 2100 / 100000 = 0.021 estimates the probability, under mu = 500, of a sample mean at least as large as 508. Option a treats the p-value as the probability that H0 is true. Option c treats it as the probability that chance alone produced the data. Option d confuses the spread of individual specimens with the sampling distribution of the mean (standard deviation versus standard error)."
+    },
+    {
+      "id": "q2",
+      "answer": "No: p = 0.18 > 0.05 means we fail to reject H0, which is only insufficient evidence that the mean exceeds 50 hours, not evidence that it does not (with only 8 parts, a real increase could easily be missed).",
+      "accepted": [
+        "No, failing to reject H0 does not show H0 is true; there is just not enough evidence that mean life is above 50 hours.",
+        "Disagree: the result is inconclusive, because a p-value above alpha is a lack of evidence for an increase, not proof of no increase."
+      ],
+      "rationale": "Full credit needs disagreement and the reason that failing to reject H0 is not evidence that H0 is true. Mentioning the small sample or low power is a welcome addition but not required. Partial credit: disagreeing with no reason or only 'the sample is small'; or saying fail to reject but adding a wrong claim, such as an 18% probability that H0 is true. Agreeing, or saying H0 is accepted as proven, shows the misunderstanding that a large p-value proves the null."
+    },
+    {
+      "id": "q3",
+      "answer": 0.961,
+      "tolerance": 0.0015,
+      "rationale": "The statistic is positive, on the opposite side from Ha: mu < 120. The two-sided p-value 0.078 puts 0.039 in each tail, and the planned p-value is the area below t = +1.80, which is 1 - 0.039 = 0.961. An answer of 0.039 halves the p-value without checking the direction (it is the upper tail). An answer of 0.078 leaves the two-sided value unchanged."
+    },
+    {
+      "id": "q4",
+      "answer": "c",
+      "rationale": "The tiny p-value is strong evidence that the mean is below 200 ms, but it does not measure the size of the effect. The estimated reduction of 0.4 ms is far below the required 10 ms, and the very large sample is what makes so small a difference detectable. Option a reads a small p-value as a large effect. Option b lets practical unimportance cancel statistical evidence. Option d reads 1 - p as the probability that the practical goal is met."
+    },
+    {
+      "id": "q5",
+      "answer": "No: with 20 tests at alpha = 0.05, a p-value below 0.05 can easily occur by chance even if no setting works (about 1 expected), so all 20 tests should be reported and setting 14 confirmed with new data or a multiple-testing correction.",
+      "accepted": [
+        "No, running 20 tests inflates the chance of at least one Type I error, so one p = 0.03 is weak evidence until setting 14 is retested on fresh data.",
+        "No: one false positive in 20 tests is expected even if none of the settings work, and reporting only the significant one hides that."
+      ],
+      "rationale": "Full credit needs rejecting the claim as it stands and the reason that testing 20 settings makes at least one false positive likely (or that selective reporting hides the 20 tests, so p = 0.03 overstates the evidence). A remedy is not required. Partial credit: rejecting with only a vague reason such as 'needs more data', or noting the 20 tests but claiming setting 14 is certainly a false positive or certainly does not work. Accepting because 0.03 < 0.05 is wrong."
+    },
+    {
+      "id": "q6",
+      "answer": "a",
+      "rationale": "The standard error s / sqrt(n) falls from 4 / 4 = 1.0 to 4 / 12 = 0.33, so t rises from 1.0 to 3.0 and the two-sided p-value drops to about 0.003. The estimated difference is still 1.0 N. Option b confuses standard deviation with standard error. Option c reads a smaller p-value as a larger effect. Option d treats added data with the same estimate as support for H0."
+    }
+  ]
+}

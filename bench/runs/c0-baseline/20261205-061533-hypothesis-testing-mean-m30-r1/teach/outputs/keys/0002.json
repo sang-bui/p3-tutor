@@ -1,0 +1,34 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "b",
+      "rationale": "Sigma is unknown and estimated by s, so t is the statistic. Sample size bears on the shape assumption, not on whether sigma is known.",
+      "distractors": {"a": "M3", "c": "M3", "d": "M3"}
+    },
+    {
+      "id": "q2",
+      "answer": -1.6,
+      "tolerance": 0.01,
+      "rationale": "SE = 6.0 / sqrt(16) = 1.5, so t = (32.6 - 35) / 1.5 = -1.60. An answer of -0.40 divides by s instead of the standard error (M4). An answer of 1.60 has lost the sign."
+    },
+    {
+      "id": "q3",
+      "answer": 2.25,
+      "tolerance": 0.01,
+      "rationale": "Sigma is known, so z = (5.09 - 5.00) / (0.20 / sqrt(25)) = 0.09 / 0.04 = 2.25. An answer of 1.80 uses s although sigma is known. An answer of 0.45 omits sqrt(n) (M4)."
+    },
+    {
+      "id": "q4",
+      "answer": "d",
+      "rationale": "With n = 10, strong skew and an extreme value undermine the t test. The point should be investigated; it should not be removed without a documented reason, and z does not protect against outliers."
+    },
+    {
+      "id": "q5",
+      "answer": "independence",
+      "accepted": ["independent", "independent observations", "independence of observations", "the independence assumption", "independence assumption"],
+      "rationale": "Readings taken a second apart during a slow cycle are strongly related to their neighbours, so they are not independent. A large number of readings does not repair this (M5)."
+    }
+  ]
+}

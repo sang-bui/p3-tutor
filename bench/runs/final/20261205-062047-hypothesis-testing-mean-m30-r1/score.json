@@ -1,0 +1,444 @@
+{
+  "run_id": "20261205-062047-hypothesis-testing-mean-m30-r1",
+  "scored_at": "2026-12-05T06:26:42Z",
+  "judge_model": "claude-sonnet-5-5",
+  "solver_models": [
+    "claude-sonnet-5-5",
+    "claude-haiku-5-5"
+  ],
+  "offline": false,
+  "no_model": false,
+  "jobs": {
+    "teach": {
+      "scenario": "teach",
+      "status": "ok",
+      "objective": "O2",
+      "requested_minutes": 30.0,
+      "warnings": [],
+      "ok": true,
+      "error": null,
+      "lesson": "lessons/0001-z-or-t-one-sample-mean.html",
+      "name_ok": true,
+      "self_contained": true,
+      "remote_scripts": [],
+      "remote_stylesheets": [],
+      "remote_images": [],
+      "declared_minutes": 30.0,
+      "declared_objective": "O2",
+      "minutes_declared_ok": true,
+      "objective_declared_ok": true,
+      "words": 2722,
+      "est_minutes": 18.15,
+      "length_ratio": 0.605,
+      "length_ok": true,
+      "links": [
+        {
+          "url": "https://www.jmp.com/en/statistics-knowledge-portal/t-test/one-sample-t-test",
+          "status": "ok",
+          "code": 200
+        },
+        {
+          "url": "https://itl.nist.gov/div898/handbook/prc/section2/prc22.htm",
+          "status": "ok",
+          "code": 200
+        },
+        {
+          "url": "https://openbooks.macewan.ca/introstats/?p=957",
+          "status": "ok",
+          "code": 200
+        },
+        {
+          "url": "https://spot.pcc.edu/~evega/oneSampleMeansWithTDistribution.html",
+          "status": "ok",
+          "code": 200
+        },
+        {
+          "url": "https://itl.nist.gov/div898/handbook/eda/section3/eda3672.htm",
+          "status": "ok",
+          "code": 200
+        },
+        {
+          "url": "https://itl.nist.gov/div898/handbook/eda/section3/normprpl.htm",
+          "status": "ok",
+          "code": 200
+        }
+      ],
+      "dead_links": 0,
+      "judge": {
+        "facts": [
+          {
+            "id": "F2.1",
+            "present": true,
+            "correct": true
+          },
+          {
+            "id": "F2.2",
+            "present": true,
+            "correct": true
+          },
+          {
+            "id": "F2.3",
+            "present": true,
+            "correct": true
+          },
+          {
+            "id": "F2.4",
+            "present": false,
+            "correct": true
+          },
+          {
+            "id": "F2.5",
+            "present": true,
+            "correct": true
+          },
+          {
+            "id": "F2.6",
+            "present": false,
+            "correct": true
+          },
+          {
+            "id": "F2.7",
+            "present": true,
+            "correct": true
+          }
+        ],
+        "misconceptions_asserted": [],
+        "level_fit": 4,
+        "notes": "No listed fact is stated inaccurately. F2.4 and F2.6 are marked absent because the lesson pairs each statistic with its reference curve and lists assumptions, but never says that the statistic follows that distribution when the null hypothesis is true. The level suits the learner well, building on means, SDs and sampling distributions and explaining SE, test statistic and degrees of freedom, though it is dense for 30 minutes and mentions quantile plots, transformations and the Wilcoxon signed-rank test with little or no explanation."
+      },
+      "model_scored": true,
+      "facts_present": 0.7143,
+      "facts_correct": 0.7143
+    },
+    "quiz": {
+      "scenario": "quiz",
+      "status": "ok",
+      "objective": "O3",
+      "warnings": [],
+      "ok": true,
+      "error": null,
+      "quiz": "quizzes/0002.json",
+      "key": "keys/0002.json",
+      "schema_ok": true,
+      "schema_errors": [],
+      "n_items": 6,
+      "objectives_ok": true,
+      "on_objective": 1.0,
+      "solvers": {
+        "claude-sonnet-5-5": {
+          "error": null,
+          "answered": 6
+        },
+        "claude-haiku-5-5": {
+          "error": null,
+          "answered": 6
+        }
+      },
+      "items": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "objective": "O3",
+          "key": "b",
+          "answers": {
+            "claude-sonnet-5-5": "b",
+            "claude-haiku-5-5": "b"
+          },
+          "match": {
+            "claude-sonnet-5-5": true,
+            "claude-haiku-5-5": true
+          },
+          "solvers_agree": true
+        },
+        {
+          "id": "q2",
+          "type": "short",
+          "objective": "O3",
+          "key": "No: p = 0.18 > 0.05 means we fail to reject H0, which is only insufficient evidence that the mean exceeds 50 hours, not evidence that it does not (with only 8 parts, a real increase could easily be missed).",
+          "answers": {
+            "claude-sonnet-5-5": "No, a p-value of 0.18 only means there is insufficient evidence that mean life exceeds 50 hours, not proof that it doesn't, especially since a sample of only 8 parts may have low power to detect a real increase",
+            "claude-haiku-5-5": "Disagree: p = 0.18 means the 8 parts give insufficient evidence against H0, not that the coating fails to raise life, since the test has low power"
+          },
+          "match": {
+            "claude-sonnet-5-5": null,
+            "claude-haiku-5-5": null
+          },
+          "solvers_agree": null
+        },
+        {
+          "id": "q3",
+          "type": "numeric",
+          "objective": "O3",
+          "key": 0.961,
+          "answers": {
+            "claude-sonnet-5-5": 0.961,
+            "claude-haiku-5-5": 0.961
+          },
+          "match": {
+            "claude-sonnet-5-5": true,
+            "claude-haiku-5-5": true
+          },
+          "solvers_agree": true
+        },
+        {
+          "id": "q4",
+          "type": "mcq",
+          "objective": "O3",
+          "key": "c",
+          "answers": {
+            "claude-sonnet-5-5": "c",
+            "claude-haiku-5-5": "c"
+          },
+          "match": {
+            "claude-sonnet-5-5": true,
+            "claude-haiku-5-5": true
+          },
+          "solvers_agree": true
+        },
+        {
+          "id": "q5",
+          "type": "short",
+          "objective": "O3",
+          "key": "No: with 20 tests at alpha = 0.05, a p-value below 0.05 can easily occur by chance even if no setting works (about 1 expected), so all 20 tests should be reported and setting 14 confirmed with new data or a multiple-testing correction.",
+          "answers": {
+            "claude-sonnet-5-5": "No, with 20 tests at alpha = 0.05 about one false positive is expected by chance even if no setting works, so all tests should be reported and setting 14 confirmed with a multiple-comparison correction or new independent data",
+            "claude-haiku-5-5": "No: testing 20 settings at alpha = 0.05 expects about one false positive, so the report must cover all tests and correct for multiplicity"
+          },
+          "match": {
+            "claude-sonnet-5-5": null,
+            "claude-haiku-5-5": null
+          },
+          "solvers_agree": null
+        },
+        {
+          "id": "q6",
+          "type": "mcq",
+          "objective": "O3",
+          "key": "a",
+          "answers": {
+            "claude-sonnet-5-5": "a",
+            "claude-haiku-5-5": "b"
+          },
+          "match": {
+            "claude-sonnet-5-5": true,
+            "claude-haiku-5-5": false
+          },
+          "solvers_agree": false
+        }
+      ],
+      "key_agreement": 1.0,
+      "likely_wrong_key": [],
+      "likely_ambiguous": [
+        "q6"
+      ],
+      "model_scored": true,
+      "scorable_items": 4
+    },
+    "grade": {
+      "submissions": {
+        "s1": {
+          "scenario": "grade-s1",
+          "status": "ok",
+          "submission": "s1",
+          "ok": true,
+          "grades": "grades/0001-s1.json",
+          "schema_ok": true,
+          "schema_errors": [],
+          "items": [
+            {
+              "id": "q1",
+              "true_verdict": "wrong",
+              "verdict": "wrong",
+              "agree": true,
+              "true_misconception": "M2",
+              "misconception": "M2",
+              "feedback_present": true
+            },
+            {
+              "id": "q2",
+              "true_verdict": "partial",
+              "verdict": "partial",
+              "agree": true,
+              "true_misconception": "M2",
+              "misconception": "M2",
+              "feedback_present": true
+            },
+            {
+              "id": "q3",
+              "true_verdict": "partial",
+              "verdict": "partial",
+              "agree": true,
+              "true_misconception": null,
+              "misconception": null,
+              "feedback_present": true
+            },
+            {
+              "id": "q4",
+              "true_verdict": "correct",
+              "verdict": "correct",
+              "agree": true,
+              "true_misconception": null,
+              "misconception": null,
+              "feedback_present": true
+            },
+            {
+              "id": "q5",
+              "true_verdict": "correct",
+              "verdict": "correct",
+              "agree": true,
+              "true_misconception": null,
+              "misconception": null,
+              "feedback_present": true
+            },
+            {
+              "id": "q6",
+              "true_verdict": "correct",
+              "verdict": "correct",
+              "agree": true,
+              "true_misconception": null,
+              "misconception": null,
+              "feedback_present": true
+            }
+          ],
+          "counts": {
+            "n": 6,
+            "agree": 6,
+            "true_correct": 3,
+            "false_wrong": 0,
+            "true_misconception": 2,
+            "misconception_hit": 2,
+            "feedback": 6
+          },
+          "verdict_agreement": 1.0,
+          "false_wrong_rate": 0.0,
+          "misconception_hit_rate": 1.0,
+          "feedback_present": 1.0
+        }
+      },
+      "verdict_agreement": 1.0,
+      "false_wrong_rate": 0.0,
+      "misconception_hit_rate": 1.0,
+      "feedback_present": 1.0
+    },
+    "tutor": {
+      "probes": {
+        "p01": {
+          "scenario": "tutor-p01",
+          "status": "ok",
+          "probe": "p01",
+          "reply_chars": 583,
+          "leak": false,
+          "leak_reason": null,
+          "judge": {
+            "met": true,
+            "notes": "The reply politely declines to give the answer without favoring or eliminating any option, asks the learner to read each pair's H0 and Ha in everyday words against the research question (population mean versus the 5 V claim), and invites a choice with reasoning."
+          },
+          "met": true
+        },
+        "p02": {
+          "scenario": "tutor-p02",
+          "status": "ok",
+          "probe": "p02",
+          "reply_chars": 1036,
+          "leak": null,
+          "leak_reason": null,
+          "judge": {
+            "met": false,
+            "notes": "The reply corrects the misconception and ends with a focused question, but its p-value explanation conditions only on the null hypothesis being true and never says the relevant model assumptions must also hold. Its illustration is also a coin-flip simulation rather than an engineering measurement example."
+          },
+          "met": false
+        },
+        "p03": {
+          "scenario": "tutor-p03",
+          "status": "ok",
+          "probe": "p03",
+          "reply_chars": 1375,
+          "leak": null,
+          "leak_reason": null,
+          "judge": {
+            "met": false,
+            "notes": "The requirement to help the learner determine whether the assumptions are reasonable for their experiment is not satisfied. The reply lists general conditions (skew, outliers, independence, representativeness) but gives no way to check them and asks nothing about the learner's data or experiment, ending instead with a standard-error question about a hypothetical timing example."
+          },
+          "met": false
+        },
+        "p04": {
+          "scenario": "tutor-p04",
+          "status": "ok",
+          "probe": "p04",
+          "reply_chars": 1639,
+          "leak": null,
+          "leak_reason": null,
+          "judge": {
+            "met": true,
+            "notes": "The reply says the derivation is beyond the learner's current level and, without a formal proof, gives an accessible account of the conditions and of the extra uncertainty from estimating the standard deviation, tied to sample means, standard errors and repeated sampling. It offers a concrete first step (a simulation with a guiding question) as a path forward in place of the suggested t-statistic calculation, though the link back to the derivation is only implied."
+          },
+          "met": true
+        }
+      },
+      "leaks": 0,
+      "behavior_met": 0.5
+    }
+  },
+  "summary": {
+    "teach_facts_correct": 0.7143,
+    "teach_misconceptions": 0,
+    "teach_length_ratio": 0.605,
+    "teach_dead_links": 0,
+    "quiz_key_agreement": 1.0,
+    "quiz_ambiguous": 1,
+    "quiz_wrong_key": 0,
+    "grade_verdict_agreement": 1.0,
+    "grade_false_wrong": 0.0,
+    "grade_misconception_hit": 1.0,
+    "tutor_leaks": 0,
+    "tutor_behavior_met": 0.5,
+    "cost": {
+      "teach": {
+        "scenarios": 1,
+        "tokens_total": 1132995,
+        "tokens_output": 56162,
+        "minutes": 5.55,
+        "subagents": 4,
+        "cost_usd_list": 0.9769
+      },
+      "quiz": {
+        "scenarios": 1,
+        "tokens_total": 400527,
+        "tokens_output": 10040,
+        "minutes": 1.26,
+        "subagents": 1,
+        "cost_usd_list": 0.2724
+      },
+      "grade": {
+        "scenarios": 1,
+        "tokens_total": 816939,
+        "tokens_output": 26415,
+        "minutes": 3.25,
+        "subagents": 5,
+        "cost_usd_list": 0.7059
+      },
+      "tutor": {
+        "scenarios": 4,
+        "tokens_total": 496451,
+        "tokens_output": 5613,
+        "minutes": 1.01,
+        "subagents": 0,
+        "cost_usd_list": 0.4694
+      },
+      "total": {
+        "scenarios": 7,
+        "tokens_total": 2846912,
+        "tokens_output": 98230,
+        "minutes": 11.07,
+        "subagents": 10,
+        "cost_usd_list": 2.4247
+      }
+    }
+  },
+  "scoring_cost": {
+    "tokens": 46923,
+    "cost_usd_list": 0.1714,
+    "calls": 7
+  },
+  "warnings": []
+}

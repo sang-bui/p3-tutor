@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s1",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "wrong",
+      "misconception": "M2",
+      "feedback": "Not quite: you had the right number (5) and the right two-sided sign (!=), but option a uses x_bar, the sample mean, which is the average of the 40 sensors you measured. Hypotheses are about mu, the population mean (the average for all the sensors), so the answer is b: H0: mu = 5, Ha: mu != 5. You already know x_bar is 5.2, so there is nothing about it left to test; the open question is what mu is."
+    },
+    {
+      "id": "q2",
+      "verdict": "partial",
+      "misconception": "M2",
+      "feedback": "Your number and arithmetic are right: 250 - (250 * 0.12) = 220 watts. The error is writing x_bar = 220: the null hypothesis is about the new system's population (long-run) mean power, mu, not the average of one set of measurements. Write H0: mu = 220 (or mu >= 220) and Ha: mu < 220, since a reduction of more than 12% means using less than 220 watts."
+    },
+    {
+      "id": "q3",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "Your hypotheses are correct (H0: mu = 8, Ha: mu > 8), and you defined mu well as the average for all the new batteries. The missing part is the explanation the question asked for: why Ha points upward. Add a sentence such as \"Ha is mu > 8 because the company wants to establish that the average operating time exceeds 8 hours, and the claim you seek evidence for goes in Ha.\""
+    },
+    {
+      "id": "q4",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct: keep Ha: mu < 120. The direction comes from the research question, set before seeing data. A sample mean of 126 simply gives no evidence for \"less than 120\"; switching direction afterwards would let the data choose the question it is then used to answer."
+    },
+    {
+      "id": "q5",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct: H0: mu = 80 is a statement about the population mean only. Individual products can weigh 79 or 81 grams, and a sample can average something other than 80, while mu is still exactly 80."
+    },
+    {
+      "id": "q6",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct: H0: mu = 15, Ha: mu != 15, and your reason is the key idea. The 14.3 is x_bar, what this group happened to give, while the hypotheses are about mu, the average across the whole population. Use this same check on q1 and q2."
+    }
+  ],
+  "summary": "You got q4, q5 and q6 right: you keep the direction of Ha tied to the original question, and you can say what a null hypothesis describes. The main thing to fix is x_bar versus mu: you explained the difference well in q6 but used x_bar in your hypotheses in q1 and q2. Also answer every part of a question, since q3 needed the reason for the direction. Next step: rewrite the hypotheses for q1 and q2 using mu, and before finishing any pair, check that each side is about the population and that no x_bar appears."
+}

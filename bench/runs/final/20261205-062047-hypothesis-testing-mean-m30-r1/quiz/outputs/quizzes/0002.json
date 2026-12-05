@@ -1,0 +1,61 @@
+{
+  "id": "0002",
+  "objective": "O3",
+  "title": "What Does the p-value Let You Conclude?",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "An engineer tests H0: mu = 500 MPa against Ha: mu > 500 MPa for the mean strength of a new alloy, and observes a sample mean of 508 MPa. In Python, they simulate 100,000 samples of the same size from a suitable model in which mu = 500 MPa, and 2,100 of the simulated sample means are 508 MPa or higher. Which statement do these results support?",
+      "options": [
+        {"id": "a", "text": "There is about a 2.1% probability that the alloy's true mean strength is still 500 MPa."},
+        {"id": "b", "text": "If the true mean were 500 MPa, a sample mean of at least 508 MPa would occur about 2.1% of the time."},
+        {"id": "c", "text": "There is about a 2.1% probability that random chance alone produced the observed mean of 508 MPa."},
+        {"id": "d", "text": "If the true mean were 500 MPa, about 2.1% of individual specimens would have a strength of at least 508 MPa."}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "short",
+      "objective": "O3",
+      "stem": "A team tests whether a new coating raises mean part life above 50 hours (H0: mu = 50, Ha: mu > 50, alpha = 0.05). With 8 parts, the sample mean is 54 hours and the p-value is 0.18. A teammate concludes, \"This shows the coating does not raise mean life above 50 hours.\" Do you agree, and why? Answer in one or two sentences."
+    },
+    {
+      "id": "q3",
+      "type": "numeric",
+      "objective": "O3",
+      "stem": "Before collecting data, you planned to test H0: mu = 120 ms against Ha: mu < 120 ms for the mean response time of a service. You run scipy.stats.ttest_1samp(times, popmean=120) with its default two-sided alternative, and it returns statistic = +1.80 and pvalue = 0.078. Assuming the t-test is appropriate, what is the p-value for your planned test? Give your answer to three decimal places."
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "A team will migrate to a new server only if it lowers mean response time from the long-established 200 ms by at least 10 ms. In 40,000 randomly sampled requests on the new server, the mean is 199.6 ms, and the test of H0: mu = 200 against Ha: mu < 200 gives p < 0.001. Which conclusion is best?",
+      "options": [
+        {"id": "a", "text": "Migrate, because a p-value this far below 0.05 shows that the reduction in mean response time is large."},
+        {"id": "b", "text": "Report no evidence of a reduction, because a 0.4 ms difference is too small to count, whatever the p-value."},
+        {"id": "c", "text": "Do not migrate: the evidence supports a mean below 200 ms, but the estimated reduction is far short of 10 ms."},
+        {"id": "d", "text": "Migrate, because there is more than a 99.9% probability that the new server meets the team's goal."}
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "short",
+      "objective": "O3",
+      "stem": "A script tests 20 new firmware settings, one at a time, for whether each raises mean battery life above the established 10 hours, using alpha = 0.05 for each test. Only setting 14 gives a p-value below 0.05 (p = 0.03), and the draft report mentions only that test and says setting 14 works. Would you accept this claim as it stands, and why? Answer in one or two sentences."
+    },
+    {
+      "id": "q6",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "A pilot run of 16 measurements has a mean of 51.0 N and a sample standard deviation of 4.0 N, and a two-sided t-test of H0: mu = 50 N gives p = 0.33. Suppose a larger random sample of 144 measurements from the same process happens to give the same mean and sample standard deviation. What would you expect from the same test at alpha = 0.05?",
+      "options": [
+        {"id": "a", "text": "The p-value falls below 0.05, giving evidence that mu differs from 50 N, with the estimated difference still 1.0 N."},
+        {"id": "b", "text": "The p-value stays near 0.33, because the sample mean and the sample standard deviation have not changed."},
+        {"id": "c", "text": "The p-value falls below 0.05, showing that the difference between mu and 50 N is now larger than in the pilot."},
+        {"id": "d", "text": "The p-value rises above 0.33, because a larger sample that repeats the same mean makes H0 more believable."}
+      ]
+    }
+  ]
+}

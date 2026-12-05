@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cheat sheet: one-sample z and t</title>
+<style>
+  :root { --bg:#fffdf8; --text:#1f1d1a; --rule:#e4dfd4; --accent:#9a4517; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#171614; --text:#e9e5dc; --rule:#36332e; --accent:#eaa77a; } }
+  @media print { :root { --bg:#fff; --text:#000; --rule:#ccc; --accent:#000; } }
+  body { background:var(--bg); color:var(--text); font-family:Charter, Cambria, Georgia, serif; line-height:1.5; max-width:40rem; margin:0 auto; padding:1.5rem 1rem; }
+  h2 { font-size:1.1rem; color:var(--accent); }
+  table { width:100%; border-collapse:collapse; } th,td { text-align:left; padding:.35rem .5rem; border-bottom:1px solid var(--rule); vertical-align:top; }
+  a { color:var(--accent); }
+</style>
+</head>
+<body>
+<h1>One-sample z and t for a mean</h1>
+<h2>1. Check first</h2>
+<ul>
+  <li>Numerical data, random sample from the population you care about.</li>
+  <li>Independent observations (no drift, no repeats counted as new items).</li>
+  <li>Normal population, or a sample large enough for its shape. Plot the data.</li>
+</ul>
+<table>
+  <tr><th>n</th><th>Rough guide (Stat Trek)</th></tr>
+  <tr><td>&le; 15</td><td>Symmetric, one peak, no outliers</td></tr>
+  <tr><td>16&ndash;29</td><td>At most moderate skew, one peak, no outliers</td></tr>
+  <tr><td>&ge; 30</td><td>Usually fine without outliers; extreme skew needs more</td></tr>
+</table>
+<h2>2. Choose and calculate</h2>
+<table>
+  <tr><th>Situation</th><th>Statistic</th></tr>
+  <tr><td>&sigma; known</td><td>z = (x&#772; &minus; &mu;<sub>0</sub>) / (&sigma;/&radic;n)</td></tr>
+  <tr><td>&sigma; unknown</td><td>t = (x&#772; &minus; &mu;<sub>0</sub>) / (s/&radic;n), df = n &minus; 1</td></tr>
+</table>
+<p>s = &radic;[ &Sigma;(x &minus; x&#772;)&sup2; / (n &minus; 1) ]</p>
+<h2>3. Read it</h2>
+<p>"x&#772; is this many standard errors above (+) or below (&minus;) &mu;<sub>0</sub>."</p>
+<p>Sources: <a href="https://openstax.org/books/introductory-statistics-2e/pages/9-3-probability-distribution-needed-for-hypothesis-testing">OpenStax 9.3</a>, <a href="https://itl.nist.gov/div898/handbook/prc/section2/prc22.htm">NIST 7.2.2</a>, <a href="https://stattrek.com/hypothesis-test/mean">Stat Trek</a>. Lesson: <a href="../lessons/0001-one-sample-z-or-t.html">z or t?</a></p>
+</body>
+</html>

@@ -1,0 +1,121 @@
+{
+  "duration_api_ms": 11212,
+  "stop_reason": "end_turn",
+  "session_id": "016e0450-d277-4608-a49a-1841982081d2",
+  "total_cost_usd": 0.11470799999999999,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 23048,
+    "cache_read_input_tokens": 94800,
+    "output_tokens": 1302,
+    "output_tokens_details": {
+      "thinking_tokens": 423
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 23048,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 469,
+        "cache_read_input_tokens": 33000,
+        "cache_creation_input_tokens": 1054,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1054
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 1302,
+      "cacheReadInputTokens": 94800,
+      "cacheCreationInputTokens": 23048,
+      "webSearchRequests": 0,
+      "costUSD": 0.11470799999999999,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 423,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 23048,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 4,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Having 40 measurements doesn't mean you have to use a z-test. If you only know the **sample** standard deviation, so the population one is unknown, use a **one-sample t-test**:\n\n$$t = \\frac{\\bar{x} - \\mu_0}{s/\\sqrt{n}}, \\qquad df = n - 1 = 39$$\n\nHere x̄ is your sample mean, μ₀ is the population mean claimed by the null hypothesis, s is your sample standard deviation and n = 40.\n\nThe \"30 or more means z\" rule is tempting because many intro courses teach it as a shortcut. With larger samples, the t and z distributions look very similar, so the answers come out close. But the choice comes from whether you know the population standard deviation. Estimating it with s adds some uncertainty, and t accounts for that. A large sample makes that extra uncertainty small, but not zero.\n\nThe sample size does help in another way: with 40 measurements, the t-test is usually reasonable even if the raw data are somewhat non-normal. Strong skew or extreme outliers can still cause trouble, and the measurements should be independent and representative of what you're studying.\n\nThe bottom of that formula, s/√n, is where standard deviation and standard error meet. Say you time a Python function 40 times and get a mean of 85 ms with a sample standard deviation of 12 ms.\n\n**What is the standard error of the mean for those timings, and what does it describe, in your own words?**",
+  "ttft_ms": 3314,
+  "type": "result",
+  "duration_ms": 13718,
+  "uuid": "14b3baab-52b7-4cd3-8367-6154dd0aa265",
+  "ttft_stream_ms": 2685,
+  "time_to_request_ms": 2226,
+  "first_content_frame_ms": 2685,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 1302,
+      "cacheReadInputTokens": 94800,
+      "cacheCreationInputTokens": 23048,
+      "webSearchRequests": 0,
+      "costUSD": 0.11470799999999999,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 423,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 23048,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-26T09:36:48.883Z",
+  "written_at": "2026-12-05T06:21:30.174Z"
+}

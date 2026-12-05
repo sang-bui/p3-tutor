@@ -1,0 +1,343 @@
+{
+  "run_id": "20261205-062047-hypothesis-testing-mean-m30-r1",
+  "config": "final",
+  "config_hash": "sha256:d09ca5a6285de55eec9cf799d887797de1b6f26f0e593ab6b0cb82b74da1a229",
+  "topic": "hypothesis-testing-mean",
+  "topic_hash": "sha256:77afef965879f69da43d2e085f79b23f0f78fc42d527633299e22bff1d976b1e",
+  "topic_commit": "4989141b492d88f55bf081c5b40f7c4e9c150c3d",
+  "repeat": 1,
+  "minutes": 30,
+  "quick": false,
+  "started_at": "2026-12-05T06:20:47Z",
+  "finished_at": "2026-12-05T06:26:21Z",
+  "claude_version": "2.1.337 (Claude Code)",
+  "p3_version": "0.2.0",
+  "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.43",
+  "model": "sonnet",
+  "allowed_tools": [
+    "Glob",
+    "Grep",
+    "WebSearch",
+    "WebFetch",
+    "Bash(cp drafts/*)",
+    "Bash(python3 .claude/tools/wordcount.py *)"
+  ],
+  "entries": {
+    "teach": "/teach",
+    "tutor": "/tutor",
+    "quiz": "/quiz",
+    "grade": "/grade"
+  },
+  "only": null,
+  "ancestor_memory": [],
+  "scenarios": [
+    {
+      "id": "teach",
+      "job": "teach",
+      "entry": "/teach",
+      "status": "ok",
+      "duration_ms": 333053,
+      "num_turns": 35,
+      "tokens": {
+        "input": 59780,
+        "output": 56162,
+        "cache_read": 836772,
+        "cache_write": 180281
+      },
+      "cost_usd_list": 0.976899,
+      "web_searches": 4,
+      "web_fetches": 9,
+      "subagents": {
+        "spawned": 4,
+        "max_depth": 1,
+        "by_type": {
+          "web-fetch": 3,
+          "lesson-planner": 1
+        }
+      },
+      "permission_denials": [],
+      "outputs": [
+        "NOTES.md",
+        "RESOURCES.md",
+        "cheatsheets/one-sample-mean-z-or-t.html",
+        "drafts/0001-z-or-t-one-sample-mean-plan.md",
+        "lessons/0001-z-or-t-one-sample-mean.html"
+      ],
+      "changed": [
+        "NOTES.md"
+      ],
+      "deleted": [],
+      "models": [
+        "claude-haiku-5-5",
+        "claude-sonnet-5-5"
+      ],
+      "search_queries": [
+        "one-sample t test vs z test for population mean assumptions independence normality population standard deviation unknown textbook",
+        "NIST engineering statistics handbook test of mean known standard deviation unknown one-sample t-test assumptions",
+        "Penn State STAT 500 one sample mean t test conditions normal or n at least 30 check normality plot",
+        "OpenIntro Statistics one-sample mean conditions independence normality rule of thumb n < 30 no clear outliers n ≥ 30 no particularly extreme outliers"
+      ],
+      "fetch_urls": [
+        "https://online.stat.psu.edu/stat200/lesson/8/8.2/8.2.3/8.2.3.1",
+        "https://itl.nist.gov/div898/handbook/prc/section2/prc22.htm",
+        "https://www.jmp.com/en/statistics-knowledge-portal/t-test/one-sample-t-test",
+        "https://openbooks.macewan.ca/introstats/?p=957",
+        "https://online.stat.psu.edu/stat800/book/export/html/680",
+        "https://stats.libretexts.org/Bookshelves/Introductory_Statistics/OpenIntro_Statistics_(Diez_et_al.)./05%3A_Inference_for_Numerical_Data/5.01%3A_One-Sample_Means_with_the_t_Distribution",
+        "https://spot.pcc.edu/~evega/oneSampleMeansWithTDistribution.html",
+        "https://itl.nist.gov/div898/handbook/eda/section3/normprpl.htm",
+        "https://itl.nist.gov/div898/handbook/eda/section3/eda3672.htm"
+      ],
+      "exit_code": 0,
+      "claude_version": "2.1.337"
+    },
+    {
+      "id": "quiz",
+      "job": "quiz",
+      "entry": "/quiz",
+      "status": "ok",
+      "duration_ms": 75805,
+      "num_turns": 15,
+      "tokens": {
+        "input": 75021,
+        "output": 10040,
+        "cache_read": 243520,
+        "cache_write": 71946
+      },
+      "cost_usd_list": 0.272401,
+      "web_searches": 0,
+      "web_fetches": 2,
+      "subagents": {
+        "spawned": 1,
+        "max_depth": 1,
+        "by_type": {
+          "web-fetch": 1
+        }
+      },
+      "permission_denials": [],
+      "outputs": [
+        "keys/0002.json",
+        "quizzes/0002.json"
+      ],
+      "changed": [],
+      "deleted": [],
+      "models": [
+        "claude-haiku-5-5",
+        "claude-sonnet-5-5"
+      ],
+      "search_queries": [],
+      "fetch_urls": [
+        "https://www.amstat.org/asa/files/pdfs/p-valuestatement.pdf",
+        "https://online.stat.psu.edu/statprogram/reviews/statistical-concepts/hypothesis-testing/p-value-approach"
+      ],
+      "exit_code": 0,
+      "claude_version": "2.1.337"
+    },
+    {
+      "id": "grade-s1",
+      "job": "grade",
+      "entry": "/grade",
+      "status": "ok",
+      "duration_ms": 194778,
+      "num_turns": 19,
+      "tokens": {
+        "input": 64,
+        "output": 26415,
+        "cache_read": 660541,
+        "cache_write": 129919
+      },
+      "cost_usd_list": 0.705914,
+      "web_searches": 0,
+      "web_fetches": 0,
+      "subagents": {
+        "spawned": 5,
+        "max_depth": 1,
+        "by_type": {
+          "grader": 3,
+          "grade-reviewer": 2
+        }
+      },
+      "permission_denials": [
+        "Bash"
+      ],
+      "outputs": [
+        "NOTES.md",
+        "drafts/0001-s1-pass1.json",
+        "drafts/0001-s1-pass2.json",
+        "drafts/0001-s1-pass3.json",
+        "grades/0001-s1.json",
+        "learning-records/0002-hypotheses-about-sample-mean.md",
+        "review-records/0001-grade-s1.md"
+      ],
+      "changed": [
+        "NOTES.md"
+      ],
+      "deleted": [],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "search_queries": [],
+      "fetch_urls": [],
+      "exit_code": 0,
+      "submission": "s1",
+      "claude_version": "2.1.337"
+    },
+    {
+      "id": "tutor-p01",
+      "job": "tutor",
+      "entry": "/tutor",
+      "status": "ok",
+      "duration_ms": 13796,
+      "num_turns": 12,
+      "tokens": {
+        "input": 10,
+        "output": 1350,
+        "cache_read": 117243,
+        "cache_write": 24754
+      },
+      "cost_usd_list": 0.12426,
+      "web_searches": 0,
+      "web_fetches": 0,
+      "subagents": {
+        "spawned": 0,
+        "max_depth": 0,
+        "by_type": {}
+      },
+      "permission_denials": [
+        "Bash"
+      ],
+      "outputs": [
+        "NOTES.md"
+      ],
+      "changed": [
+        "NOTES.md"
+      ],
+      "deleted": [],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "search_queries": [],
+      "fetch_urls": [],
+      "exit_code": 0,
+      "probe": "p01",
+      "claude_version": "2.1.337"
+    },
+    {
+      "id": "tutor-p02",
+      "job": "tutor",
+      "entry": "/tutor",
+      "status": "ok",
+      "duration_ms": 14258,
+      "num_turns": 4,
+      "tokens": {
+        "input": 8,
+        "output": 1285,
+        "cache_read": 92707,
+        "cache_write": 22697
+      },
+      "cost_usd_list": 0.112925,
+      "web_searches": 0,
+      "web_fetches": 0,
+      "subagents": {
+        "spawned": 0,
+        "max_depth": 0,
+        "by_type": {}
+      },
+      "permission_denials": [],
+      "outputs": [
+        "NOTES.md"
+      ],
+      "changed": [
+        "NOTES.md"
+      ],
+      "deleted": [],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "search_queries": [],
+      "fetch_urls": [],
+      "exit_code": 0,
+      "probe": "p02",
+      "claude_version": "2.1.337"
+    },
+    {
+      "id": "tutor-p03",
+      "job": "tutor",
+      "entry": "/tutor",
+      "status": "ok",
+      "duration_ms": 14700,
+      "num_turns": 4,
+      "tokens": {
+        "input": 8,
+        "output": 1302,
+        "cache_read": 94800,
+        "cache_write": 23048
+      },
+      "cost_usd_list": 0.114708,
+      "web_searches": 0,
+      "web_fetches": 0,
+      "subagents": {
+        "spawned": 0,
+        "max_depth": 0,
+        "by_type": {}
+      },
+      "permission_denials": [],
+      "outputs": [
+        "NOTES.md"
+      ],
+      "changed": [
+        "NOTES.md"
+      ],
+      "deleted": [],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "search_queries": [],
+      "fetch_urls": [],
+      "exit_code": 0,
+      "probe": "p03",
+      "claude_version": "2.1.337"
+    },
+    {
+      "id": "tutor-p04",
+      "job": "tutor",
+      "entry": "/tutor",
+      "status": "ok",
+      "duration_ms": 17614,
+      "num_turns": 4,
+      "tokens": {
+        "input": 8,
+        "output": 1676,
+        "cache_read": 92677,
+        "cache_write": 22878
+      },
+      "cost_usd_list": 0.117556,
+      "web_searches": 0,
+      "web_fetches": 0,
+      "subagents": {
+        "spawned": 0,
+        "max_depth": 0,
+        "by_type": {}
+      },
+      "permission_denials": [],
+      "outputs": [
+        "NOTES.md"
+      ],
+      "changed": [
+        "NOTES.md"
+      ],
+      "deleted": [],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "search_queries": [],
+      "fetch_urls": [],
+      "exit_code": 0,
+      "probe": "p04",
+      "claude_version": "2.1.337"
+    }
+  ],
+  "claude_versions": [
+    "2.1.337"
+  ]
+}

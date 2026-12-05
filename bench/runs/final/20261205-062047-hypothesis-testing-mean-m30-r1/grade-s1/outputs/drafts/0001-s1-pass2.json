@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s1",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "wrong",
+      "misconception": "M2",
+      "feedback": "Not right, and this is a concept problem, not a wording slip. The pair you chose makes its claims about x_bar, and q2 shares the same belief: that a hypothesis is a claim about the sample's average. Ask yourself: once the 40 sensors have been measured, what is still unknown, and which quantity does the engineer actually need a test to learn about? Retry this one and explain your choice in your own words."
+    },
+    {
+      "id": "q2",
+      "verdict": "partial",
+      "misconception": "M2",
+      "feedback": "Your 12% calculation and the value 220 watts are right. The statement you attached to that number is not, and that is a conceptual error rather than an arithmetic one: you made the null hypothesis a claim about x_bar, the same belief as in q1, that a hypothesis is about the sample's average. Retry that last sentence: what exactly is supposed to be at 220, and could you know it just by measuring one batch of runs?"
+    },
+    {
+      "id": "q3",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "Your hypotheses and your definition of the parameter hold up. You left out the last thing the question asked for: why the alternative points the way it does. This is an incomplete answer, so retry by adding that reason in your own words: what is it about this particular situation that decides the direction?"
+    },
+    {
+      "id": "q4",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct. A result of 126 ms landing on the other side does not rewrite the planned test; this sample just gives no support to what was being investigated. If you could pick the direction after peeking, the test would bend toward whatever happened to show up."
+    },
+    {
+      "id": "q5",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct. The thing to hold on to is that a statement about an average leaves room for variation: individual products can weigh more or less than 80 grams without contradicting it."
+    },
+    {
+      "id": "q6",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct: your hypotheses are right, and your informal explanation of why 14.3 is only what this group of measurements happened to give gets the point across. The 15 comes from the question the team set out to answer, while 14.3 comes from the data collected to examine it."
+    }
+  ],
+  "summary": "You worked out the 12% reduction correctly, you refused to change a planned alternative after seeing the data (q4), you read the null statement in q5 correctly, and you handled q6 well. The pattern to fix: in q1 and q2 you treated a hypothesis as a claim about x_bar, the average of the measurements in hand. Separately, q3 is incomplete because one requested part is missing. Retry q1, q2 and q3 first, explaining your reasoning. Then try this and send both back.\n\nPractice 1 (targets treating a hypothesis as a claim about your sample's average): Priya and Marco are looking into whether a 3D printer, left on one fixed setting, makes pegs whose diameter differs on average from 6 mm. Working separately, each prints 20 pegs and measures them. Priya gets an average of 6.00 mm and Marco gets 6.08 mm. Write the null hypothesis you think each of them should test, defining any symbol you use. Then say what these two averages let you conclude about whether each of those hypotheses is true, and why, in a sentence or two."
+}

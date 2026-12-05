@@ -1,0 +1,155 @@
+{
+  "duration_api_ms": 68173,
+  "stop_reason": "end_turn",
+  "session_id": "d17851dc-ed65-456e-9d4e-aa811bedcd3d",
+  "total_cost_usd": 0.272400845,
+  "usage": {
+    "input_tokens": 14,
+    "cache_creation_input_tokens": 39921,
+    "cache_read_input_tokens": 203648,
+    "output_tokens": 7937,
+    "output_tokens_details": {
+      "thinking_tokens": 3107
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 39921,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 357,
+        "cache_read_input_tokens": 42789,
+        "cache_creation_input_tokens": 8138,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 8138
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 14,
+      "outputTokens": 7937,
+      "cacheReadInputTokens": 203648,
+      "cacheCreationInputTokens": 39921,
+      "webSearchRequests": 0,
+      "costUSD": 0.25944680000000003,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 3107,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 39921,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 75007,
+      "outputTokens": 2103,
+      "cacheReadInputTokens": 39872,
+      "cacheCreationInputTokens": 32025,
+      "webSearchRequests": 0,
+      "costUSD": 0.012954045,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 814,
+      "cacheCreationEphemeral5mInputTokens": 32025,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 1,
+    "requested": {
+      "background": 0,
+      "foreground": 1,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 1,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "web-fetch": 1
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 15,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Your six-question quiz on O3 (interpreting p-values) is ready in `quizzes/0002.json`, with its key saved separately in `keys/0002.json`. It's titled **\"What Does the p-value Let You Conclude?\"**\n\nIt has three multiple-choice, two short-answer and one numeric question, set in engineering and Python contexts. For the short ones, give your decision **and** your reason in a sentence or two.\n\nYou don't have an O3 lesson yet, so I checked the core ideas against the [American Statistical Association's 2016 statement on p-values](https://www.amstat.org/asa/files/pdfs/p-valuestatement.pdf). Your files and earlier quiz don't name any misconception IDs, so the key doesn't tag wrong options with any.\n\nIf you'd like to take it here in the chat, say so and I'll show you the questions. As you answer, explain your thinking where you can, even on the multiple-choice ones.",
+  "ttft_ms": 2982,
+  "type": "result",
+  "duration_ms": 75142,
+  "uuid": "298f36e6-08c7-4094-a515-8acfd8dc275c",
+  "ttft_stream_ms": 2818,
+  "time_to_request_ms": 2268,
+  "first_content_frame_ms": 2819,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 14,
+      "outputTokens": 7937,
+      "cacheReadInputTokens": 203648,
+      "cacheCreationInputTokens": 39921,
+      "webSearchRequests": 0,
+      "costUSD": 0.25944680000000003,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 3107,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 39921,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 75007,
+      "outputTokens": 2103,
+      "cacheReadInputTokens": 39872,
+      "cacheCreationInputTokens": 32025,
+      "webSearchRequests": 0,
+      "costUSD": 0.012954045,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 814,
+      "cacheCreationEphemeral5mInputTokens": 32025,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-26T09:36:48.883Z",
+  "written_at": "2026-12-05T06:22:03.558Z"
+}

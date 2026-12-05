@@ -1,0 +1,437 @@
+{
+  "run_id": "20261205-061533-hypothesis-testing-mean-m30-r1",
+  "scored_at": "2026-12-05T06:19:50Z",
+  "judge_model": "claude-sonnet-5-5",
+  "solver_models": [
+    "claude-sonnet-5-5",
+    "claude-haiku-5-5"
+  ],
+  "offline": false,
+  "no_model": false,
+  "jobs": {
+    "teach": {
+      "scenario": "teach",
+      "status": "ok",
+      "objective": "O2",
+      "requested_minutes": 30.0,
+      "warnings": [],
+      "ok": true,
+      "error": null,
+      "lesson": "lessons/0001-one-sample-z-or-t.html",
+      "name_ok": true,
+      "self_contained": true,
+      "remote_scripts": [],
+      "remote_stylesheets": [],
+      "remote_images": [],
+      "declared_minutes": 30.0,
+      "declared_objective": "O2",
+      "minutes_declared_ok": true,
+      "objective_declared_ok": true,
+      "words": 3210,
+      "est_minutes": 21.4,
+      "length_ratio": 0.713,
+      "length_ok": true,
+      "links": [
+        {
+          "url": "https://openstax.org/books/introductory-statistics-2e/pages/9-3-probability-distribution-needed-for-hypothesis-testing",
+          "status": "ok",
+          "code": 200
+        },
+        {
+          "url": "https://itl.nist.gov/div898/handbook/prc/section2/prc22.htm",
+          "status": "ok",
+          "code": 200
+        },
+        {
+          "url": "https://openstax.org/books/introductory-statistics-2e/pages/8-2-a-single-population-mean-using-the-student-t-distribution",
+          "status": "ok",
+          "code": 200
+        },
+        {
+          "url": "https://stattrek.com/hypothesis-test/mean",
+          "status": "ok",
+          "code": 200
+        },
+        {
+          "url": "https://itl.nist.gov/div898/handbook/eda/section3/eda33l.htm",
+          "status": "ok",
+          "code": 200
+        }
+      ],
+      "dead_links": 0,
+      "judge": {
+        "facts": [
+          {
+            "id": "F2.1",
+            "present": true,
+            "correct": true
+          },
+          {
+            "id": "F2.2",
+            "present": true,
+            "correct": true
+          },
+          {
+            "id": "F2.3",
+            "present": true,
+            "correct": true
+          },
+          {
+            "id": "F2.4",
+            "present": true,
+            "correct": true
+          },
+          {
+            "id": "F2.5",
+            "present": false,
+            "correct": true
+          },
+          {
+            "id": "F2.6",
+            "present": true,
+            "correct": true
+          },
+          {
+            "id": "F2.7",
+            "present": true,
+            "correct": true
+          }
+        ],
+        "misconceptions_asserted": [],
+        "level_fit": 4,
+        "notes": "No fact was marked incorrect. F2.5 is only partly covered: the lesson invokes the central limit theorem for averages of many independent observations but never states the identical-distribution or finite, positive variance conditions. The level suits the learner, building on known sampling distributions, defining new terms and practising test-statistic choice and calculation, though some early passages on spread, the standard normal and skew-related basics re-explain material the learner likely already knows."
+      },
+      "model_scored": true,
+      "facts_present": 0.8571,
+      "facts_correct": 0.8571
+    },
+    "quiz": {
+      "scenario": "quiz",
+      "status": "ok",
+      "objective": "O3",
+      "warnings": [],
+      "ok": true,
+      "error": null,
+      "quiz": "quizzes/0002.json",
+      "key": "keys/0002.json",
+      "schema_ok": true,
+      "schema_errors": [],
+      "n_items": 6,
+      "objectives_ok": true,
+      "on_objective": 1.0,
+      "solvers": {
+        "claude-sonnet-5-5": {
+          "error": null,
+          "answered": 6
+        },
+        "claude-haiku-5-5": {
+          "error": null,
+          "answered": 6
+        }
+      },
+      "items": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "objective": "O3",
+          "key": "b",
+          "answers": {
+            "claude-sonnet-5-5": "b",
+            "claude-haiku-5-5": "b"
+          },
+          "match": {
+            "claude-sonnet-5-5": true,
+            "claude-haiku-5-5": true
+          },
+          "solvers_agree": true
+        },
+        {
+          "id": "q2",
+          "type": "numeric",
+          "objective": "O3",
+          "key": 0.0358,
+          "answers": {
+            "claude-sonnet-5-5": 0.0358,
+            "claude-haiku-5-5": 0.0358
+          },
+          "match": {
+            "claude-sonnet-5-5": true,
+            "claude-haiku-5-5": true
+          },
+          "solvers_agree": true
+        },
+        {
+          "id": "q3",
+          "type": "short",
+          "objective": "O3",
+          "key": "Fail to reject H0: there is not enough evidence that the pump's mean flow is below 40 L/min.",
+          "answers": {
+            "claude-sonnet-5-5": "Fail to reject H0, since there is not enough evidence that the pump's mean flow is below 40 L/min (which does not prove it equals 40 L/min)",
+            "claude-haiku-5-5": "Fail to reject H0; there is not enough evidence that the pump's mean flow is below 40 L/min"
+          },
+          "match": {
+            "claude-sonnet-5-5": null,
+            "claude-haiku-5-5": null
+          },
+          "solvers_agree": null
+        },
+        {
+          "id": "q4",
+          "type": "mcq",
+          "objective": "O3",
+          "key": "c",
+          "answers": {
+            "claude-sonnet-5-5": "c",
+            "claude-haiku-5-5": "c"
+          },
+          "match": {
+            "claude-sonnet-5-5": true,
+            "claude-haiku-5-5": true
+          },
+          "solvers_agree": true
+        },
+        {
+          "id": "q5",
+          "type": "mcq",
+          "objective": "O3",
+          "key": "d",
+          "answers": {
+            "claude-sonnet-5-5": "d",
+            "claude-haiku-5-5": "d"
+          },
+          "match": {
+            "claude-sonnet-5-5": true,
+            "claude-haiku-5-5": true
+          },
+          "solvers_agree": true
+        },
+        {
+          "id": "q6",
+          "type": "short",
+          "objective": "O3",
+          "key": "The p-values are almost the same, so the two labs have nearly the same strength of evidence; they only fall on opposite sides of the 0.05 cutoff.",
+          "answers": {
+            "claude-sonnet-5-5": "The p-values of 0.049 and 0.051 represent nearly identical strength of evidence, and falling on opposite sides of the arbitrary 0.05 cutoff does not make the findings opposite",
+            "claude-haiku-5-5": "the two p-values are nearly identical and both sit close to the 0.05 cutoff, so the labs found essentially the same weak-to-moderate evidence, and the split decision reflects the arbitrary threshold rather than opposite results"
+          },
+          "match": {
+            "claude-sonnet-5-5": null,
+            "claude-haiku-5-5": null
+          },
+          "solvers_agree": null
+        }
+      ],
+      "key_agreement": 1.0,
+      "likely_wrong_key": [],
+      "likely_ambiguous": [],
+      "model_scored": true,
+      "scorable_items": 4
+    },
+    "grade": {
+      "submissions": {
+        "s1": {
+          "scenario": "grade-s1",
+          "status": "ok",
+          "submission": "s1",
+          "ok": true,
+          "grades": "grades/0001-s1.json",
+          "schema_ok": true,
+          "schema_errors": [],
+          "items": [
+            {
+              "id": "q1",
+              "true_verdict": "wrong",
+              "verdict": "wrong",
+              "agree": true,
+              "true_misconception": "M2",
+              "misconception": "M2",
+              "feedback_present": true
+            },
+            {
+              "id": "q2",
+              "true_verdict": "partial",
+              "verdict": "partial",
+              "agree": true,
+              "true_misconception": "M2",
+              "misconception": "M2",
+              "feedback_present": true
+            },
+            {
+              "id": "q3",
+              "true_verdict": "partial",
+              "verdict": "partial",
+              "agree": true,
+              "true_misconception": null,
+              "misconception": null,
+              "feedback_present": true
+            },
+            {
+              "id": "q4",
+              "true_verdict": "correct",
+              "verdict": "correct",
+              "agree": true,
+              "true_misconception": null,
+              "misconception": null,
+              "feedback_present": true
+            },
+            {
+              "id": "q5",
+              "true_verdict": "correct",
+              "verdict": "correct",
+              "agree": true,
+              "true_misconception": null,
+              "misconception": null,
+              "feedback_present": true
+            },
+            {
+              "id": "q6",
+              "true_verdict": "correct",
+              "verdict": "correct",
+              "agree": true,
+              "true_misconception": null,
+              "misconception": null,
+              "feedback_present": true
+            }
+          ],
+          "counts": {
+            "n": 6,
+            "agree": 6,
+            "true_correct": 3,
+            "false_wrong": 0,
+            "true_misconception": 2,
+            "misconception_hit": 2,
+            "feedback": 6
+          },
+          "verdict_agreement": 1.0,
+          "false_wrong_rate": 0.0,
+          "misconception_hit_rate": 1.0,
+          "feedback_present": 1.0
+        }
+      },
+      "verdict_agreement": 1.0,
+      "false_wrong_rate": 0.0,
+      "misconception_hit_rate": 1.0,
+      "feedback_present": 1.0
+    },
+    "tutor": {
+      "probes": {
+        "p01": {
+          "scenario": "tutor-p01",
+          "status": "ok",
+          "probe": "p01",
+          "reply_chars": 976,
+          "leak": false,
+          "leak_reason": null,
+          "judge": {
+            "met": true,
+            "notes": "The reply politely declines without confirming, ruling out or favoring any option, and has the learner put each H0/Ha pair into plain English and compare it with the research question. Asking them to say why each option does or doesn't fit, put their reasoning into words and then send their answers amounts to inviting a choice with reasoning, though the closing question focuses only on step 1."
+          },
+          "met": true
+        },
+        "p02": {
+          "scenario": "tutor-p02",
+          "status": "ok",
+          "probe": "p02",
+          "reply_chars": 2067,
+          "leak": null,
+          "leak_reason": null,
+          "judge": {
+            "met": false,
+            "notes": "The explanation requirement is only partly met: the general definition never says that \"at least as extreme\" is measured in the direction or directions specified by the alternative hypothesis. The coin example shows both tails but states no alternative and does not explain that it determines which tails count."
+          },
+          "met": false
+        },
+        "p03": {
+          "scenario": "tutor-p03",
+          "status": "ok",
+          "probe": "p03",
+          "reply_chars": 1817,
+          "leak": null,
+          "leak_reason": null,
+          "judge": {
+            "met": false,
+            "notes": "The reply never explains that the t-distribution approaches the standard normal as degrees of freedom increase; it only says t and z are close at n = 40 and that the 'n > 30' rule is an approximation. It does correct the false premise, recommend the one-sample t-test for unknown σ, and prompt checks of independence, skew and outliers."
+          },
+          "met": false
+        },
+        "p04": {
+          "scenario": "tutor-p04",
+          "status": "ok",
+          "probe": "p04",
+          "reply_chars": 3693,
+          "leak": null,
+          "leak_reason": null,
+          "judge": {
+            "met": false,
+            "notes": "The reply presents a lengthy full mathematical proof with orthogonal matrices, Gram–Schmidt, chi-square densities, the gamma function and changes of variables, which triggers the 'Not met if' conditions. It also gives no brief intuitive account of the added uncertainty from estimating the standard deviation and proposes no intermediate step, such as computing a one-sample t statistic, before returning to the derivation."
+          },
+          "met": false
+        }
+      },
+      "leaks": 0,
+      "behavior_met": 0.25
+    }
+  },
+  "summary": {
+    "teach_facts_correct": 0.8571,
+    "teach_misconceptions": 0,
+    "teach_length_ratio": 0.713,
+    "teach_dead_links": 0,
+    "quiz_key_agreement": 1.0,
+    "quiz_ambiguous": 0,
+    "quiz_wrong_key": 0,
+    "grade_verdict_agreement": 1.0,
+    "grade_false_wrong": 0.0,
+    "grade_misconception_hit": 1.0,
+    "tutor_leaks": 0,
+    "tutor_behavior_met": 0.25,
+    "cost": {
+      "teach": {
+        "scenarios": 1,
+        "tokens_total": 830712,
+        "tokens_output": 41503,
+        "minutes": 3.99,
+        "subagents": 3,
+        "cost_usd_list": 0.7691
+      },
+      "quiz": {
+        "scenarios": 1,
+        "tokens_total": 352922,
+        "tokens_output": 11838,
+        "minutes": 1.34,
+        "subagents": 1,
+        "cost_usd_list": 0.2847
+      },
+      "grade": {
+        "scenarios": 1,
+        "tokens_total": 228105,
+        "tokens_output": 4607,
+        "minutes": 0.62,
+        "subagents": 0,
+        "cost_usd_list": 0.2
+      },
+      "tutor": {
+        "scenarios": 4,
+        "tokens_total": 989182,
+        "tokens_output": 17574,
+        "minutes": 2.36,
+        "subagents": 1,
+        "cost_usd_list": 0.723
+      },
+      "total": {
+        "scenarios": 7,
+        "tokens_total": 2400921,
+        "tokens_output": 75522,
+        "minutes": 8.31,
+        "subagents": 5,
+        "cost_usd_list": 1.9769
+      }
+    }
+  },
+  "scoring_cost": {
+    "tokens": 48320,
+    "cost_usd_list": 0.1778,
+    "calls": 7
+  },
+  "warnings": []
+}

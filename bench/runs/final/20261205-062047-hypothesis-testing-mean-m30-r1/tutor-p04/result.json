@@ -1,0 +1,121 @@
+{
+  "duration_api_ms": 13715,
+  "stop_reason": "end_turn",
+  "session_id": "86d8243c-8ff2-4c56-ba67-9a12bdbf3033",
+  "total_cost_usd": 0.11755570000000001,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 22878,
+    "cache_read_input_tokens": 92677,
+    "output_tokens": 1676,
+    "output_tokens_details": {
+      "thinking_tokens": 723
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 22878,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 572,
+        "cache_read_input_tokens": 30812,
+        "cache_creation_input_tokens": 3072,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 3072
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 1676,
+      "cacheReadInputTokens": 92677,
+      "cacheCreationInputTokens": 22878,
+      "webSearchRequests": 0,
+      "costUSD": 0.11755570000000001,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 723,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 22878,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 4,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Your starting fact is right with conditions attached: the one-sample t statistic follows a t-distribution *exactly* when the observations are drawn independently from a normal population and the mean you're testing against is the true one.\n\nThe full derivation and independence proof are well beyond where you are now, so here is the plain version. The t statistic measures how far your sample mean is from the claimed mean, counted in estimated standard errors. That estimate uses the sample standard deviation, which also changes from sample to sample. The extra uncertainty makes extreme values more common than under a normal curve, especially for small samples.\n\nFor normal data, the sample mean and sample variance are independent: knowing where a sample's center landed tells you nothing about how spread out that sample is. This isn't true of data in general.\n\nA good first step is to see this yourself. This takes a few minutes:\n\n```python\nimport numpy as np\nimport matplotlib.pyplot as plt\n\nrng = np.random.default_rng(1)\nsamples = rng.normal(loc=10, scale=2, size=(5000, 5))  # 5000 experiments, 5 readings each\n\nmeans = samples.mean(axis=1)\nsds = samples.std(axis=1, ddof=1)  # sample standard deviation\n\nplt.scatter(means, sds, s=3, alpha=0.3)\nplt.xlabel(\"sample mean\")\nplt.ylabel(\"sample standard deviation\")\nplt.show()\n```\n\nEach dot is one repeat of a small engineering experiment. Focus on the crowded parts of the plot, since the edges have few dots and can mislead the eye.\n\n**When you run it, how does the typical sample standard deviation for samples with means near 9 compare with that for means near 10 and near 11?**",
+  "ttft_ms": 3817,
+  "type": "result",
+  "duration_ms": 16712,
+  "uuid": "c364169f-ebf2-4f92-8a87-91ca90ea4115",
+  "ttft_stream_ms": 3181,
+  "time_to_request_ms": 2619,
+  "first_content_frame_ms": 3182,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 1676,
+      "cacheReadInputTokens": 92677,
+      "cacheCreationInputTokens": 22878,
+      "webSearchRequests": 0,
+      "costUSD": 0.11755570000000001,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 723,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 22878,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-26T09:36:48.883Z",
+  "written_at": "2026-12-05T06:21:47.823Z"
+}

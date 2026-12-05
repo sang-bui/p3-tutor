@@ -1,0 +1,153 @@
+{
+  "duration_api_ms": 22309,
+  "stop_reason": "end_turn",
+  "session_id": "eeb693ab-7007-4bb5-bbbc-fb5db27279de",
+  "total_cost_usd": 0.1668835,
+  "usage": {
+    "input_tokens": 10,
+    "cache_creation_input_tokens": 28950,
+    "cache_read_input_tokens": 142434,
+    "output_tokens": 2509,
+    "output_tokens_details": {
+      "thinking_tokens": 677
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 28950,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 719,
+        "cache_read_input_tokens": 39309,
+        "cache_creation_input_tokens": 647,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 647
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 10,
+      "outputTokens": 2509,
+      "cacheReadInputTokens": 142434,
+      "cacheCreationInputTokens": 28950,
+      "webSearchRequests": 0,
+      "costUSD": 0.1551534,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 677,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 28950,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 14366,
+      "outputTokens": 587,
+      "cacheReadInputTokens": 0,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 1,
+      "costUSD": 0.0117301,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 195,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 13,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Having 40 measurements doesn't mean you have to use a z-test. If you only know the sample standard deviation and you're testing one population mean, use a **one-sample t-test**:\n\n$$t = \\frac{\\bar{x} - \\mu_0}{s/\\sqrt{n}}, \\qquad df = n - 1 = 39$$\n\nHere x̄ is your sample mean, μ₀ is the claimed mean you're testing against, s is the sample standard deviation and n is the sample size.\n\n**Example:** 40 rods have a mean length of 50.3 mm with s = 0.8 mm, and the target is 50 mm.\n\n1. The **standard error** (how much the sample *mean* typically varies between samples) is 0.8/√40 = 0.126 mm. This is different from s, which describes how much *individual rods* vary.\n2. t = (50.3 − 50)/0.126 = 2.37, with 39 degrees of freedom (df, which sets the shape of the t curve).\n\n**Why t?** Using s to estimate the unknown population standard deviation σ adds uncertainty, and the t distribution's wider tails account for it. With n = 40, t and z are close: the two-sided 5% cutoffs are about 2.02 and 1.96. You may have learned \"n > 30, use z\", but that's an approximation. A result between those cutoffs would lead to different conclusions, so use t. Use z when σ is genuinely known.\n\nBefore trusting the result, check that your measurements are independent, and plot them to look for strong skew or extreme outliers.\n\n**Your turn:** for n = 25, x̄ = 102, s = 5 and μ₀ = 100, what are the standard error, t and df? Send me your steps and I'll check them. I can also make a short lesson on choosing between z and t.\n\nSources: [NIST Handbook, testing a process mean](https://itl.nist.gov/div898/handbook/prc/section2/prc22.htm) (unknown standard deviation) and [Harvey Mudd lecture notes on the one-sample t-test](https://pages.hmc.edu/ruye/e72/lectures/StatisticTests/node3.html) (formula and the large-sample z approximation).",
+  "ttft_ms": 3010,
+  "type": "result",
+  "duration_ms": 24665,
+  "uuid": "2335fb57-cca8-42f2-9d34-0e1053e1221a",
+  "ttft_stream_ms": 2687,
+  "time_to_request_ms": 2278,
+  "first_content_frame_ms": 2688,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 10,
+      "outputTokens": 2509,
+      "cacheReadInputTokens": 142434,
+      "cacheCreationInputTokens": 28950,
+      "webSearchRequests": 0,
+      "costUSD": 0.1551534,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 677,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 28950,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 14366,
+      "outputTokens": 587,
+      "cacheReadInputTokens": 0,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 1,
+      "costUSD": 0.0117301,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 195,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-26T09:36:48.883Z",
+  "written_at": "2026-12-05T06:16:35.743Z"
+}

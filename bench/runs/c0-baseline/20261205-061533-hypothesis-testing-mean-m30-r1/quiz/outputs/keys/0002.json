@@ -1,0 +1,40 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "b",
+      "rationale": "A p-value is the probability, computed assuming H0 and the test's model, of a result at least as extreme as the one observed. Options a and c treat it as a probability about a hypothesis (M3); d reads it as an effect size (M5).",
+      "distractors": {"a": "M3", "c": "M3", "d": "M5"}
+    },
+    {
+      "id": "q2",
+      "answer": 0.0358,
+      "tolerance": 0.0002,
+      "rationale": "The alternative is two-sided, so both tails count: p = 2 x 0.0179 = 0.0358. An answer of 0.0179 counts only one tail; 0.9642 is the area between the two tails."
+    },
+    {
+      "id": "q3",
+      "answer": "Fail to reject H0: there is not enough evidence that the pump's mean flow is below 40 L/min.",
+      "accepted": ["Fail to reject H0. The data do not provide sufficient evidence that the mean flow is less than 40 L/min."],
+      "rationale": "0.18 > 0.05, so H0 is not rejected. Full credit needs the decision and a conclusion about the population mean flow in context. Saying this proves or shows the mean is 40 shows M4; saying there is an 18% chance H0 is true shows M3. The decision without the context is partial."
+    },
+    {
+      "id": "q4",
+      "answer": "c",
+      "rationale": "The small p-value is strong evidence that the mean is not exactly 20 mm, but the estimated shift of 0.002 mm is far below the 0.1 mm that matters. Option a confuses a small p-value with a large effect (M5); b judges the evidence by the size of the difference alone (M5); d treats p as the probability of H0 (M3).",
+      "distractors": {"a": "M5", "b": "M5", "d": "M3"}
+    },
+    {
+      "id": "q5",
+      "answer": "d",
+      "rationale": "The level chosen before collecting data is 0.01, and 0.032 > 0.01, so H0 is not rejected: there is insufficient evidence at that level that the mean exceeds 20 MPa. Option a switches the cutoff after the fact; b reverses the decision rule; c compares 1 - p with the cutoff."
+    },
+    {
+      "id": "q6",
+      "answer": "The p-values are almost the same, so the two labs have nearly the same strength of evidence; they only fall on opposite sides of the 0.05 cutoff.",
+      "accepted": ["0.049 and 0.051 represent nearly identical evidence against H0; only the decision at the 0.05 threshold differs."],
+      "rationale": "The formal decisions differ (A rejects H0, B fails to reject), but the evidence is essentially equal. Full credit needs the idea of similar evidence on either side of a cutoff. Claiming B shows the treatment has no effect shows M4."
+    }
+  ]
+}
