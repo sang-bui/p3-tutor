@@ -1,0 +1,62 @@
+{
+  "id": "0002",
+  "objective": "O4",
+  "title": "Workflow or agent: who decides the next step?",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Your team sketches four Python designs for the makerspace assistant. In which one does the model, rather than your code, own the control flow, making it an agent?",
+      "options": [
+        {"id": "a", "text": "The model labels a question 'manual' or 'booking', and an if statement runs the matching function"},
+        {"id": "b", "text": "A for loop has the model summarize each manual section, then has it combine all of the summaries"},
+        {"id": "c", "text": "The model requests any listed tool, code runs it and returns the result, until the model answers"},
+        {"id": "d", "text": "Code runs the manual search, calendar and training tools in order, then the model writes a reply"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "short",
+      "objective": "O4",
+      "stem": "A student must never be booked onto the laser cutter unless their training record has been checked and shows they passed. A teammate proposes giving the model both the training tool and the booking tool, with the instruction 'always check training before booking'. Would you keep this design or change who controls these two steps, and why? Answer in one or two sentences."
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Your team can afford to build only one of these four features as an agent, and will write the others as fixed steps in code. Which feature gains the most from being an agent?",
+      "options": [
+        {"id": "a", "text": "Onboarding a new member through the same nine forms, checks and emails in the same order every time"},
+        {"id": "b", "text": "Diagnosing a failed 3D print, where each finding changes what should be looked up or asked next"},
+        {"id": "c", "text": "Answering a question from a 400-page manual by searching it once and replying from the top pages"},
+        {"id": "d", "text": "Sending each morning's bookings to staff by reading the calendar and having the model word an email"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "numeric",
+      "objective": "O4",
+      "stem": "You compare two designs for a booking question. In design 1, the model is called once to pull the machine and date out of the question, your code then runs three tools in a set order, and the model is called once more to write the reply. In design 2, the model is given the same three tools, requests all three of them one at a time (one request per model call), and then writes the reply in a further call. Assume every model call costs 0.2 cents, running a tool costs nothing, and there are 2,000 such questions a month. How many dollars more per month does design 2 cost than design 1? Give your answer to the nearest dollar.",
+      "unit": "dollars per month"
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "In your assistant, one model call labels each question as either 'manual' or 'booking' and must return exactly one label. Your code then runs only that branch (a manual search or a calendar check), and a last model call, which has no tools, writes the reply from that branch's result. A student asks, \"Is the laser cutter free Friday, and which plastics must I never cut on it?\" What will happen?",
+      "options": [
+        {"id": "a", "text": "The model sees that half is missing after the first branch, so it goes back and runs the other one"},
+        {"id": "b", "text": "The code detects that the question covers both topics, so it runs the two branches before the reply"},
+        {"id": "c", "text": "The program keeps looping between the labeling step and the branches until both parts are answered"},
+        {"id": "d", "text": "Only one branch runs, so the reply has no looked-up information for the other part of the question"}
+      ]
+    },
+    {
+      "id": "q6",
+      "type": "short",
+      "objective": "O4",
+      "stem": "In one design, a model call drafts an answer from the manual, a second model call marks the draft 'pass' or 'revise', and your Python code sends it back for redrafting on 'revise', stopping on 'pass' or after three drafts. A teammate says, \"This is an agent, because the model's verdict decides how many times the loop runs.\" Is it a workflow or an agent, and why? Answer in one or two sentences."
+    }
+  ]
+}

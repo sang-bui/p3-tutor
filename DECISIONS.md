@@ -66,6 +66,8 @@ Then the result, with the numbers of the ablation's run beside `final`'s, and wh
 
 I decided to remove the lesson planner since its individual contribution to lesson quality hasn't really been established. My prediction is that the factual score will remain relatively similar, though I expect the lesson to be somewhat less organized in terms of pacing and the progression of exercises. I also expect a reduction in token usage and generation time since the main agent will be responsible for both planning and writing without the additional subagent call.
 
+The ablation was consistent with my prediction in terms of factual correctness and cost, achieving a factual score of 1.00 compared to final's average of 0.92 while using 694k instead of 1.17M tokens and taking 3.8 instead of 5.8 minutes. Though the results don't establish whether removing the planner negatively affected pacing or exercise progression, and with only one ablation run on a single topic, I can't conclude that the planner is unnecessary across different lessons.
+
 ---
 
 ## 6. Your blind picks against your open reviews

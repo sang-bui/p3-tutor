@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cheat sheet: context and memory</title>
+  <style>
+    :root { --bg:#fffdf8; --text:#1f1d1a; --rule:#e4dfd4; --accent:#9a4517; }
+    @media (prefers-color-scheme: dark) { :root { --bg:#171614; --text:#e9e5dc; --rule:#36332e; --accent:#eaa77a; } }
+    body { max-width:40rem; margin:0 auto; padding:2rem 1.25rem; background:var(--bg); color:var(--text); font-family:Charter,Georgia,serif; line-height:1.5; }
+    h1,h2 { line-height:1.25; } h2 { font-size:1.15rem; color:var(--accent); }
+    table { width:100%; border-collapse:collapse; font-size:.95rem; }
+    th,td { text-align:left; vertical-align:top; padding:.4rem .5rem; border-bottom:1px solid var(--rule); }
+    a { color:var(--accent); }
+    @media print { :root { --bg:#fff; --text:#000; --rule:#ccc; --accent:#000; } }
+  </style>
+</head>
+<body>
+  <h1>Context and memory</h1>
+  <p><strong>The model sees only what is in this call.</strong></p>
+  <h2>How should this item get in?</h2>
+  <table>
+    <tr><th>Kind of information</th><th>How</th></tr>
+    <tr><td>Instructions, tool descriptions</td><td>Every call</td></tr>
+    <tr><td>This session's messages and results</td><td>History, resent; drop or summarise old parts</td></tr>
+    <tr><td>Small facts about this student from earlier visits</td><td>Dated note, saved and loaded by student ID</td></tr>
+    <tr><td>Long manuals</td><td>Search tool returns a few labelled chunks</td></tr>
+    <tr><td>Bookings, training status</td><td>Live tool on the official record</td></tr>
+  </table>
+  <h2>Cost</h2>
+  <p>Billed input = sum of the input of every call. The window must also leave room for the reply.</p>
+  <h2>A summary must keep</h2>
+  <p>Machine, exact error, what was tried and the result, what is untested, safety warnings.</p>
+  <h2>Retrieval guards</h2>
+  <p>Filter by machine. Return few chunks. Allow a second search and "I did not find it". Cite pages. Test with questions whose pages you know.</p>
+  <h2>Note rules</h2>
+  <p>Date it. Overwrite stale ones. Claims are not facts. Save little, allow deletion.</p>
+  <p><a href="../lessons/0001-context-and-memory.html">Lesson 1</a></p>
+</body>
+</html>

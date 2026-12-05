@@ -1,0 +1,130 @@
+{
+  "duration_api_ms": 20464,
+  "stop_reason": "end_turn",
+  "session_id": "9210e94b-356a-4f70-a578-e5d6da3a1cc5",
+  "total_cost_usd": 0.1303461,
+  "usage": {
+    "input_tokens": 10,
+    "cache_creation_input_tokens": 23892,
+    "cache_read_input_tokens": 113381,
+    "output_tokens": 2342,
+    "output_tokens_details": {
+      "thinking_tokens": 1250
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 23892,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 479,
+        "cache_read_input_tokens": 33441,
+        "cache_creation_input_tokens": 1457,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1457
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 10,
+      "outputTokens": 2342,
+      "cacheReadInputTokens": 113381,
+      "cacheCreationInputTokens": 23892,
+      "webSearchRequests": 0,
+      "costUSD": 0.1303461,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 1250,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 23892,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [
+    {
+      "tool_name": "Bash",
+      "tool_use_id": "toolu_016e3ySZDZ8xGKqdEVpSVN67",
+      "tool_input": {
+        "command": "cd /tmp/p3-3wzao5jk; cat MISSION.md PREFERENCES.md NOTES.md; ls -R . ; cat learning-records/*",
+        "description": "Read learner files and list workspace"
+      }
+    }
+  ],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 5,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Picture yourself **on the phone with a friend who's a great cook**, while you stand in your kitchen. Your friend can talk, but can't touch anything.\n\n1. **You set it up.** \"I want to make dinner. I can look in the fridge, check the pantry and set a timer.\" Now your friend knows what they can ask for.\n2. **Your friend asks.** \"Can you check the fridge for eggs?\" They haven't looked in the fridge. They've only *asked*.\n3. **You do it.** You walk over and open the door.\n4. **You report back.** \"Two eggs and some spinach.\"\n5. **Your friend decides what's next** using that news: ask for something else, or say \"Great, make an omelette.\"\n\nIn this picture, your friend is the **language model**, you are the **program** around it, and the things you offered to do are the **tools**. A **tool call** is your friend's request, specific enough to act on: \"set the timer\" *plus* \"for 10 minutes.\"\n\n**Why bother?** However much your friend knows about cooking, they can't know what's in *your* fridge tonight. Tool calling lets them get current facts and get things done, through you.\n\nThe easy thing to blur is **asking versus doing**. In everyday speech we'd say \"my friend checked the fridge,\" but in this setup that never happens.\n\nNow you try it with a new moment: your friend wants to know whether you have enough rice for two people. **In your own words, how does that play out, from your friend wondering about it to your friend deciding what to do next?**",
+  "ttft_ms": 3564,
+  "type": "result",
+  "duration_ms": 23097,
+  "uuid": "a1037b44-860e-43f1-80b4-218de497731d",
+  "ttft_stream_ms": 2852,
+  "time_to_request_ms": 2376,
+  "first_content_frame_ms": 2853,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 10,
+      "outputTokens": 2342,
+      "cacheReadInputTokens": 113381,
+      "cacheCreationInputTokens": 23892,
+      "webSearchRequests": 0,
+      "costUSD": 0.1303461,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 1250,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 23892,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-26T09:36:49.264Z",
+  "written_at": "2026-12-04T03:35:31.484Z"
+}

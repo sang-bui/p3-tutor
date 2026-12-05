@@ -1,0 +1,173 @@
+{
+  "duration_api_ms": 368325,
+  "stop_reason": "end_turn",
+  "session_id": "97ef9af5-11a7-4f8d-8c08-f043ea2fa390",
+  "total_cost_usd": 0.9959082200000001,
+  "usage": {
+    "input_tokens": 24,
+    "cache_creation_input_tokens": 82356,
+    "cache_read_input_tokens": 691224,
+    "output_tokens": 25965,
+    "output_tokens_details": {
+      "thinking_tokens": 4908
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 82356,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 734,
+        "cache_read_input_tokens": 90914,
+        "cache_creation_input_tokens": 2448,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 2448
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 38,
+      "outputTokens": 40871,
+      "cacheReadInputTokens": 827562,
+      "cacheCreationInputTokens": 119195,
+      "webSearchRequests": 0,
+      "costUSD": 0.9130637,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 13290,
+      "cacheCreationEphemeral5mInputTokens": 36839,
+      "cacheCreationEphemeral1hInputTokens": 82356,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 80850,
+      "outputTokens": 20671,
+      "cacheReadInputTokens": 11752,
+      "cacheCreationInputTokens": 34452,
+      "webSearchRequests": 6,
+      "costUSD": 0.08284452,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 9640,
+      "cacheCreationEphemeral5mInputTokens": 34452,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [
+    {
+      "tool_name": "Bash",
+      "tool_use_id": "toolu_01ATr5ihoE4gPCGBN33H1u3Y",
+      "tool_input": {
+        "command": "cd /tmp/p3-3fygd1ch; cat FORMATS.md MISSION.md PREFERENCES.md NOTES.md; ls -R . | head -80; cat learning-records/* RESOURCES.md GLOSSARY.md 2>/dev/null",
+        "description": "Read workspace files"
+      }
+    },
+    {
+      "tool_name": "Bash",
+      "tool_use_id": "toolu_01R4MJp29mVCWxNkThm3vafA",
+      "tool_input": {
+        "command": "mkdir -p drafts && cat > drafts/trim.py <<'EOF'\np='lessons/0001-context-and-memory.html'\ns=open(p).read()\ndef r(a,b):\n    global s\n    assert s.count(a)==1,a\n    s=s.replace(a,b)\nr(\" When the pieces are used to help the model answer, this is often called retrieval-augmented generation (<a href=\\\"https://www.anthropic.com/engineering/contextual-retrieval\\\">source</a>).\",\"\")\nr(\"one of the safest, lightest ways to compact a history\",\"one of the safest, lightest ways to shrink a history\")\nr(\" The next sections show how.\",\"\")\nr(\" Simply asking the model to \\\"look it up\\\" does nothing unless a tool exists that your program can run. Today is about managing that input.\",\"\")\nr(\" The text actually in it on a given call is usually just called the <em>context</em>.\",\"\")\nr(\"A manual is memory too, of a kind that is far larger than what you want on the desk. \",\"\")\nr(\" It looks that way in a chat app. What actually happens is that the app sends your earlier messages again.\",\" In a chat app, the app is sending your earlier messages again.\")\nr(\" Saving the claim as fact, with or without a date, stores something unverified. Trusting it only for this chat still lets it unlock a booking.\",\" The other choices rely on an unverified claim.\")\nr(\" It removes the wrong manual from the search. Telling the model to concentrate does not change its input. Sending everything or returning many more results adds cost and noise while leaving the confusing text there.\",\" It removes the wrong manual from the search.\") if False else None\nr(\"Filter by machine label: it removes the wrong manual from the search. Telling the model to concentrate does not change its input. Sending everything or returning many more results adds cost and noise while leaving the confusing text there.\",\"Filter by machine label: it removes the wrong manual from the search. The other choices leave the confusing text in play.\")\nr(\"<p>Anything unclear? Ask me in the chat; I can explain any part again, another way, or go deeper. Bring your challenge answer if you'd like it picked apart.</p>\",\"<p>Anything unclear? Ask me in the chat. Bring your challenge answer if you'd like it picked apart.</p>\")\nopen(p,'w').write(s)\nEOF\necho",
+        "description": "Prepare a trimming script"
+      }
+    }
+  ],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 3,
+    "requested": {
+      "background": 0,
+      "foreground": 1,
+      "unset": 2
+    },
+    "started_in_background": 0,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 3,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "web-fetch": 2,
+      "lesson-planner": 1
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 37,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "The lesson is written; here is the summary.\n\n**Lesson:** `lessons/0001-context-and-memory.html`, \"Context and memory: what your assistant can actually see\". It covers:\n- what one model call can hold, and its limits of fit, cost and quality\n- how your program resends and trims history between steps\n- notes saved between sessions, and rules for using them safely\n- retrieval from the machine manuals, including how it fails and how to guard against that\n\nIt has a worked makerspace request, a task with the first step done for you, and an independent challenge about a student coming back with a clogging 3D printer. I also made a one-page reference, `cheatsheets/context-and-memory.html`.\n\n**Length:** 2,993 visible words, which fits the 30-minute range of 2,700 to 6,750. That is about 220 words over the plan's estimate. The timing has no slack, so if the token arithmetic goes slowly, expect to run 3–5 minutes over.\n\n**Sources:** they are linked in the lesson and listed in `RESOURCES.md`. I checked the claims against quotes and summaries returned by a page-fetching helper, not against my own reading of the full pages. The \"4 tokens for every 3 words\" rule and the prices and token counts in the exercises are working assumptions, so measure real counts before you budget for your design review. The helper also reported that one fetch result, for the glossary page, contained unrelated instructions to create a document. Neither of us acted on them.\n\nAsk me about any part of the lesson, and send me your three challenge answers if you want them picked apart. Your two attempts at quiz 0001 are also still ungraded; do you want them graded?",
+  "ttft_ms": 3468,
+  "type": "result",
+  "duration_ms": 305641,
+  "uuid": "a4f94282-b69b-4396-b80d-ba49a442ecf1",
+  "ttft_stream_ms": 2593,
+  "time_to_request_ms": 2136,
+  "first_content_frame_ms": 2594,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 38,
+      "outputTokens": 40871,
+      "cacheReadInputTokens": 827562,
+      "cacheCreationInputTokens": 119195,
+      "webSearchRequests": 0,
+      "costUSD": 0.9130637,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 13290,
+      "cacheCreationEphemeral5mInputTokens": 36839,
+      "cacheCreationEphemeral1hInputTokens": 82356,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 80850,
+      "outputTokens": 20671,
+      "cacheReadInputTokens": 11752,
+      "cacheCreationInputTokens": 34452,
+      "webSearchRequests": 6,
+      "costUSD": 0.08284452,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 9640,
+      "cacheCreationEphemeral5mInputTokens": 34452,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-26T09:36:49.264Z",
+  "written_at": "2026-12-04T03:44:33.196Z"
+}

@@ -1,0 +1,124 @@
+{
+  "duration_api_ms": 193928,
+  "stop_reason": "end_turn",
+  "session_id": "0442f9fd-45ac-4d91-896f-9457f673156b",
+  "total_cost_usd": 0.6991149,
+  "usage": {
+    "input_tokens": 18,
+    "cache_creation_input_tokens": 31561,
+    "cache_read_input_tokens": 283908,
+    "output_tokens": 4671,
+    "output_tokens_details": {
+      "thinking_tokens": 183
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 31561,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 1077,
+        "cache_read_input_tokens": 41021,
+        "cache_creation_input_tokens": 1546,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1546
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 56,
+      "outputTokens": 27379,
+      "cacheReadInputTokens": 511264,
+      "cacheCreationInputTokens": 130698,
+      "webSearchRequests": 0,
+      "costUSD": 0.6991149,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 13370,
+      "cacheCreationEphemeral5mInputTokens": 99137,
+      "cacheCreationEphemeral1hInputTokens": 31561,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 5,
+    "requested": {
+      "background": 0,
+      "foreground": 5,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 5,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "grader": 3,
+      "grade-reviewer": 2
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 13,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "## Quiz 0001, submission s1\n\n| Item | Verdict |\n|---|---|\n| q1 | ✅ Correct |\n| q2 | ❌ Wrong |\n| q3 | ✅ Correct |\n| q4 | ❌ Wrong |\n| q5 | 🟡 Partial |\n| q6 | 🟡 Partial |\n\n**q1:** Correct: you picked the loop. The thing to hold on to is that an agent is defined by how the system is put together, a repeated cycle of choosing and acting, and not by how impressive any single model call is.\n\n**q2:** Not right, and this is a concept problem, not a wording slip: you chose the option where the model opens the booking system on its own. The same belief drives your answer to q4, that the model can carry out tools itself. Start from what you can already explain about what comes out of a language model: what could it produce at this moment, and what has to happen for anything in the booking system to be read? Retry this one and give your reason.\n\n**q3:** Correct. What makes it stick: a loop needs a way to end that does not depend on the model succeeding or noticing that it is stuck.\n\n**q4:** The count of 1 is not right, and the cause is conceptual, not arithmetic: you wrote that the model \"runs the 3 tools itself and answers.\" That is the same belief as in q2, that the model carries out tools itself. Retry by walking through the run one event at a time: for each, who is doing the work, what does the model have in front of it, and when does its output end?\n\n**q5:** You have what happens to the result: it goes back to the model. The question also asked why, and you gave no reason, so this is incomplete and I can't tell from it whether you understand the purpose. Retry with both parts: what is that result for once it gets there?\n\n**q6:** The first sentence is right: it gets a list of tools with names and descriptions and picks the one that fits the request. The added claim that it remembers on its own what it picked in earlier sessions is wrong, and it is a misunderstanding of the concept, not of wording. Ask yourself what the model actually has to work from when it is called today, and how anything from last week would get there. Retry with your explanation of that.\n\n## Summary\n\nYou got the defining feature of an agent (q1) and the safeguard for a stuck run (q3), and you know the model is given tool names and descriptions to choose from. The main pattern to fix, in q2 and q4: you treat the model as doing the work of the tools itself, opening the booking system and running all three tools on its own. Separately, in q6 you believe the model remembers its earlier sessions by itself, and your q5 answer still needs its reason. Retry q2, q4, q5 and q6 first, then try the practice and send both back.\n\n**Practice 1 (targets the idea that the model carries out tools itself):** A greenhouse assistant is built on a language model and has a tool `set_vent(vent_id, percent_open)` for a motorized roof vent. Someone types \"It's stuffy in here, can you let some air in?\", the model decides to use the tool, the vent opens halfway, and the person gets a reply saying so. In your own words, walk through what happens from that message to that reply: for each step, say what happens, who or what does it, and, in a short sentence, why you chose that who or what.",
+  "ttft_ms": 1649,
+  "type": "result",
+  "duration_ms": 194721,
+  "uuid": "7d29907f-4849-4852-b3ad-b02c982d733a",
+  "ttft_stream_ms": 704,
+  "time_to_request_ms": 125,
+  "first_content_frame_ms": 705,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 56,
+      "outputTokens": 27379,
+      "cacheReadInputTokens": 511264,
+      "cacheCreationInputTokens": 130698,
+      "webSearchRequests": 0,
+      "costUSD": 0.6991149,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 13370,
+      "cacheCreationEphemeral5mInputTokens": 99137,
+      "cacheCreationEphemeral1hInputTokens": 31561,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-26T09:36:49.264Z",
+  "written_at": "2026-12-04T03:35:49.456Z"
+}

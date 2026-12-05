@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s1",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct: you picked the loop. The thing to hold on to is that an agent is defined by how the system is put together, a repeated cycle of choosing and acting, and not by how impressive any single model call is."
+    },
+    {
+      "id": "q2",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "Not right, and this is a concept problem, not a wording slip: you chose the option where the model opens the booking system on its own. The same belief drives your answer to q4, that the model can carry out tools itself. Start from what you can already explain about what comes out of a language model: what could it produce at this moment, and what has to happen for anything in the booking system to be read? Retry this one and give your reason."
+    },
+    {
+      "id": "q3",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct. What makes it stick: a loop needs a way to end that does not depend on the model succeeding or noticing that it is stuck."
+    },
+    {
+      "id": "q4",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "The count of 1 is not right, and the cause is conceptual, not arithmetic: you wrote that the model \"runs the 3 tools itself and answers.\" That is the same belief as in q2, that the model carries out tools itself. Retry by walking through the run one event at a time: for each, who is doing the work, what does the model have in front of it, and when does its output end?"
+    },
+    {
+      "id": "q5",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "You have what happens to the result: it goes back to the model. The question also asked why, and you gave no reason, so this is incomplete and I can't tell from it whether you understand the purpose. Retry with both parts: what is that result for once it gets there?"
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": "M3",
+      "feedback": "The first sentence is right: it gets a list of tools with names and descriptions and picks the one that fits the request. The added claim that it remembers on its own what it picked in earlier sessions is wrong, and it is a misunderstanding of the concept, not of wording. Ask yourself what the model actually has to work from when it is called today, and how anything from last week would get there. Retry with your explanation of that."
+    }
+  ],
+  "summary": "You got the defining feature of an agent (q1) and the safeguard for a stuck run (q3), and you know the model is given tool names and descriptions to choose from. The main pattern to fix, in q2 and q4: you treat the model as doing the work of the tools itself, opening the booking system and running all three tools on its own. Separately, in q6 you believe the model remembers its earlier sessions by itself, and your q5 answer still needs its reason. Retry q2, q4, q5 and q6 first, then try the practice and send both back.\n\nPractice 1 (targets the idea that the model carries out tools itself): A greenhouse assistant is built on a language model and has a tool set_vent(vent_id, percent_open) for a motorized roof vent. Someone types \"It's stuffy in here, can you let some air in?\", the model decides to use the tool, the vent opens halfway, and the person gets a reply saying so. In your own words, walk through what happens from that message to that reply: for each step, say what happens and who or what does it. Then give your reason, in a sentence or two, for your choice at the step where the vent gets moved."
+}

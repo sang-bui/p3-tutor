@@ -1,0 +1,44 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "c",
+      "rationale": "Only in c does the model choose which step comes next, how many steps there are and when to finish; the code just carries out its requests. Picking a assumes any model decision makes an agent, although the code fixed the two paths. Picking b assumes a loop or many model calls makes an agent, although the code sets the loop. Picking d assumes using tools makes an agent, although the code chooses them and their order."
+    },
+    {
+      "id": "q2",
+      "answer": "Change it: the code should check the training record and allow booking only if it shows a pass, because an instruction to the model makes that order likely but cannot guarantee it.",
+      "accepted": [
+        "Change it so that fixed code runs the training check and only books if the student passed, since a model following a prompt could still skip or misread the check.",
+        "Make it a fixed workflow where code enforces the check before booking, because the rule must always hold and a model in control might not follow the instruction."
+      ],
+      "rationale": "Full credit needs both the decision (code, not the model, enforces the check before any booking; a guard inside the booking tool that refuses without a passed record also counts) and the reason (a prompt instruction cannot guarantee the model will check, wait for the result or respect it, while code can). The right decision with no reason, or justified only by cost or speed, is partial. Keeping the design because the instruction is clear is wrong."
+    },
+    {
+      "id": "q3",
+      "answer": "b",
+      "rationale": "In diagnosis the next step depends on what was just found, so the path cannot be written in advance, which is where model-owned control flow pays off. Picking a confuses having many steps with needing an agent. Picking c confuses a long document with unpredictable steps. Picking d assumes that anything with a model writing text and a tool needs an agent; its steps are fixed."
+    },
+    {
+      "id": "q4",
+      "answer": 8,
+      "tolerance": 0.5,
+      "rationale": "Design 1 makes 2 model calls. Design 2 makes 4: one for each of three tool requests and one for the reply. The extra 2 calls x 0.2 cents = 0.4 cents per question, and x 2,000 = 800 cents = 8 dollars. An answer of 12 compares 4 calls with 1 or counts 5 against 2; 800 is the right amount in cents, the wrong unit; 16 is design 2's total cost rather than the difference."
+    },
+    {
+      "id": "q5",
+      "answer": "d",
+      "rationale": "The code owns the control flow: it runs exactly the one branch named by the label, and the last call has no tools, so nothing can fetch the other half. Picking a gives the model control it was not given. Picking b assumes the code adapts in ways nobody programmed. Picking c assumes a loop that the design does not have."
+    },
+    {
+      "id": "q6",
+      "answer": "It is a workflow: the code fixes which steps can happen, their order and the stopping rule, and the model's verdict only feeds a branch that the programmer wrote.",
+      "accepted": [
+        "Workflow, because your code owns the control flow: the model only returns pass or revise, and the code's predefined rule decides what happens next, with at most three drafts.",
+        "A workflow, since the path of draft, check and redraft was set in advance in code; the verdict changes how often it repeats but the model cannot choose any other step."
+      ],
+      "rationale": "Full credit needs the decision (workflow) and the reason that code defines the possible steps, their order or the loop and its stop, with the model only supplying a verdict to that predefined rule. Saying workflow with no reason, or only because there is a three-draft limit or because there are no tools, is partial: agents can have step limits too. Saying agent is wrong, since it treats any model influence on the path as owning the control flow."
+    }
+  ]
+}

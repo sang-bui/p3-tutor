@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s2",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct. The thing to hold on to is that this is about how the system is put together: you can make the prompt or the model bigger and still have only a single call."
+    },
+    {
+      "id": "q2",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct. Notice that the model has to turn the student's wording into something specific: which tool, which machine, which date."
+    },
+    {
+      "id": "q3",
+      "verdict": "wrong",
+      "misconception": "M6",
+      "feedback": "Not right, and this is a concept problem, not a wording slip: your choice trusts that more running will get the agent there. Look at what the last many steps have produced, and ask what the model would have at step 41 that it didn't have before. Then think about what each extra step costs your sponsor's budget, and retry: which change to the program protects you, and why?"
+    },
+    {
+      "id": "q4",
+      "verdict": "partial",
+      "misconception": "M4",
+      "feedback": "Your count of 4 is right and so is the order of events, but the reason has a conceptual error: you say the model runs each tool itself, limited to one per call. Ask yourself what the model is actually able to produce, and what has to happen between one call and the next. Retry the explanation in your own words, saying who does each thing from the first tool to the final answer."
+    },
+    {
+      "id": "q5",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct: you gave both what happens to the result and why. Your group chat picture works because the model's next turn can only take the result into account if it is there in front of it."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "A tool's name does give the model a clue, so that part counts, but your answer is too narrow about what the model has to go on, which is more than a wording issue. Imagine two of your tools had similar names, or one was just called check: what would you, as the designer, want the model to be able to read to choose correctly? Retry in a sentence or two."
+    }
+  ],
+  "summary": "You got q1, q2 and q5 right: you picked out what makes something an agent, what the model puts out when it decides to use a tool, and what happens to a result afterward. The count in q4 was right too. Patterns to fix: in q3 you trusted that an agent stuck on the same failure will get there if it is left to run; in q4 you explained the count by treating the model as the thing that runs the tools; and in q6 you treated a tool's name as what the model goes on. Each of the first two shows up in only one item here, so I'm not calling anything recurring. Please retry q3, q4 and q6 and send them back. I'm holding the new practice problem until your retries are in."
+}

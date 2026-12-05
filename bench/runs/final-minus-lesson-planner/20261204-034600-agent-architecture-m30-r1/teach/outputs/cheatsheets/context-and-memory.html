@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cheat sheet: context and memory</title>
+<style>
+  :root { --bg:#fffdf8; --text:#1f1d1a; --rule:#e4dfd4; --accent:#9a4517; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#171614; --text:#e9e5dc; --rule:#36332e; --accent:#eaa77a; } }
+  body { max-width:42rem; margin:0 auto; padding:2rem 1rem; background:var(--bg); color:var(--text); font-family:Charter,Georgia,serif; line-height:1.5; }
+  a { color:var(--accent); }
+  table { width:100%; border-collapse:collapse; margin:1rem 0; }
+  th,td { text-align:left; vertical-align:top; padding:.4rem .5rem; border-bottom:1px solid var(--rule); }
+  @media print { :root { --bg:#fff; --text:#000; --accent:#000; --rule:#ccc; } }
+</style>
+</head>
+<body>
+<main>
+<h1>Context and memory</h1>
+<p><strong>Window:</strong> input + output (+ reasoning tokens, where used) of one request. <strong>Bill:</strong> adds up every request, including re-sent history.</p>
+<table>
+  <tr><th>Need</th><th>Where it lives</th><th>How it reaches the model</th></tr>
+  <tr><td>Between steps</td><td>Message list kept by the program</td><td>Sent again on each call</td></tr>
+  <tr><td>Between sessions</td><td>Saved profile or notes</td><td>Program loads them into context</td></tr>
+  <tr><td>Long manuals</td><td>Chunked, indexed knowledge base</td><td>Search, add top chunks</td></tr>
+  <tr><td>Facts another system owns</td><td>That system (calendar, training database)</td><td>Query with a tool when needed</td></tr>
+</table>
+<h2>History too big?</h2>
+<ol>
+  <li>Add up everything, including room for the answer.</li>
+  <li>Clear old tool results; leave a short pointer.</li>
+  <li>Compact: summarize, keeping goal, decisions and open problems.</li>
+</ol>
+<h2>Search</h2>
+<p><strong>Keyword (BM25):</strong> exact codes and terms. <strong>Embeddings:</strong> meaning and paraphrase. Combine them. Cite the page; say when it was not found.</p>
+<p>Sources: <a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents">context engineering</a>, <a href="https://www.anthropic.com/engineering/contextual-retrieval">contextual retrieval</a>, <a href="https://docs.langchain.com/oss/python/concepts/memory">memory overview</a>, <a href="https://developers.openai.com/api/docs/guides/conversation-state">conversation state</a>. Lesson: <a href="../lessons/0001-context-and-memory.html">Context and memory</a>.</p>
+</main>
+</body>
+</html>

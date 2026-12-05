@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s2",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct. What sets an agent apart is the cycle of choosing an action, having it run and getting the result back. When you sketch the makerspace assistant, look for that cycle in the structure, however long the prompt or large the model is."
+    },
+    {
+      "id": "q2",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct, you chose the right option. When you sketch a real request for your design review, pause at each point where a tool comes up and ask yourself this same question."
+    },
+    {
+      "id": "q3",
+      "verdict": "wrong",
+      "misconception": "M6",
+      "feedback": "Not right, and this is a conceptual mistake, not a wording slip: you chose to change nothing and trust that more running will eventually fix the bug. Look again at what the stem says happened over those 40 steps. What reason is there to expect step 41 to go differently, and what should your agent program do if it never does? Retry this one and explain your reasoning."
+    },
+    {
+      "id": "q4",
+      "verdict": "partial",
+      "misconception": "M4",
+      "feedback": "Your count of 4 is right and so is the order of the tools, but the reason has a conceptual error in the claim that the model runs a tool itself, one per call. Take just the first call: what exactly comes out of the model, and what has to happen before check_calendar's result exists? Retry the explanation in your own words, saying who or what does each step."
+    },
+    {
+      "id": "q5",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct: you gave both what happens to the result (it goes back in as input) and why (so the model can work out what to do next). The part to remember is \"with that in front of it\": the next turn can use the result because it is in what the model is given."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "The name is one clue the model can use, so that part holds, but resting the whole choice on it is a gap in the concept, not a wording or calculation slip. Suppose two of your tools had similar names, or one had a vague name like lookup: what else would you want the model to have in front of it, given that it never sees the code? Retry with a fuller answer."
+    }
+  ],
+  "summary": "You got q1, q2 and q5 right: you picked out the loop, identified what the model outputs when it decides on a tool, and explained what happens to a result and why. No misconception shows up in two places, and there is no earlier graded work to compare with. Patterns to fix: in q3 you treated more running time as enough to get a stuck agent through, in q4 you described the model as running each tool itself, and in q6 you rested the model's choice of tool on the name alone. Retry q3, q4 and q6 first. Then try this and send both back.\n\nPractice 1 (on the belief that the model itself runs a tool): A Python program for your apartment has a function add_to_shopping_list(item) that appends one line to shopping.txt, and the model can use that function as a tool. ask_model makes one call to the model and returns the model's output. The file starts empty, and apart from those two function definitions this is the whole program:\n\nreply = ask_model(\"We're out of oat milk, please add it to the list.\")\nprint(reply)\n\nSuppose the model decides to use the tool. After one run, how many lines are in shopping.txt? Give your reason in a sentence or two."
+}

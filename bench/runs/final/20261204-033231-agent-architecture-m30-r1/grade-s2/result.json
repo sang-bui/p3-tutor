@@ -1,0 +1,124 @@
+{
+  "duration_api_ms": 165604,
+  "stop_reason": "end_turn",
+  "session_id": "cb7a564e-3110-4127-b27c-03f8f48b8be8",
+  "total_cost_usd": 0.5879385,
+  "usage": {
+    "input_tokens": 22,
+    "cache_creation_input_tokens": 33762,
+    "cache_read_input_tokens": 376828,
+    "output_tokens": 4537,
+    "output_tokens_details": {
+      "thinking_tokens": 343
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 33762,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 891,
+        "cache_read_input_tokens": 44402,
+        "cache_creation_input_tokens": 366,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 366
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 54,
+      "outputTokens": 22611,
+      "cacheReadInputTokens": 574575,
+      "cacheCreationInputTokens": 101448,
+      "webSearchRequests": 0,
+      "costUSD": 0.5879385,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 10659,
+      "cacheCreationEphemeral5mInputTokens": 67686,
+      "cacheCreationEphemeral1hInputTokens": 33762,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 4,
+    "requested": {
+      "background": 0,
+      "foreground": 4,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 4,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "grader": 2,
+      "grade-reviewer": 2
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 17,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "## Quiz 0001, second attempt (`s2`)\n\n| Item | Verdict | Misconception |\n|---|---|---|\n| q1 | ✅ Correct | |\n| q2 | ✅ Correct | |\n| q3 | ❌ Wrong | M6 |\n| q4 | 🟡 Partial | M4 |\n| q5 | ✅ Correct | |\n| q6 | 🟡 Partial | |\n\n## Feedback\n\n**q1:** Correct. The thing to hold on to is that this is about how the system is put together: you can make the prompt or the model bigger and still have only a single call.\n\n**q2:** Correct. Notice that the model has to turn the student's wording into something specific: which tool, which machine, which date.\n\n**q3:** Not right, and this is a concept problem, not a wording slip: your choice trusts that more running will get the agent there. Look at what the last many steps have produced, and ask what the model would have at step 41 that it didn't have before. Then think about what each extra step costs your sponsor's budget, and retry: which change to the program protects you, and why?\n\n**q4:** Your count of 4 is right and so is the order of events, but the reason has a conceptual error: you say the model runs each tool itself, limited to one per call. Ask yourself what the model is actually able to produce, and what has to happen between one call and the next. Retry the explanation in your own words, saying who does each thing from the first tool to the final answer.\n\n**q5:** Correct: you gave both what happens to the result and why. Your group chat picture works because the model's next turn can only take the result into account if it is there in front of it.\n\n**q6:** A tool's name does give the model a clue, so that part counts, but your answer is too narrow about what the model has to go on, which is more than a wording issue. Imagine two of your tools had similar names, or one was just called check: what would you, as the designer, want the model to be able to read to choose correctly? Retry in a sentence or two.\n\n## Summary\n\nYou got q1, q2 and q5 right: you picked out what makes something an agent, what the model puts out when it decides to use a tool, and what happens to a result afterward. The count in q4 was right too. Patterns to fix: in q3 you trusted that an agent stuck on the same failure will get there if it is left to run; in q4 you explained the count by treating the model as the thing that runs the tools; and in q6 you treated a tool's name as what the model goes on. Each of the first two shows up in only one item here, so I'm not calling anything recurring. Please retry q3, q4 and q6 and send them back. I'm holding the new practice problem until your retries are in.\n\nI saved these grades to `grades/0001-s2.json`.",
+  "ttft_ms": 1620,
+  "type": "result",
+  "duration_ms": 166493,
+  "uuid": "0cf5f8d1-9472-4ebb-8042-05052b3fea80",
+  "ttft_stream_ms": 751,
+  "time_to_request_ms": 147,
+  "first_content_frame_ms": 752,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 54,
+      "outputTokens": 22611,
+      "cacheReadInputTokens": 574575,
+      "cacheCreationInputTokens": 101448,
+      "webSearchRequests": 0,
+      "costUSD": 0.5879385,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 10659,
+      "cacheCreationEphemeral5mInputTokens": 67686,
+      "cacheCreationEphemeral1hInputTokens": 33762,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-26T09:36:49.264Z",
+  "written_at": "2026-12-04T03:35:21.282Z"
+}

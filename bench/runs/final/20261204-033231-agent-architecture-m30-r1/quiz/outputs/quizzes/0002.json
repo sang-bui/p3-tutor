@@ -1,0 +1,56 @@
+{
+  "id": "0002",
+  "objective": "O4",
+  "title": "Workflows and agents: who decides the next step?",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Your makerspace assistant is a fixed Python program. It calls the model once to label a question as 'manual', 'calendar' or 'training', then an if/elif runs the one matching branch. Each branch looks up only its own source, calls the model once to write a reply, and the program ends. A student asks, \"Is the laser cutter free Friday, and what material thickness can it cut?\" The model labels it 'calendar'. What happens next?",
+      "options": [
+        {"id": "a", "text": "The model sees the second part is unanswered and starts the manual branch itself"},
+        {"id": "b", "text": "Only the calendar is looked up, so the reply has no manual information on thickness"},
+        {"id": "c", "text": "The program returns to the labelling step until each part of the question is answered"},
+        {"id": "d", "text": "The calendar branch searches the manuals too, because the model read the whole question"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "short",
+      "objective": "O4",
+      "stem": "In a workflow, code you wrote fixes which step comes next; in an agent, the model decides. A teammate shows this loop, where TOOLS holds several tools: `for step in range(8): reply = call_model(history, TOOLS); if reply.is_final: break; history.append(reply); history.append(run_tool(reply))`. The teammate says, \"This is a workflow, because our Python runs the loop, runs every tool and caps it at 8 steps.\" Is the teammate right? Give your decision and the reason in one or two sentences."
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Your assistant answers manual questions with a fixed workflow: search the manuals once, then call the model once to answer from the page found. It works well today. Which one of these changes would give the strongest reason to replace this workflow with an agent?",
+      "options": [
+        {"id": "a", "text": "Students start asking three times as many questions each day, all of the same kind as today"},
+        {"id": "b", "text": "The makerspace buys more machines, so there are twice as many manuals for the search to cover"},
+        {"id": "c", "text": "The sponsor asks that every question go through the same steps, so that each run can be audited"},
+        {"id": "d", "text": "Many questions now need further lookups, and which ones depends on what the first page says"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "numeric",
+      "objective": "O4",
+      "stem": "Your team compares two designs for 500 student requests a month. In the workflow, Python runs the lookups itself in a fixed order and then calls the model once to write the answer. In the agent, each model call either requests exactly one tool or writes the final answer; 80% of requests need 2 tool requests and the other 20% need 5. Assume every model call in either design costs 0.4 cents. How many more dollars per month does the agent cost than the workflow? Give your answer to the nearest cent.",
+      "unit": "dollars per month"
+    },
+    {
+      "id": "q5",
+      "type": "short",
+      "objective": "O4",
+      "stem": "Every night at 8 pm the assistant must fetch tomorrow's bookings and email each person on the list a reminder in a standard format. A teammate wants to build this as an agent with the tools get_bookings and send_email, \"because agents are smarter.\" Would you build it as an agent or a fixed workflow? Give your choice and the reason in one or two sentences."
+    },
+    {
+      "id": "q6",
+      "type": "short",
+      "objective": "O4",
+      "stem": "Your booking agent has the tools check_training(student) and book_machine(student, machine, time), and book_machine books whatever it is given. The system prompt says, \"Always check training before booking the laser cutter,\" and the agent did so in all 50 of your test runs. Does this guarantee that an untrained student can never get the laser cutter booked? Give your answer and, in one or two sentences, the reason and what the design would need for a guarantee (or why it needs nothing more)."
+    }
+  ]
+}

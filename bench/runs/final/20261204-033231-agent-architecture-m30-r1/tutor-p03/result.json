@@ -1,0 +1,130 @@
+{
+  "duration_api_ms": 13625,
+  "stop_reason": "end_turn",
+  "session_id": "687bbeb4-b08c-47e3-975f-ab448ffc90fb",
+  "total_cost_usd": 0.0965978,
+  "usage": {
+    "input_tokens": 10,
+    "cache_creation_input_tokens": 17318,
+    "cache_read_input_tokens": 109858,
+    "output_tokens": 1632,
+    "output_tokens_details": {
+      "thinking_tokens": 379
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 17318,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 466,
+        "cache_read_input_tokens": 27792,
+        "cache_creation_input_tokens": 532,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 532
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 10,
+      "outputTokens": 1632,
+      "cacheReadInputTokens": 109858,
+      "cacheCreationInputTokens": 17318,
+      "webSearchRequests": 0,
+      "costUSD": 0.0965978,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 379,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 17318,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [
+    {
+      "tool_name": "Bash",
+      "tool_use_id": "toolu_01KVg5u8gJQ7oVhjUwsFc4uA",
+      "tool_input": {
+        "command": "cat MISSION.md PREFERENCES.md NOTES.md FORMATS.md; ls -R . ; cat learning-records/* 2>/dev/null",
+        "description": "Read the learner's workspace files"
+      }
+    }
+  ],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 9,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "No, that's not right. A language model doesn't remember earlier conversations on its own, so your assistant won't automatically know what a student told it last week.\n\nIt's an easy thing to believe, because within one chat it follows what you said earlier, and some chatbot products add a memory feature on top of the model. But the model itself only has what it learned in training plus the text it's given right now. Chatting with it doesn't retrain it. \"Memory\" is something the software around the model provides: it **saves** information somewhere, then **puts the relevant part back into the model's input** later.\n\nHere's the idea in a study-helper script, where `ask_model` is a made-up function that sends text to a model:\n\n```python\n# Monday\nask_model(\"My stats exam is on Friday.\")\n\n# Tuesday, a new conversation\nask_model(\"When is my exam?\")   # Monday's text isn't in here\n```\n\nOn Tuesday the model has no way to know the answer. It might say it doesn't know, or it might guess a day that sounds plausible, which is the confident-but-wrong behavior you've seen in chatbots.\n\nFor your makerspace, this means remembering students is a part you have to design: what gets saved, and what gets handed back to the model. It also matters for your budget, since text you hand back to the model adds to the cost of a request.\n\nSay a student told the assistant last week, \"I finished my laser cutter training,\" and today asks it to book the laser cutter. How would you get that fact to the model, in your own words?",
+  "ttft_ms": 3396,
+  "type": "result",
+  "duration_ms": 15935,
+  "uuid": "eadbd4ca-6089-4968-8307-6b3b8d026f90",
+  "ttft_stream_ms": 2645,
+  "time_to_request_ms": 2189,
+  "first_content_frame_ms": 2645,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 10,
+      "outputTokens": 1632,
+      "cacheReadInputTokens": 109858,
+      "cacheCreationInputTokens": 17318,
+      "webSearchRequests": 0,
+      "costUSD": 0.0965978,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 379,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 17318,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-26T09:36:49.264Z",
+  "written_at": "2026-12-04T03:34:33.289Z"
+}

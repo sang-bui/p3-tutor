@@ -1,0 +1,39 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "b",
+      "rationale": "The code owns the control flow: the model only supplies a label, the if/elif runs exactly one branch, and the program ends, so the thickness part gets no manual lookup. Choosing a or d assumes the model can steer or widen the steps on its own, even though the program gives it no way to. Choosing c assumes a loop that the program as described does not have."
+    },
+    {
+      "id": "q2",
+      "answer": "No, it is an agent: the model decides at each step which tool to request or whether to finish, while the Python only carries out that choice within a limit.",
+      "accepted": ["No. It is an agent because the model chooses the next step and when to stop; the code just runs the loop and tools and enforces the cap."],
+      "rationale": "Control flow is owned by whoever chooses the next step. Running tools and capping steps are normal parts of an agent program. Full credit needs 'not a workflow / it is an agent' and the reason that the model chooses which tool comes next or when to finish. The right decision with no reason, or with a reason such as merely that it has a loop or uses tools, earns partial credit. Saying the teammate is right shows the belief that whoever executes the code owns the control flow."
+    },
+    {
+      "id": "q3",
+      "answer": "d",
+      "rationale": "An agent is worth its extra cost and unpredictability when the steps cannot be fixed in advance because each depends on what was just found. More volume (a) or more manuals (b) changes scale or search, not who needs to choose the steps. A demand for identical, auditable steps (c) favors keeping the workflow."
+    },
+    {
+      "id": "q4",
+      "answer": 5.2,
+      "tolerance": 0.005,
+      "rationale": "The agent needs one more call than its tool requests: 3 calls for 80% and 6 for 20%, an average of 3.6. The workflow uses 1. The difference is 2.6 calls x 500 = 1300 calls, x 0.4 cents = 520 cents = 5.20 dollars. An answer of 3.20 leaves out the final answering call of the agent but still subtracts the workflow's call. An answer of 7.20 is the agent's total rather than the difference. An answer of 520 is correct arithmetic in cents rather than dollars."
+    },
+    {
+      "id": "q5",
+      "answer": "A fixed workflow, because the steps are the same every night and known in advance, so code can do them predictably and with fewer or no model calls, while an agent adds cost and chances to go wrong for no benefit.",
+      "accepted": ["Fixed workflow: the sequence never changes, so there is nothing for a model to decide, and code is cheaper and more reliable."],
+      "rationale": "Full credit needs the choice of a workflow, the reason that the steps are fixed and known in advance, and may add cost or reliability as the consequence; stating that the steps never depend on a model's judgment is enough. A workflow chosen only because it is cheaper or simpler, with no mention that the steps are predictable, earns partial credit. Choosing an agent is wrong."
+    },
+    {
+      "id": "q6",
+      "answer": "No: the model still decides whether to check, and a prompt and passing tests do not force it; code must enforce the rule, for example book_machine checking training itself and refusing untrained students.",
+      "accepted": ["No. The agent could skip the check or ignore its result, so the program should run the training check in a fixed step and only book if it passes.", "No, because the instruction only influences the model; put the training check inside the booking code so it cannot be bypassed."],
+      "rationale": "In an agent the model owns the order of calls, so an instruction makes the check likely but not certain, and 50 successful runs cannot show it never fails. Full credit needs 'no', the reason that the model still controls whether the check happens or its result is obeyed, and a fix enforced in code (inside book_machine, or a fixed workflow step that gates booking). 'No' with only 'more tests needed', or with a fix that is only a stronger prompt, earns partial credit, as does 'no' with a reason but no code-enforced fix. Saying yes shows the belief that prompt instructions or passed tests fix the control flow."
+    }
+  ]
+}

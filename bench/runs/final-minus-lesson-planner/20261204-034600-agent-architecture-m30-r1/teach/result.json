@@ -1,0 +1,155 @@
+{
+  "duration_api_ms": 237639,
+  "stop_reason": "end_turn",
+  "session_id": "ff2e393a-3e03-478b-8595-dd0f6d3698f8",
+  "total_cost_usd": 0.6628822350000001,
+  "usage": {
+    "input_tokens": 18,
+    "cache_creation_input_tokens": 73713,
+    "cache_read_input_tokens": 476784,
+    "output_tokens": 26261,
+    "output_tokens_details": {
+      "thinking_tokens": 6246
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 73713,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 721,
+        "cache_read_input_tokens": 82476,
+        "cache_creation_input_tokens": 2243,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 2243
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 18,
+      "outputTokens": 26261,
+      "cacheReadInputTokens": 476784,
+      "cacheCreationInputTokens": 73713,
+      "webSearchRequests": 0,
+      "costUSD": 0.6051764000000002,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 6246,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 73713,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 54104,
+      "outputTokens": 15424,
+      "cacheReadInputTokens": 11881,
+      "cacheCreationInputTokens": 35717,
+      "webSearchRequests": 4,
+      "costUSD": 0.057705835000000004,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 6606,
+      "cacheCreationEphemeral5mInputTokens": 35717,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 2,
+    "requested": {
+      "background": 0,
+      "foreground": 2,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 2,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "web-fetch": 2
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 30,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I wrote your 30-minute lesson on context and memory (O3): `lessons/0001-context-and-memory.html`.\n\nIt covers:\n- the context window and tokens\n- what your program keeps and re-sends between steps, including why cost adds up across calls\n- clearing old tool results and compacting history\n- what carries over between sessions through saved notes and profiles\n- retrieval from long manuals\n\nThe examples use your makerspace and some Python-style code. There are quick checks, a worked token budget, a version for you to finish, and a final design challenge. Write your own answer before opening any solution.\n\n**Length:** 2,847 visible words, which fits the 30-minute range (2,700–6,750). It's near the low end because much of the time is for solving. The five-minute challenge may feel tight, so give your reasons one sentence each.\n\nI also added a one-page cheat sheet at `cheatsheets/context-and-memory.html` for your design review, listed the sources in `RESOURCES.md` and updated `NOTES.md`.\n\n**About the sources:** I read the pages through a fetch helper, which returned short quotes and paraphrases rather than the full text, so I checked the cited claims against those. The helper also reported that the Contextual Retrieval page's content included an instruction to create a Claude Docs document. It ignored that, and I didn't act on it either.\n\nAsk me about anything that's unclear, or paste your challenge answer here and I'll go through it strictly. Your two attempts at quiz 0001 are also still ungraded; would you like me to grade them?",
+  "ttft_ms": 3191,
+  "type": "result",
+  "duration_ms": 229576,
+  "uuid": "bff5dab8-c438-45d2-906a-1c755e52bdca",
+  "ttft_stream_ms": 2869,
+  "time_to_request_ms": 2398,
+  "first_content_frame_ms": 2869,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 18,
+      "outputTokens": 26261,
+      "cacheReadInputTokens": 476784,
+      "cacheCreationInputTokens": 73713,
+      "webSearchRequests": 0,
+      "costUSD": 0.6051764000000002,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 6246,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 73713,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 54104,
+      "outputTokens": 15424,
+      "cacheReadInputTokens": 11881,
+      "cacheCreationInputTokens": 35717,
+      "webSearchRequests": 4,
+      "costUSD": 0.057705835000000004,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 6606,
+      "cacheCreationEphemeral5mInputTokens": 35717,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-26T09:36:49.264Z",
+  "written_at": "2026-12-04T03:49:50.458Z"
+}
