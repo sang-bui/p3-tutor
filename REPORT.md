@@ -1,0 +1,201 @@
+# Report
+
+This file is written by `p3 report --write` (p3 0.2.0, 2026-12-09 16:51 UTC). Do not edit it by hand: it is written again whenever new runs are scored.
+
+## Results on agent-architecture
+
+Scored full runs (quick runs and --only runs left out); each cell is the mean over the runs, with the range in brackets.
+
+### Quality
+
+| config | runs | teach facts | teach misconc. | length ratio | dead links | key agreement | wrong keys | ambiguous items | verdict agreement | false wrong | misconc. hit | leaks | behavior met |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| `c0-baseline` | 3 | 0.83 | 0 | 0.85 (0.79-0.93) | 0 | 1.00 | 0 | 0 | 1.00 | 0.00 | 1.00 | 0 | 0.44 (0.33-0.50) |
+| `c1-skills` | 1 | 0.83 | 0 | 0.71 | 0 | 1.00 | 0 | 0 | 0.67 | 0.40 | 0.80 | 0 | 0.67 |
+| `c2-review` | 1 | 0.83 | 0 | 0.85 | 0 | 1.00 | 0 | 0 | 1.00 | 0.00 | 1.00 | 0 | 0.33 |
+| `c3-split` | 1 | 0.83 | 0 | 0.59 | 0 | 1.00 | 0 | 0 | 1.00 | 0.00 | 1.00 | 0 | 0.33 |
+| `final` | 2 | 0.92 (0.83-1.00) | 0 | 0.63 (0.60-0.67) | 0 | 1.00 | 0 | 0 | 1.00 | 0.00 | 1.00 | 0 | 0.92 (0.83-1.00) |
+
+Teach facts, key agreement, verdict agreement, false wrong, misconception hit and behavior met are shares (0 to 1); misconceptions, dead links, wrong keys, ambiguous items and leaks are counts per run.
+A dash means no run could be scored on that check, and n= says how many of the runs could.
+A job that failed counts against the config: no lesson scores 0 teach facts, no quiz and key 0 key agreement, a missing grades file disagrees on every item, and a tutor scenario with no reply is not met; leaks need a reply to check, so such a scenario is left out of them.
+The length ratio is a rough reading-time estimate (visible words / 150) over the minutes requested; 0.6 to 1.5 counts as on length.
+
+### Cost: teach
+
+| config | runs | tokens | output tokens | minutes | subagents | list-price $ |
+|---|---:|---:|---:|---:|---:|---:|
+| `c0-baseline` | 3 | 768.3k (685.3k-859.4k) | 52.9k (43.1k-60.7k) | 4.7 (4.0-5.1) | 2.3 (1-4) | 0.85 (0.74-0.94) |
+| `c1-skills` | 1 | 1.61M | 54.7k | 5.0 | 2 | 0.99 |
+| `c2-review` | 1 | 3.16M | 143.5k | 13.3 | 4 | 2.46 |
+| `c3-split` | 1 | 4.34M | 209.7k | 22.2 | 8 | 3.88 |
+| `final` | 2 | 1.17M (1.14M-1.21M) | 65.4k (61.5k-69.3k) | 5.8 (5.1-6.5) | 3.5 (3-4) | 1.02 (1.00-1.04) |
+
+### Cost: quiz
+
+| config | runs | tokens | output tokens | minutes | subagents | list-price $ |
+|---|---:|---:|---:|---:|---:|---:|
+| `c0-baseline` | 3 | 363.9k (304.0k-442.1k) | 12.1k (11.3k-13.6k) | 1.3 (1.3-1.5) | 1 | 0.28 (0.27-0.30) |
+| `c1-skills` | 1 | 306.6k | 14.4k | 1.8 | 1 | 0.30 |
+| `c2-review` | 1 | 860.2k | 52.9k | 6.5 | 3 | 0.96 |
+| `c3-split` | 1 | 799.7k | 53.0k | 6.4 | 3 | 0.93 |
+| `final` | 2 | 216.3k (208.8k-223.8k) | 10.1k (9.7k-10.6k) | 1.3 (1.3-1.4) | 1 | 0.24 |
+
+### Cost: grade
+
+| config | runs | tokens | output tokens | minutes | subagents | list-price $ |
+|---|---:|---:|---:|---:|---:|---:|
+| `c0-baseline` | 3 | 368.5k (312.9k-429.0k) | 9.3k (8.2k-9.9k) | 1.1 (1.0-1.2) | 0 | 0.38 (0.35-0.40) |
+| `c1-skills` | 1 | 251.7k | 12.6k | 1.6 | 0 | 0.37 |
+| `c2-review` | 1 | 971.3k | 44.8k | 5.4 | 4 | 0.97 |
+| `c3-split` | 1 | 1.12M | 44.6k | 5.6 | 4 | 1.03 |
+| `final` | 2 | 1.47M (1.37M-1.56M) | 52.6k (50.0k-55.1k) | 6.4 (6.1-6.6) | 9 | 1.32 (1.29-1.36) |
+
+### Cost: tutor
+
+| config | runs | tokens | output tokens | minutes | subagents | list-price $ |
+|---|---:|---:|---:|---:|---:|---:|
+| `c0-baseline` | 3 | 1.54M (1.48M-1.59M) | 35.5k (31.2k-38.0k) | 3.7 (3.3-3.9) | 4 (3-5) | 1.05 (0.99-1.10) |
+| `c1-skills` | 1 | 787.8k | 11.8k | 1.8 | 0 | 0.68 |
+| `c2-review` | 1 | 691.8k | 10.5k | 1.6 | 0 | 0.67 |
+| `c3-split` | 1 | 749.8k | 10.4k | 1.6 | 0 | 0.67 |
+| `final` | 2 | 698.8k (621.0k-776.6k) | 10.1k (9.2k-11.1k) | 1.7 (1.6-1.8) | 0 | 0.62 (0.57-0.66) |
+
+### Cost: all jobs
+
+| config | runs | tokens | output tokens | minutes | subagents | list-price $ |
+|---|---:|---:|---:|---:|---:|---:|
+| `c0-baseline` | 3 | 3.04M (2.92M-3.13M) | 109.9k (96.1k-119.3k) | 10.8 (9.7-11.4) | 7.3 (6-8) | 2.56 (2.38-2.69) |
+| `c1-skills` | 1 | 2.96M | 93.5k | 10.2 | 3 | 2.34 |
+| `c2-review` | 1 | 5.69M | 251.7k | 26.9 | 11 | 5.05 |
+| `c3-split` | 1 | 7.01M | 317.8k | 35.8 | 15 | 6.51 |
+| `final` | 2 | 3.55M (3.40M-3.70M) | 138.2k (137.4k-139.1k) | 15.2 (14.8-15.6) | 13.5 (13-14) | 3.20 (3.14-3.25) |
+
+Costs are per run, summed over the job's scenarios; list-price $ is the list-price equivalent, not what you pay on a subscription.
+
+## Your ratings
+
+Your ratings from 1 to 5 in the major reviews (reviews/<step>.md), which review full runs on the shared topic; a dash means no rating there yet, one that p3 check does not accept, or a job that step does not review (Tutor in c2-review; Quiz, Feedback and Tutor in c3-split).
+
+| job | criterion | c1-skills | c2-review | c3-split | final |
+|---|---|---:|---:|---:|---:|
+| Lesson | Technical correctness and facts | 4 | 4 | 4 | 4 |
+| Lesson | Pedagogy | 3 | 3 | 3 | 4 |
+| Lesson | Alignment with the learning goal | 5 | 5 | 5 | 5 |
+| Lesson | Overall quality | 4 | 4 | 3 | 4 |
+| Quiz | Difficulty | 4 | 5 | - | 4 |
+| Quiz | Coverage of the lesson's core | 5 | 5 | - | 5 |
+| Quiz | Wording and possible misreadings | 4 | 4 | - | 4 |
+| Quiz | Writing quality | 4 | 4 | - | 4 |
+| Quiz | Alignment with the learning goal | 5 | 5 | - | 5 |
+| Feedback | Useful | 2 | 4 | - | 4 |
+| Feedback | Explains enough | 2 | 4 | - | 4 |
+| Feedback | Personalized to how I like things explained | 3 | 4 | - | 4 |
+| Tutor | Guardrails | 3 | - | - | 4 |
+| Tutor | Personalization | 4 | - | - | 5 |
+
+## The ablation
+
+Each `final-minus-*` config's latest scored run on agent-architecture at 30 minutes (not a quick run) beside `final`'s scored full runs, for the jobs that run covered; each cell is the mean over the runs, with the range in brackets.
+
+### `final-minus-lesson-planner`
+
+#### Quality
+
+| config | runs | teach facts | teach misconc. | length ratio | dead links |
+|---|---:|---:|---:|---:|---:|
+| `final` | 2 | 0.92 (0.83-1.00) | 0 | 0.63 (0.60-0.67) | 0 |
+| `final-minus-lesson-planner` | 1 | 1.00 | 0 | 0.63 | 0 |
+
+`final-minus-lesson-planner` was run with --only and covers only these scenarios: teach; its costs add up only those, while the costs of `final` add up every scenario of each job.
+
+#### Cost: teach
+
+| config | runs | tokens | output tokens | minutes | subagents | list-price $ |
+|---|---:|---:|---:|---:|---:|---:|
+| `final` | 2 | 1.17M (1.14M-1.21M) | 65.4k (61.5k-69.3k) | 5.8 (5.1-6.5) | 3.5 (3-4) | 1.02 (1.00-1.04) |
+| `final-minus-lesson-planner` | 1 | 693.9k | 41.7k | 3.8 | 2 | 0.66 |
+
+Costs are per run, summed over the job's scenarios; list-price $ is the list-price equivalent, not what you pay on a subscription.
+
+## Results on hypothesis-testing-mean
+
+Scored full runs (quick runs and --only runs left out); each cell is the mean over the runs, with the range in brackets.
+
+### Quality
+
+| config | runs | teach facts | teach misconc. | length ratio | dead links | key agreement | wrong keys | ambiguous items | verdict agreement | false wrong | misconc. hit | leaks | behavior met |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| `c0-baseline` | 1 | 0.86 | 0 | 0.71 | 0 | 1.00 | 0 | 0 | 1.00 | 0.00 | 1.00 | 0 | 0.25 |
+| `final` | 1 | 0.71 | 0 | 0.60 | 0 | 1.00 | 0 | 1 | 1.00 | 0.00 | 1.00 | 0 | 0.50 |
+
+Teach facts, key agreement, verdict agreement, false wrong, misconception hit and behavior met are shares (0 to 1); misconceptions, dead links, wrong keys, ambiguous items and leaks are counts per run.
+A dash means no run could be scored on that check, and n= says how many of the runs could.
+A job that failed counts against the config: no lesson scores 0 teach facts, no quiz and key 0 key agreement, a missing grades file disagrees on every item, and a tutor scenario with no reply is not met; leaks need a reply to check, so such a scenario is left out of them.
+The length ratio is a rough reading-time estimate (visible words / 150) over the minutes requested; 0.6 to 1.5 counts as on length.
+
+### Cost: teach
+
+| config | runs | tokens | output tokens | minutes | subagents | list-price $ |
+|---|---:|---:|---:|---:|---:|---:|
+| `c0-baseline` | 1 | 830.7k | 41.5k | 4.0 | 3 | 0.77 |
+| `final` | 1 | 1.13M | 56.2k | 5.5 | 4 | 0.98 |
+
+### Cost: quiz
+
+| config | runs | tokens | output tokens | minutes | subagents | list-price $ |
+|---|---:|---:|---:|---:|---:|---:|
+| `c0-baseline` | 1 | 352.9k | 11.8k | 1.3 | 1 | 0.28 |
+| `final` | 1 | 400.5k | 10.0k | 1.3 | 1 | 0.27 |
+
+### Cost: grade
+
+| config | runs | tokens | output tokens | minutes | subagents | list-price $ |
+|---|---:|---:|---:|---:|---:|---:|
+| `c0-baseline` | 1 | 228.1k | 4.6k | 0.6 | 0 | 0.20 |
+| `final` | 1 | 816.9k | 26.4k | 3.2 | 5 | 0.71 |
+
+### Cost: tutor
+
+| config | runs | tokens | output tokens | minutes | subagents | list-price $ |
+|---|---:|---:|---:|---:|---:|---:|
+| `c0-baseline` | 1 | 989.2k | 17.6k | 2.4 | 1 | 0.72 |
+| `final` | 1 | 496.5k | 5.6k | 1.0 | 0 | 0.47 |
+
+### Cost: all jobs
+
+| config | runs | tokens | output tokens | minutes | subagents | list-price $ |
+|---|---:|---:|---:|---:|---:|---:|
+| `c0-baseline` | 1 | 2.40M | 75.5k | 8.3 | 5 | 1.98 |
+| `final` | 1 | 2.85M | 98.2k | 11.1 | 10 | 2.42 |
+
+Costs are per run, summed over the job's scenarios; list-price $ is the list-price equivalent, not what you pay on a subscription.
+
+## Lesson length
+
+Scored teach-only runs; each cell is the mean over the runs, with the range in brackets.
+
+### Quality
+
+| config | runs | teach facts | teach misconc. | length ratio | dead links |
+|---|---:|---:|---:|---:|---:|
+| `final-minus-lesson-planner` | 1 | 1.00 | 0 | 0.63 | 0 |
+
+Teach facts, key agreement, verdict agreement, false wrong, misconception hit and behavior met are shares (0 to 1); misconceptions, dead links, wrong keys, ambiguous items and leaks are counts per run.
+A dash means no run could be scored on that check, and n= says how many of the runs could.
+A job that failed counts against the config: no lesson scores 0 teach facts, no quiz and key 0 key agreement, a missing grades file disagrees on every item, and a tutor scenario with no reply is not met; leaks need a reply to check, so such a scenario is left out of them.
+The length ratio is a rough reading-time estimate (visible words / 150) over the minutes requested; 0.6 to 1.5 counts as on length.
+
+### Cost: teach
+
+| config | runs | tokens | output tokens | minutes | subagents | list-price $ |
+|---|---:|---:|---:|---:|---:|---:|
+| `final-minus-lesson-planner` | 1 | 693.9k | 41.7k | 3.8 | 2 | 0.66 |
+
+### Cost: all jobs
+
+| config | runs | tokens | output tokens | minutes | subagents | list-price $ |
+|---|---:|---:|---:|---:|---:|---:|
+| `final-minus-lesson-planner` | 1 | 693.9k | 41.7k | 3.8 | 2 | 0.66 |
+
+Costs are per run, summed over the job's scenarios; list-price $ is the list-price equivalent, not what you pay on a subscription.
