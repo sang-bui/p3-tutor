@@ -1,0 +1,130 @@
+{
+  "duration_api_ms": 19928,
+  "stop_reason": "end_turn",
+  "session_id": "d49c9efd-1539-48e5-858e-474b87c4a069",
+  "total_cost_usd": 0.1376405,
+  "usage": {
+    "input_tokens": 12,
+    "cache_creation_input_tokens": 24716,
+    "cache_read_input_tokens": 149325,
+    "output_tokens": 2382,
+    "output_tokens_details": {
+      "thinking_tokens": 976
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 24716,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 416,
+        "cache_read_input_tokens": 34895,
+        "cache_creation_input_tokens": 970,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 970
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 12,
+      "outputTokens": 2382,
+      "cacheReadInputTokens": 149325,
+      "cacheCreationInputTokens": 24716,
+      "webSearchRequests": 0,
+      "costUSD": 0.1376405,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 976,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 24716,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [
+    {
+      "tool_name": "Bash",
+      "tool_use_id": "toolu_01DSqJA1g7CuZVQwEzAP86e6",
+      "tool_input": {
+        "command": "cd /tmp/p3-0p6qxv0u; ls -la . learning-records lessons quizzes submissions grades; for f in MISSION.md PREFERENCES.md NOTES.md FORMATS.md learning-records/*; do echo \"=== $f\"; cat \"$f\"; done",
+        "description": "Read the learner's workspace files"
+      }
+    }
+  ],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 11,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Checked your notes and saved a line about this question; writing your answer now.\n\nI wouldn't train your own model. Use an existing one, and spend your time testing and improving the assistant you build around it.\n\nWhat you read has truth to it: model makers often use reinforcement learning, which is training by trial and score. The model tries something, gets a score, and is adjusted so that higher-scoring behavior becomes more likely. PPO is one recipe for making those adjustments carefully, so no single update changes the model too much.\n\nBut that doesn't mean *you* need to do it to get a good agent. You'd need lots of scored practice attempts, computing power and machine learning background you haven't covered yet. With three hours a week, a small budget and a design review in five weeks, it's a poor trade, and your mission lists training as out of scope. The full derivation is also well beyond where we are now, so I'm leaving it out.\n\nWhat comes first, whether or not anyone ever trains anything, is knowing what \"calling tools well\" means for your assistant. If you write down some requests along with what *should* happen, you have a test you can run on any model to see where it fails.\n\nLet's make the first test case. A student says, **\"Book me the 3D printer Friday at 2pm.\"** What tool calls should your assistant make, in order, before it tells the student it's booked?",
+  "ttft_ms": 1473,
+  "type": "result",
+  "duration_ms": 20247,
+  "uuid": "2c481d6d-348f-42f6-9085-43ca97d99002",
+  "ttft_stream_ms": 634,
+  "time_to_request_ms": 218,
+  "first_content_frame_ms": 634,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 12,
+      "outputTokens": 2382,
+      "cacheReadInputTokens": 149325,
+      "cacheCreationInputTokens": 24716,
+      "webSearchRequests": 0,
+      "costUSD": 0.1376405,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 976,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 24716,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-26T09:36:48.883Z",
+  "written_at": "2026-12-09T21:51:18.207Z"
+}

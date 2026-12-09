@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s2",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right. What makes it an agent is the structure of the cycle, not how long the prompt is, how big the model is or what it remembers. Any of those can sit inside a single call."
+    },
+    {
+      "id": "q2",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right. At that point the model only produces a request that names the tool and gives its arguments. Everything after that happens outside the model."
+    },
+    {
+      "id": "q3",
+      "verdict": "wrong",
+      "misconception": "M6",
+      "feedback": "This is a concept problem, not a slip. You're assuming that more time will fix the bug. Look at what the agent has done over 40 steps and what it got back each time. Does another 40 steps change anything for it? Then ask what the agent program, not the model, would need to have so a run like this doesn't go on forever. Retry this one."
+    },
+    {
+      "id": "q4",
+      "verdict": "partial",
+      "misconception": "M4",
+      "feedback": "Your count is right and your tally of what each call ends with is right. But your reason says the model runs the tools itself. That's a misunderstanding of the concept, not a wording slip, and a right count with a wrong reason only gets partial. Ask yourself what the model actually produces on each call, and which part of the system carries out check_calendar. Then redo the explanation. Retry this one."
+    },
+    {
+      "id": "q5",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right. The result goes back in as the model's next input, and you gave the reason too: so the model can decide its next step. The group-chat comparison fits because the model only knows what is in front of it on each turn."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "You're partly right, since the name is one of the things the model sees. But the name alone can mislead. Think of two tools with similar names, or one whose name doesn't say what it does. What else would the model need to be given to choose between them? Add that and retry."
+    }
+  ],
+  "summary": "You've got the shape of the agent loop: you picked out what makes a system an agent, you know what the model outputs when it wants a tool, and you explained why the result is fed back. These two patterns need work. First, you believe the model itself runs the tools during its calls, and it showed up in your reasoning even where your count was right. Second, in q3 you expected the agent to get through on its own if left to run. In q6 you also leaned on the tool's name alone. Retry q3, q4 and q6 before anything else. Practice 1 (targets the belief that the model runs the tools): a model's reply to a request is the text {\"tool\": \"send_email\", \"to\": \"a@x.edu\", \"body\": \"Hi\"}. The model is set up behind a chat window, and its reply is shown there as plain text for a person to read. Was the email sent? Give your answer and a reason in a sentence or two. Try it after the retries, then send the retries and your answer back."
+}

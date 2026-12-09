@@ -1,0 +1,164 @@
+{
+  "duration_api_ms": 220405,
+  "stop_reason": "end_turn",
+  "session_id": "1a751690-52ae-435f-8390-6071f4821714",
+  "total_cost_usd": 0.6314528,
+  "usage": {
+    "input_tokens": 24,
+    "cache_creation_input_tokens": 71733,
+    "cache_read_input_tokens": 529534,
+    "output_tokens": 22508,
+    "output_tokens_details": {
+      "thinking_tokens": 3239
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 71733,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 432,
+        "cache_read_input_tokens": 78800,
+        "cache_creation_input_tokens": 4082,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 4082
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 24,
+      "outputTokens": 22508,
+      "cacheReadInputTokens": 529534,
+      "cacheCreationInputTokens": 71733,
+      "webSearchRequests": 0,
+      "costUSD": 0.5650134,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 3239,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 71733,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 53059,
+      "outputTokens": 18873,
+      "cacheReadInputTokens": 17375,
+      "cacheCreationInputTokens": 92186,
+      "webSearchRequests": 4,
+      "costUSD": 0.0664394,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 9223,
+      "cacheCreationEphemeral5mInputTokens": 92186,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [
+    {
+      "tool_name": "Bash",
+      "tool_use_id": "toolu_015c4Gu8wsK2mi6Jo4dN6hfe",
+      "tool_input": {
+        "command": "ls -R . | head -80",
+        "description": "List workspace files"
+      }
+    }
+  ],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 3,
+    "requested": {
+      "background": 0,
+      "foreground": 3,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 3,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "web-fetch": 3
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 32,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Your lesson is ready: `lessons/0001-context-and-memory.html`, \"Context and memory: what your agent can actually see\", planned for 30 minutes.\n\nIt covers:\n- what the context window holds\n- what carries over between steps, with a short Python loop and a worked token-cost example for your budget\n- how to keep the context small\n- notes as memory between sessions\n- retrieval for finding the right manual page\n\nIt ends with a challenge about a repair helper for a CNC router. Try writing your three answers before you open the solution. There's also a one-page cheat sheet for your design review at `cheatsheets/context-and-memory.html`.\n\nThe lesson is 2,755 words, which fits the 30-minute range (2,700–6,750). It's at the lean end on purpose, to leave you time for the exercises.\n\nAsk me about anything that doesn't click. Your two attempts at quiz 0001 also haven't been graded yet, so I can do that whenever you like.\n\nOne question for you: does your team already know how long your machine manuals are, in total pages? That affects whether you need retrieval at all or could put them in the prompt whole.",
+  "ttft_ms": 1031,
+  "type": "result",
+  "duration_ms": 206317,
+  "uuid": "e5e7392e-d2ed-4f66-aebd-56808fba8c0d",
+  "ttft_stream_ms": 550,
+  "time_to_request_ms": 59,
+  "first_content_frame_ms": 550,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 24,
+      "outputTokens": 22508,
+      "cacheReadInputTokens": 529534,
+      "cacheCreationInputTokens": 71733,
+      "webSearchRequests": 0,
+      "costUSD": 0.5650134,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 3239,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 71733,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 53059,
+      "outputTokens": 18873,
+      "cacheReadInputTokens": 17375,
+      "cacheCreationInputTokens": 92186,
+      "webSearchRequests": 4,
+      "costUSD": 0.0664394,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 9223,
+      "cacheCreationEphemeral5mInputTokens": 92186,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-26T09:36:48.883Z",
+  "written_at": "2026-12-09T21:52:55.407Z"
+}

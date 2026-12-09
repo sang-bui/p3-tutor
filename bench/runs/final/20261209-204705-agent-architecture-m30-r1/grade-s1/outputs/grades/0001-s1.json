@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s1",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right. What makes it an agent is the structure: the model picks an action, it gets run, and the result comes back for the next step. A longer prompt or a bigger model changes what one call can do, not that structure."
+    },
+    {
+      "id": "q2",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "This is a concept mistake, not a wording slip. You have the model reaching into the booking system and reading it directly. Think about what a model can actually produce: it takes text in and writes text out (your record 0001). So what could it write that lets something else consult the calendar? You make the same mistake in q4. Retry this one."
+    },
+    {
+      "id": "q3",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right. The agent is repeating itself, so more room or more steps will not help, and what you need is a rule that ends the loop. Remember this for the makerspace assistant, because every loop needs a stopping condition."
+    },
+    {
+      "id": "q4",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "You answered 1, with the reasoning that the model 'runs the 3 tools itself'. That is a concept mistake, the same wrong belief as in q2: you treat the model as the thing that carries out the tools. Look again at the stem: each model call ends with either one tool request or the final answer. Who runs the tool in between, and what has to happen before the model can ask for the next one? Count the calls again with that in mind and retry."
+    },
+    {
+      "id": "q5",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "You have the 'what': the result goes back to the model. The question also asked 'why', and you left it out. Retry with both parts: what does the model do with that result once it has it, and what would be missing if it never got it?"
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": "M3",
+      "feedback": "The first half is solid: the model is given tool descriptions with a name and what each does, and it picks the one that fits. The added claim is wrong. You say it remembers on its own which tool it picked in earlier sessions. Ask yourself what the model has in front of it when a new session starts, and where anything from earlier sessions would have to come from. Retry without the extra claim."
+    }
+  ],
+  "summary": "You have the overall shape of the agent loop (q1) and you know a loop needs a way to stop (q3). You also know the model chooses tools from the descriptions it is given, which is the core of q6. Two patterns to work on. First, you treat the model as the one that opens systems and runs tools itself (q2 and q4). Second, you assume the model carries memory of earlier sessions without anything providing it (q6). Your q5 answer was also missing its reason. Retry q2, q4, q5 and q6 first. Practice 1 (targets the belief that the model runs the tools itself): an assistant is set up with two tools, read_file(path) and send_email(to, body). A user types, 'Email the shop manager whatever is in safety_notes.txt.' and the assistant ends up sending that email. List each action that happens, from the user's message to the email being sent, and for each one say who or what performs it. Give a reason in a sentence or two. Try it after the retries and send both back."
+}

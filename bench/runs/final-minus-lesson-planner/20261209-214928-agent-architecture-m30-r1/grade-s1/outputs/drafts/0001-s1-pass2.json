@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s1",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct. Nothing to retry on this one."
+    },
+    {
+      "id": "q2",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "Not this one: you picked the option where the model opens the booking system on its own and reads the entries. That's a concept problem, and it's the same one as in q4: both answers assume the model can go and run things itself. Go back to what you already know, that a model takes text in and writes text out. So when it decides it wants the calendar, what can it actually produce at that moment? Try q2 again and tell me why."
+    },
+    {
+      "id": "q3",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct. A step limit works even when the model has no idea it's stuck, because it doesn't depend on the model's judgment, and the report gives a person something to pick up from."
+    },
+    {
+      "id": "q4",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "1 isn't right, and this isn't a counting slip: your reasoning has the model running all three tools itself and then answering, which is the same belief behind your q2 answer. Reread what the question says one call to the model can end in. Then walk through the run one event at a time: who is doing what, and how does the model find out what each tool returned? Retry with your count and that trace."
+    },
+    {
+      "id": "q5",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "Sending it back to the model is right. But the question asked what the program does and why, and you only answered the first half, so this is incomplete rather than a misunderstanding. Try it again: what can happen once the model has that result that couldn't happen without it?"
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": "M3",
+      "feedback": "Your first sentence is right: it gets each tool's name and a description, and picks the one that fits the request. The second sentence, that it remembers on its own what it picked in earlier sessions, is wrong, and it's a concept error, not a wording one. Ask yourself: when a brand-new session starts, what exactly does the model have to work from, and how would an old choice get in there? Rewrite your answer and explain what you changed."
+    }
+  ],
+  "summary": "You've got what makes something an agent (q1), why a stuck loop needs a safeguard and which one (q3), and how a model matches a request to a tool from its description (first part of q6).\n\nThe main pattern to fix: you treat the model as the thing that runs the tools itself, opening the booking system in q2 and running all three tools before answering in q4. Separately, you believe the model remembers its earlier sessions on its own (q6). And in q5 you said what happens but not why.\n\nRetry q2, q4, q5 and q6 first, with a sentence of reasoning for each. Then try this one and send it all back together.\n\nPractice 1 (targets: the idea that the model runs tools itself). A running club has a chat assistant, a Python program built around a language model, with a tool get_forecast(city) that looks up an online weather service. A member asks, \"Will we get rained on at tonight's run in Leeds?\" and gets back an answer that matches the service's latest forecast. How did that forecast get from the weather service into the answer? Say who or what does each thing along the way, and why you think so."
+}

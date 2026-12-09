@@ -1,0 +1,46 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "c",
+      "rationale": "Only in c does the model decide what happens next after each result, including when to stop. The four-step cap limits the loop but does not take that choice away. Picking a suggests the learner thinks any model decision makes an agent, although code still fixes the steps for each label. Picking b suggests that calling the model more than once makes an agent. Picking d suggests that using several data sources or tools makes an agent."
+    },
+    {
+      "id": "q2",
+      "answer": "b",
+      "rationale": "The code owns the control flow: when is_free is false, the only thing that runs is the apology. The model was called once, to extract one machine and time, and is never called again. Picking a or c assumes the model can step in or gets results back without the code sending them. Picking d assumes the code can act on parts of the message it has no instructions for."
+    },
+    {
+      "id": "q3",
+      "answer": "No, it is a workflow, because the code decides what happens next and when to stop; the model only summarizes each page it is handed.",
+      "accepted": [
+        "No, the code controls the loop, not the model.",
+        "No. It's a workflow because the code, not the model, decides the steps.",
+        "No, the model never chooses the next step; the for loop does."
+      ],
+      "rationale": "Full credit needs both the decision (not an agent) and the reason that the code, not the model, controls which step comes next or when the loop ends. 'No, it has no tools' with nothing about who decides the steps is partial. A bare 'no' or 'it is a workflow' is partial. 'Yes, because it loops' is wrong: it treats any loop around a model as an agent."
+    },
+    {
+      "id": "q4",
+      "answer": "Make the training check a fixed step in code that runs before any booking and blocks it if the student is not trained, because then the order is enforced by code and the model cannot skip it.",
+      "accepted": [
+        "Have the book function check training itself and refuse untrained students, so the model can't skip the check.",
+        "Make booking a fixed workflow where code always checks training first and only books if it passes, since code runs the same way every time.",
+        "Put the check inside book() in code, so it happens no matter what the model decides."
+      ],
+      "rationale": "Full credit needs a change where code enforces the check (a fixed workflow for booking, or a guard inside book) and the reason that the model then cannot skip it. The code change with no reason is partial. A stronger prompt, more examples, a better model or asking the model to double-check is wrong, since the model still decides whether the check happens."
+    },
+    {
+      "id": "q5",
+      "answer": 14,
+      "tolerance": 0.01,
+      "rationale": "A: 800 x 4 + 200 x 7 = 3200 + 1400 = 4600 calls, or 46 dollars. B: 1000 sorting calls + 800 workflow calls + 200 x 7 = 1400 agent calls, 3200 calls, or 32 dollars. The saving is 14 dollars. 24 comes from leaving out the sorting calls (a slip in reading the design). 1400 is the saving in cents or calls, a unit error."
+    },
+    {
+      "id": "q6",
+      "answer": "d",
+      "rationale": "An agent pays off when the steps cannot be written down in advance because they depend on what turns up, as when sorting out a broken machine with students whose needs differ widely. a is more of the same steps, so volume is no reason (and an agent would cost more). b adds one known step that code can do. c calls for identical, predictable steps, which favors keeping the workflow. Picking a suggests scale calls for an agent; b, that any added complexity does; c, that agents are more reliable at following a set order."
+    }
+  ]
+}

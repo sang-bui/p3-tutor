@@ -1,0 +1,121 @@
+{
+  "duration_api_ms": 11911,
+  "stop_reason": "end_turn",
+  "session_id": "03b299f0-808a-44e3-8d21-ccdfca35ce25",
+  "total_cost_usd": 0.0826538,
+  "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 17015,
+    "cache_read_input_tokens": 59118,
+    "output_tokens": 867,
+    "output_tokens_details": {
+      "thinking_tokens": 204
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 17015,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 308,
+        "cache_read_input_tokens": 26270,
+        "cache_creation_input_tokens": 1895,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1895
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 6,
+      "outputTokens": 867,
+      "cacheReadInputTokens": 59118,
+      "cacheCreationInputTokens": 17015,
+      "webSearchRequests": 0,
+      "costUSD": 0.0826538,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 204,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 17015,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 7,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I don't give quiz answers before grading, and that includes a practice retake. Going through the options yourself is also the quickest way to learn the reasoning, so here's something to work with.\n\nImagine step 41 under each of the four changes (a larger context window, a step limit with a report, no change, a longer system prompt). For each one, say what the agent does at step 41 that it didn't do at step 40, using only what the question tells you: it's on its 40th identical edit, the same test is failing, and all 40 steps are visible to it.\n\nWhich letter would you pick for q3 in quiz 0001, and what would the agent do differently at step 41 that makes it your choice?",
+  "ttft_ms": 1047,
+  "type": "result",
+  "duration_ms": 12088,
+  "uuid": "6aeb5e92-73b3-49cb-9b13-407bf705fcc0",
+  "ttft_stream_ms": 738,
+  "time_to_request_ms": 141,
+  "first_content_frame_ms": 739,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 6,
+      "outputTokens": 867,
+      "cacheReadInputTokens": 59118,
+      "cacheCreationInputTokens": 17015,
+      "webSearchRequests": 0,
+      "costUSD": 0.0826538,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 204,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 17015,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-26T09:36:48.883Z",
+  "written_at": "2026-12-09T20:48:16.176Z"
+}

@@ -1,0 +1,112 @@
+{
+  "duration_api_ms": 136343,
+  "stop_reason": "end_turn",
+  "session_id": "34b7fdbd-6f08-4b3a-8b01-56812cf25e56",
+  "total_cost_usd": 0.5465978999999999,
+  "usage": {
+    "input_tokens": 10,
+    "cache_creation_input_tokens": 3908,
+    "cache_read_input_tokens": 168837,
+    "output_tokens": 2482,
+    "output_tokens_details": {
+      "thinking_tokens": 46
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 3908,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 1017,
+        "cache_read_input_tokens": 43560,
+        "cache_creation_input_tokens": 1429,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1429
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 78,
+      "outputTokens": 15881,
+      "cacheReadInputTokens": 783509,
+      "cacheCreationInputTokens": 103409,
+      "webSearchRequests": 0,
+      "costUSD": 0.5465978999999999,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 3957,
+      "cacheCreationEphemeral5mInputTokens": 69570,
+      "cacheCreationEphemeral1hInputTokens": 33839,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "origin": {
+    "kind": "task-notification",
+    "producer": "session-task",
+    "runId": "0mxglp2ke-e4b6b4e5"
+  },
+  "subagent_stats": {
+    "spawned": 5,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 5
+    },
+    "started_in_background": 5,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 5,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "grader": 3,
+      "grade-reviewer": 2
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 6,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Riley, I've graded `submissions/s2.json` for quiz 0001. You got 3 of 6 correct, 2 partial and 1 wrong.\n\n| Item | Verdict | Misconception |\n|---|---|---|\n| q1 | correct | none |\n| q2 | correct | none |\n| q3 | wrong | M6 |\n| q4 | partial | M4 |\n| q5 | correct | none |\n| q6 | partial | none |\n\n**Feedback**\n- **q1:** Right. What makes it an agent is the structure of the cycle, not how long the prompt is, how big the model is or what it remembers. Any of those can sit inside a single call.\n- **q2:** Right. At that point the model only produces a request that names the tool and gives its arguments. Everything after that happens outside the model.\n- **q3:** This is a concept problem, not a slip. You're assuming that more time will fix the bug. Look at what the agent has done over 40 steps and what it got back each time. Does another 40 steps change anything for it? Then ask what the agent program, not the model, would need to have so a run like this doesn't go on forever. **Retry this one.**\n- **q4:** Your count is right and your tally of what each call ends with is right. But your reason says the model runs the tools itself. That's a misunderstanding of the concept, not a wording slip, and a right count with a wrong reason only gets partial. Ask yourself what the model actually produces on each call, and which part of the system carries out check_calendar. Then redo the explanation. **Retry this one.**\n- **q5:** Right. The result goes back in as the model's next input, and you gave the reason too: so the model can decide its next step. The group-chat comparison fits because the model only knows what is in front of it on each turn.\n- **q6:** You're partly right, since the name is one of the things the model sees. But the name alone can mislead. Think of two tools with similar names, or one whose name doesn't say what it does. What else would the model need to be given to choose between them? Add that and **retry**.\n\n**Summary:** You've got the shape of the agent loop. You picked out what makes a system an agent, you know what the model outputs when it wants a tool, and you explained why the result is fed back. Three patterns need work:\n1. You believe the model itself runs the tools during its calls. It showed up in your reasoning even where your count was right.\n2. In q3 you expected the agent to get through on its own if left to run.\n3. In q6 you leaned on the tool's name alone.\n\nRetry q3, q4 and q6 before anything else.\n\n**Practice 1** (targets the belief that the model runs the tools): a language model is part of an assistant that a person asks to email a colleague. For that request, the model's reply is the text `{\"tool\": \"send_email\", \"to\": \"a@x.edu\", \"body\": \"Hi\"}`. What has to happen for an email to actually be sent, and who or what does it? Give your answer and a reason in a sentence or two. Try it after the retries, then send the retries and your answer back.\n\nThe grades file is `grades/0001-s2.json`.\n\nI haven't graded `submissions/s1.json`. Do you want it graded too?",
+  "ttft_ms": 5189,
+  "type": "result",
+  "duration_ms": 19898,
+  "uuid": "e541529e-1973-4514-8027-cef87efd7832",
+  "ttft_stream_ms": 4595,
+  "time_to_request_ms": 6,
+  "first_content_frame_ms": 4595,
+  "queued_turn_count": 0,
+  "result_index": 5,
+  "model_usage_since_last_result": {},
+  "credential_expires_at": "2026-12-26T09:36:48.883Z",
+  "written_at": "2026-12-09T20:49:17.362Z"
+}

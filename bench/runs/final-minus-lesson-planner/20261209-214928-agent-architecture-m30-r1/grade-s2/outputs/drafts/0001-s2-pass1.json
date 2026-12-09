@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s2",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right: it's the loop. The thing to hold on to is that each result feeds into the next choice, which a single call can't do however good its prompt is."
+    },
+    {
+      "id": "q2",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right. Notice that the model has to pull the arguments out of the student's wording, turning \"the laser cutter\" and \"tomorrow\" into a machine and a date, so it needs to be given today's date to get that second one right."
+    },
+    {
+      "id": "q3",
+      "verdict": "wrong",
+      "misconception": "M6",
+      "feedback": "No, and this is a concept mistake, not a wording one: you're counting on more time to get a stuck agent there. Look at what it has seen over 40 steps: what would step 41 have to work with that step 40 didn't? Retry this one with your reason, thinking about what your program should do when the model isn't getting anywhere."
+    },
+    {
+      "id": "q4",
+      "verdict": "partial",
+      "misconception": "M4",
+      "feedback": "Your count of 4 is right, but the reason you gave isn't: the problem is your picture of what the model does during those calls, not your arithmetic. Go back to what you picked in q2 about what the model outputs when it decides to use a tool, and compare that with \"it runs check_calendar\". Retry: walk me through the first call and what happens before the second one starts, saying who does each step."
+    },
+    {
+      "id": "q5",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right, and you got both halves: where the result goes and why. Your group chat comparison works because the model can only respond to what's in front of it, so a result that never gets into its input can't affect what it does next."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "The name does count for something, but this is only part of what the model has to go on, so the answer is incomplete. Imagine your assistant has two tools called check_record and get_record: how would the model choose between them? Retry: if you were defining those tools in Python, what would you hand the model so it could pick correctly?"
+    }
+  ],
+  "summary": "You've got the basic shape down: you picked out the loop, you recognized what the model puts out when it wants a tool, and you explained what happens to a result and why. No mistake shows up twice, but there are three things to fix: you expect a stuck agent to get there if it just keeps going (q3), you describe the model as running the tools itself (q4), and you treat a tool's name as what tells the model what it's for (q6). Retry q3, q4 and q6 first, then try this and send it all back.\n\nPractice 1 (what the model itself does when a tool is used): Your assistant will get a new tool, report_broken(machine, problem), which files a ticket in the university's maintenance system. That system only accepts tickets that come with a secret access key. Where in your setup does the key need to be for this to work, and why there? Answer in a sentence or two."
+}

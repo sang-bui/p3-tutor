@@ -1,0 +1,48 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "c",
+      "rationale": "The difference is who owns the control flow. Here the code fixes the sequence (extract, check, book if free, reply) and the model never chooses the next step, so it is a workflow. Option a (any model plus tools is an agent) and b (taking real actions makes an agent) confuse having tools or side effects with the model directing the loop. Option d ties agency to model size, which is irrelevant.",
+      "distractors": {}
+    },
+    {
+      "id": "q2",
+      "answer": "b",
+      "rationale": "This is routing, a workflow pattern: the developers wrote every path and the code runs the chosen one; the model's label only selects among predefined branches and does not direct later steps. Option a treats any model decision as agency. Option c counts model calls instead of asking who decides the steps. Option d is too strict, since workflows may use model judgment inside fixed steps.",
+      "distractors": {}
+    },
+    {
+      "id": "q3",
+      "answer": "A fixed workflow, because the steps are known in advance and identical every time, so code can run them without a model deciding anything, which is cheaper and more predictable.",
+      "accepted": [
+        "fixed workflow: the steps are known ahead of time, so no model needs to choose them, and it is cheaper and more reliable",
+        "workflow, the task is the same every week and fully predictable, so an agent's flexibility would only add cost and risk",
+        "workflow; query bookings, loop over students, send emails in code, optionally one model call to word the message"
+      ],
+      "rationale": "Full credit needs the decision (workflow) and a reason based on known, fixed steps, predictability or cost: nothing in the task requires a model to choose what to do next. The right decision with no reason, or with a reason such as 'agents are too complicated' or 'workflows are newer', earns partial credit at most. Choosing an agent shows a belief that agents are always the better design."
+    },
+    {
+      "id": "q4",
+      "answer": 8,
+      "tolerance": 0.05,
+      "rationale": "Workflow: 2 model calls per request. Agent: 3 tool-request calls plus 1 final-answer call = 4 model calls. The difference is 2 calls per request, so 800 x 2 x $0.005 = $8.00. Answering 12 counts only 3 agent calls (forgetting the final answer call) and gives 800 x 1 x 0.005 = 4; answering 16 or 20 treats the workflow's tool runs as model calls or ignores the workflow's 2 calls."
+    },
+    {
+      "id": "q5",
+      "answer": "a",
+      "rationale": "An agent pays off when the steps cannot be listed in advance and depend on what earlier results show, as in open-ended troubleshooting. Options b and c are the same steps every time, and option d is a single lookup, so a fixed workflow is cheaper and more predictable there; picking them shows the belief that anything involving a model or an action needs an agent.",
+      "distractors": {}
+    },
+    {
+      "id": "q6",
+      "answer": "In an agent the model decides which tool to call and in what order, so it might skip or misorder the training check and book anyway; in a workflow the code always runs the check first and only then books, so the rule is guaranteed.",
+      "accepted": [
+        "the model might book without checking training because it chooses the steps; a fixed workflow has code run check_training_record before book_slot every time, so the order is enforced",
+        "with an agent the order is not guaranteed since the model owns the control flow; with a workflow the developer hard-codes check then book, so it cannot be skipped"
+      ],
+      "rationale": "Full credit needs both parts: in an agent the model owns the control flow, so nothing guarantees the check happens (it may skip it or book first), and in a workflow the code owns the order, so the check always happens before booking. Saying only that the agent 'might make mistakes' or that a workflow is 'safer' without tying it to who decides the order earns partial credit. Saying the model could not call book_slot at all, or that a larger prompt fully fixes it, shows a misunderstanding of who controls the steps."
+    }
+  ]
+}

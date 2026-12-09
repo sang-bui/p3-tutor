@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cheat sheet: context and memory</title>
+<style>
+  :root { --bg:#fffdf8; --text:#1f1d1a; --rule:#e4dfd4; --accent:#9a4517; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#171614; --text:#e9e5dc; --rule:#36332e; --accent:#eaa77a; } }
+  body { background:var(--bg); color:var(--text); font-family:Charter, Georgia, serif; line-height:1.5; max-width:40rem; margin:0 auto; padding:2rem 1rem; }
+  h1, h2 { line-height:1.25; } h2 { font-size:1.15rem; margin-top:1.75rem; }
+  a { color:var(--accent); }
+  table { width:100%; border-collapse:collapse; } th, td { text-align:left; vertical-align:top; padding:0.4rem; border-bottom:1px solid var(--rule); }
+  @media print { :root { --bg:#fff; --text:#000; --rule:#ccc; --accent:#000; } body { font-size:11pt; padding:0; } }
+</style>
+</head>
+<body>
+<h1>Context and memory</h1>
+<p>The model sees only what is in the context window on this call. It keeps nothing between calls.</p>
+
+<h2>Where should this information live?</h2>
+<table>
+  <tr><th>Ask</th><th>If yes</th><th>Example</th></tr>
+  <tr><td>Needed on nearly every call, and small?</td><td>Keep in context</td><td>Safety rules</td></tr>
+  <tr><td>Held by a live source or big document?</td><td>Fetch when needed</td><td>Bookings, training records, manual pages</td></tr>
+  <tr><td>Learned in conversation, useful next time?</td><td>Save a note, load it later</td><td>Preferred units</td></tr>
+  <tr><td>None of these?</td><td>Leave in this chat, then drop</td><td>Small talk</td></tr>
+</table>
+
+<h2>Context getting too big?</h2>
+<ul>
+  <li><strong>Clear old tool results.</strong> Keep a one-line pointer.</li>
+  <li><strong>Compact:</strong> summarize and continue. Save must-keep facts separately first.</li>
+</ul>
+
+<h2>Retrieval (RAG)</h2>
+<p>Split documents into chunks and index them → search for each question → add the best chunks to the prompt. Keyword search finds exact terms; meaning-based search finds paraphrases. Test it, and cite the page used.</p>
+
+<h2>Cost</h2>
+<p>Total input = the sum of the context size at every call. A result that stays in the history is paid for on every later call.</p>
+
+<h2>Notes hygiene</h2>
+<p>Date them, update them, delete unused ones, keep sensitive data out.</p>
+
+<p><a href="../lessons/0001-context-and-memory.html">Back to the lesson</a></p>
+</body>
+</html>

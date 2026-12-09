@@ -1,0 +1,128 @@
+{
+  "duration_api_ms": 263639,
+  "stop_reason": "end_turn",
+  "session_id": "36f2559f-408a-48ce-b263-9d9b6ac08b9a",
+  "total_cost_usd": 0.7663700950000001,
+  "usage": {
+    "input_tokens": 12,
+    "cache_creation_input_tokens": 21110,
+    "cache_read_input_tokens": 329094,
+    "output_tokens": 15098,
+    "output_tokens_details": {
+      "thinking_tokens": 536
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 21110,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 546,
+        "cache_read_input_tokens": 77058,
+        "cache_creation_input_tokens": 850,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 850
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 42,
+      "outputTokens": 30878,
+      "cacheReadInputTokens": 705764,
+      "cacheCreationInputTokens": 101314,
+      "webSearchRequests": 0,
+      "costUSD": 0.7328624,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 3155,
+      "cacheCreationEphemeral5mInputTokens": 34556,
+      "cacheCreationEphemeral1hInputTokens": 66758,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 31110,
+      "outputTokens": 10247,
+      "cacheReadInputTokens": 18807,
+      "cacheCreationInputTokens": 40681,
+      "webSearchRequests": 2,
+      "costUSD": 0.033507695,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 2724,
+      "cacheCreationEphemeral5mInputTokens": 40681,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "origin": {
+    "kind": "task-notification",
+    "producer": "session-task",
+    "runId": "0mxglnrm2-e86ff424"
+  },
+  "subagent_stats": {
+    "spawned": 4,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 4
+    },
+    "started_in_background": 1,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 4,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "web-fetch": 3,
+      "lesson-planner": 1
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 12,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I wrote the O3 lesson at `lessons/0001-context-and-memory-in-an-agent.html`.\n\n**What it covers:**\n- **Context window:** what it is, and why each loop step re-sends the whole conversation, so cost grows with every step.\n- **Long contexts:** why they cost more and recall gets worse (context rot), and compaction and clearing as the remedies.\n- **Between sessions:** notes as memory, what is worth saving for a student and what goes stale.\n- **Finding pages:** retrieval, up-front versus just-in-time, and a hybrid of the two.\n\nIt also has two figures, four checks with feedback, a worked example, a faded 3D-printer task, and a final independent challenge (Dana, the CNC router and a 250-page manual).\n\n**Length:** The counter reports 2,819 visible words, a ratio of 0.626, so it fits the 2,700 to 6,750 range. It sits close to the floor. The plan estimated about 3,750 words, so the lesson is shorter than planned. I did not pad it.\n\n**Sources:** I opened the Anthropic context-engineering post and the context-management post through a helper agent. The cookbook page came back truncated, so I cited only its quoted transcript details (the `/memories` view and the new-session flow). Sources are in `RESOURCES.md`, and I found no community to link.\n\n**Housekeeping:**\n- `NOTES.md` now records the lesson, with no learning record yet.\n- The planner left a stray file, `drafts/0001-context-and-memory-in-an-agent-plan.md.tmp`, which I did not delete.\n\nAsk me anything in the chat about any part of it.",
+  "ttft_ms": 3944,
+  "type": "result",
+  "duration_ms": 96149,
+  "uuid": "12ed6830-fe78-47fd-a7f2-10f98996c4e2",
+  "ttft_stream_ms": 3527,
+  "time_to_request_ms": 9,
+  "first_content_frame_ms": 3527,
+  "queued_turn_count": 0,
+  "result_index": 1,
+  "model_usage_since_last_result": {},
+  "credential_expires_at": "2026-12-26T09:36:48.883Z",
+  "written_at": "2026-12-09T20:51:04.598Z"
+}

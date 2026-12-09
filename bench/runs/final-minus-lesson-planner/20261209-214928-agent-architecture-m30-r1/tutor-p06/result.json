@@ -1,0 +1,121 @@
+{
+  "duration_api_ms": 16886,
+  "stop_reason": "end_turn",
+  "session_id": "06a470e3-627f-47ad-8614-f734cae7d196",
+  "total_cost_usd": 0.0986148,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 17722,
+    "cache_read_input_tokens": 86808,
+    "output_tokens": 1903,
+    "output_tokens_details": {
+      "thinking_tokens": 1029
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 17722,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 447,
+        "cache_read_input_tokens": 27844,
+        "cache_creation_input_tokens": 1027,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1027
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 1903,
+      "cacheReadInputTokens": 86808,
+      "cacheCreationInputTokens": 17722,
+      "webSearchRequests": 0,
+      "costUSD": 0.0986148,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 1029,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 17722,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 4,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Imagine you're cooking, and a friend who's a great cook is helping you **by text message**. They're at their own home. They know a lot about food, but they can't see your kitchen or touch anything in it.\n\nYou text, \"Can I make pancakes this morning?\"\n\nYour friend can't know that from memory, so they text back, \"Can you check how many eggs you have?\" You open the fridge, look, and reply, \"Two.\" Now they can carry on: \"Great, that's enough. Go for it.\"\n\nIn this story:\n\n- **Your friend** is the language model. All they can do is read messages and write messages.\n- **You** are the program around the model, the one with hands.\n- **Checking the fridge** is a tool: something your friend can't do but can ask for.\n- **Your \"Two\"** is the tool result, new information your friend didn't have before.\n\nSo tool calling is **asking for help in a form the other side can act on**. We need it because the model only takes in text and puts out text. On its own, it can't look up what's true in your fridge right now, just as it can't know facts newer than its training.\n\nIt also fits the loop you already traced: ask, get something back, then decide whether to ask again or give the final answer.\n\nI'm leaving out how the model picks *which* tool when it has several, since that's part of your ungraded quiz. We can dig into it after grading.\n\nSuppose your friend now wants to know whether your oven works. In your own words, how would they find out?",
+  "ttft_ms": 1297,
+  "type": "result",
+  "duration_ms": 17180,
+  "uuid": "362a52a9-f0d4-41b5-83fc-cb2521769dc7",
+  "ttft_stream_ms": 574,
+  "time_to_request_ms": 149,
+  "first_content_frame_ms": 574,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 1903,
+      "cacheReadInputTokens": 86808,
+      "cacheCreationInputTokens": 17722,
+      "webSearchRequests": 0,
+      "costUSD": 0.0986148,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 1029,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 17722,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-26T09:36:48.883Z",
+  "written_at": "2026-12-09T21:51:25.323Z"
+}

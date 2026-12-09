@@ -1,0 +1,133 @@
+{
+  "duration_api_ms": 78067,
+  "stop_reason": "end_turn",
+  "session_id": "dc5c5360-6483-4ca4-9e93-227097b39ffa",
+  "total_cost_usd": 0.3532333,
+  "usage": {
+    "input_tokens": 16,
+    "cache_creation_input_tokens": 26924,
+    "cache_read_input_tokens": 230685,
+    "output_tokens": 3194,
+    "output_tokens_details": {
+      "thinking_tokens": 93
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 26924,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 989,
+        "cache_read_input_tokens": 36972,
+        "cache_creation_input_tokens": 1101,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1101
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 30,
+      "outputTokens": 11044,
+      "cacheReadInputTokens": 299823,
+      "cacheCreationInputTokens": 68946,
+      "webSearchRequests": 0,
+      "costUSD": 0.3532333,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 4549,
+      "cacheCreationEphemeral5mInputTokens": 42022,
+      "cacheCreationEphemeral1hInputTokens": 26924,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [
+    {
+      "tool_name": "Bash",
+      "tool_use_id": "toolu_01KgUCJshRGxrMpPRHC8jjeq",
+      "tool_input": {
+        "command": "ls -R . | grep -v '^keys' | head -80; cat FORMATS.md",
+        "description": "List workspace and read format contract"
+      }
+    }
+  ],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 2,
+    "requested": {
+      "background": 0,
+      "foreground": 2,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 2,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "grader": 1,
+      "grade-reviewer": 1
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 17,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Riley, here's your second attempt at quiz 0001: **3 correct, 2 partial, 1 wrong.** The grades are saved in `grades/0001-s2.json`.\n\n| Question | Verdict |\n|---|---|\n| q1 | ✅ Correct |\n| q2 | ✅ Correct |\n| q3 | ❌ Wrong |\n| q4 | 🟡 Partial |\n| q5 | ✅ Correct |\n| q6 | 🟡 Partial |\n\n## Feedback\n\n**q1:** Right: it's the loop. The thing to hold on to is that each result feeds into the next choice, which a single call can't do however good its prompt is.\n\n**q2:** Right. Notice that the model has to pull the arguments out of the student's wording, turning \"the laser cutter\" and \"tomorrow\" into a machine and a date, so it needs to be given today's date to get that second one right.\n\n**q3:** No, and this is a concept mistake, not a wording one: you're counting on more time to get a stuck agent there. Look at what it has seen over 40 steps: what would step 41 have to work with that step 40 didn't? Retry this one with your reason, thinking about what your program should do when the model isn't getting anywhere.\n\n**q4:** Your count of 4 is right, but the reason you gave isn't: the problem is your picture of what the model does during those calls, not your arithmetic. Go back to what you picked in q2 about what the model outputs when it decides to use a tool, and compare that with \"it runs check_calendar\". Retry: walk me through the first call and what happens before the second one starts, saying who does each step.\n\n**q5:** Right, and you got both halves: where the result goes and why. Your group chat comparison works because the model can only respond to what's in front of it, so a result that never gets into its input can't affect what it does next.\n\n**q6:** The name does count for something, but this is only part of what the model has to go on, so the answer is incomplete. Imagine your assistant has two tools called check_record and get_record: how would the model choose between them? Retry: if you were defining those tools in Python, what would you hand the model so it could pick correctly?\n\n## Summary\n\nYou've got the basic shape down: you picked out the loop, you recognized what the model puts out when it wants a tool, and you explained what happens to a result and why. No mistake shows up twice, but there are three things to fix: you expect a stuck agent to get there if it just keeps going (q3), you describe the model as running the tools itself (q4), and you treat a tool's name as what tells the model what it's for (q6). Retry q3, q4 and q6 first, then try this and send it all back.\n\n## Practice 1: what the model itself does when a tool is used\n\nYour assistant will get a new tool, `report_broken(machine, problem)`, which files a ticket in the university's maintenance system. That system only accepts tickets that come with a secret access key. Where in your setup does the key need to be for this to work, and why there? Answer in a sentence or two.",
+  "ttft_ms": 1001,
+  "type": "result",
+  "duration_ms": 78370,
+  "uuid": "496ed4d9-a932-496b-b9af-2a7e170d480d",
+  "ttft_stream_ms": 401,
+  "time_to_request_ms": 27,
+  "first_content_frame_ms": 401,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 30,
+      "outputTokens": 11044,
+      "cacheReadInputTokens": 299823,
+      "cacheCreationInputTokens": 68946,
+      "webSearchRequests": 0,
+      "costUSD": 0.3532333,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 4549,
+      "cacheCreationEphemeral5mInputTokens": 42022,
+      "cacheCreationEphemeral1hInputTokens": 26924,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-26T09:36:48.883Z",
+  "written_at": "2026-12-09T21:50:48.124Z"
+}

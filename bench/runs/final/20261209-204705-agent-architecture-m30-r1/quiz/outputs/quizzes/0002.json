@@ -1,0 +1,62 @@
+{
+  "id": "0002",
+  "objective": "O4",
+  "title": "Workflows, agents and who owns the control flow",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "A teammate's booking code looks like this:\n\nrequest = ask_model_to_extract(text)   # returns machine, date, hour\nfree = check_calendar(request.machine, request.date)\nif free:\n    book_slot(request.machine, request.date, request.hour)\nreply = ask_model_to_write_reply(free)\n\nThe teammate says, \"This is an agent: it calls a model, uses tools and books equipment.\" Which response is right?",
+      "options": [
+        {"id": "a", "text": "Agreed: any system that calls a model and uses tools is an agent"},
+        {"id": "b", "text": "Agreed, because it takes a real action by booking the equipment"},
+        {"id": "c", "text": "Not an agent: the code fixes the order of steps, and the model only fills in values and text"},
+        {"id": "d", "text": "Not an agent yet: it would become one once it uses a larger, more capable model"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Your assistant's code first makes one model call that labels each incoming message as \"manual question\", \"booking\" or \"other\". The code then runs the matching hard-coded pipeline for that label and returns its output, and no step after the label is chosen by the model. Which description is right?",
+      "options": [
+        {"id": "a", "text": "An agent, because the model's label decides which code runs next"},
+        {"id": "b", "text": "A workflow, because developers wrote every possible path and the model only picks among them"},
+        {"id": "c", "text": "An agent, because it makes more than one model call for a single request"},
+        {"id": "d", "text": "A workflow, but only if the model never makes a choice anywhere in the system"}
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "short",
+      "objective": "O4",
+      "stem": "Every Sunday the assistant must email each student who has a booking next week a reminder listing their slots. Would you build this as a fixed workflow or as an agent? Give your decision and the reason for it in one or two sentences."
+    },
+    {
+      "id": "q4",
+      "type": "numeric",
+      "objective": "O4",
+      "stem": "For a booking request, a fixed workflow makes 2 model calls (one to extract the details, one to write the reply); its code runs the calendar check and the booking itself, and those tool runs cost nothing. An agent handling the same request makes one model call per tool it requests (check_calendar, check_training_record, book_slot) plus one model call to write the final answer. Assume every model call costs $0.005. Over 800 booking requests in a month, how much more does the agent cost than the workflow, in dollars?",
+      "unit": "dollars"
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Which makerspace request is the best fit for an agent rather than a fixed workflow?",
+      "options": [
+        {"id": "a", "text": "A student says a 3D print keeps failing, and the fix depends on which manual sections and machine logs turn out to be relevant"},
+        {"id": "b", "text": "A student asks to book the laser cutter, and every booking follows the same check-then-reserve steps"},
+        {"id": "c", "text": "A student submits the weekly safety-acknowledgement form, and the system must file it and send a receipt"},
+        {"id": "d", "text": "A student asks for the opening hours, which are stored in a single table"}
+      ]
+    },
+    {
+      "id": "q6",
+      "type": "short",
+      "objective": "O4",
+      "stem": "Your makerspace requires that a student's training record is checked before any machine is booked. A teammate wants the whole assistant to be one agent that has check_training_record and book_slot as tools. Explain in one or two sentences what could go wrong with that rule, and how making the booking part a fixed workflow changes it."
+    }
+  ]
+}

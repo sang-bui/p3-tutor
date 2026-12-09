@@ -1,0 +1,62 @@
+{
+  "id": "0002",
+  "objective": "O4",
+  "title": "Workflow or agent: who decides the next step?",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "\"Control flow\" means what decides which step happens next. In a workflow, code you wrote decides that. In an agent, the model decides it as it goes. Which of these makerspace designs is an agent?",
+      "options": [
+        {"id": "a", "text": "The model labels a question \"booking\" or \"manual\", then code runs the fixed list of steps written for that label"},
+        {"id": "b", "text": "The code always calls the model to find the machine name, searches that manual, then calls the model again to answer"},
+        {"id": "c", "text": "The model gets two tools and, after each result, chooses to use either one again or to answer, for at most four steps"},
+        {"id": "d", "text": "The code checks the calendar, training record and manual in order, then hands all three results to the model to answer"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Your booking feature runs this code:\n\nreq = model_extract(message)  # model returns one machine and one time\nif is_free(req.machine, req.time):\n    book(req.machine, req.time)\n    reply(\"Booked!\")\nelse:\n    reply(\"Sorry, that time is taken.\")\n\nA student writes: \"Book laser cutter A Friday at 3. If it's taken, laser cutter B is fine too.\" The model extracts laser cutter A, Friday at 3, and that slot is taken. Cutter B is free. What happens?",
+      "options": [
+        {"id": "a", "text": "The model sees that A is taken, remembers the backup request, and books cutter B"},
+        {"id": "b", "text": "The student is told the time is taken, and cutter B is never checked or booked"},
+        {"id": "c", "text": "The code sends the failed check back to the model, which then asks to check B"},
+        {"id": "d", "text": "The code reads the backup request in the message and runs the same check on B"}
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "short",
+      "objective": "O4",
+      "stem": "A teammate shows you this code and says, \"It calls the model over and over in a loop, so it's an agent.\"\n\nfor page in manual_pages:\n    summary = model(\"Summarize this page: \" + page)\n    save(summary)\n\nIs your teammate right? Give your decision and the reason in one or two sentences."
+    },
+    {
+      "id": "q4",
+      "type": "short",
+      "objective": "O4",
+      "stem": "Your assistant is an agent with two tools, check_training(student) and book(student, machine, time). The prompt says to always check training before booking, but in testing the model sometimes books without checking, which must never happen. How would you change the design, and why would your change work? Answer in one or two sentences."
+    },
+    {
+      "id": "q5",
+      "type": "numeric",
+      "objective": "O4",
+      "stem": "Your assistant gets 1,000 requests a month, and each model call costs 1 cent. 800 requests are routine and 200 are unusual. Design A sends everything to an agent, which makes 4 model calls for a routine request and 7 for an unusual one. Design B first spends 1 model call on every request to sort it. A routine request then goes to a fixed workflow that makes 1 more model call, while an unusual one goes to the agent, which makes its 7 calls on top of the sorting call. How many dollars a month does Design B save compared with Design A?",
+      "unit": "dollars"
+    },
+    {
+      "id": "q6",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "A fixed workflow sends reminders each evening: it looks up tomorrow's bookings, has the model write a reminder for each one, and sends it. It works well. Which new requirement gives the strongest reason to hand part of this job to an agent?",
+      "options": [
+        {"id": "a", "text": "The makerspace grows, so the system must now send ten times as many reminders each evening as before"},
+        {"id": "b", "text": "Each reminder must now include the safety rules for that machine, copied from a known page of its manual"},
+        {"id": "c", "text": "Staff must be able to show that each reminder went through exactly the same steps in the same order"},
+        {"id": "d", "text": "If a booked machine is broken, the system must work out a fix with the student, whose needs vary widely"}
+      ]
+    }
+  ]
+}

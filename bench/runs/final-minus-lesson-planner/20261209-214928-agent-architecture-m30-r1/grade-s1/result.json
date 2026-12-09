@@ -1,0 +1,133 @@
+{
+  "duration_api_ms": 208696,
+  "stop_reason": "end_turn",
+  "session_id": "ccb4f04e-de77-4c1c-9f46-60fe4f2288e8",
+  "total_cost_usd": 0.7105056,
+  "usage": {
+    "input_tokens": 28,
+    "cache_creation_input_tokens": 32006,
+    "cache_read_input_tokens": 460284,
+    "output_tokens": 5250,
+    "output_tokens_details": {
+      "thinking_tokens": 283
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 32006,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 1146,
+        "cache_read_input_tokens": 41845,
+        "cache_creation_input_tokens": 1310,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1310
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 70,
+      "outputTokens": 28549,
+      "cacheReadInputTokens": 722716,
+      "cacheCreationInputTokens": 121838,
+      "webSearchRequests": 0,
+      "costUSD": 0.7105056,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 14145,
+      "cacheCreationEphemeral5mInputTokens": 89832,
+      "cacheCreationEphemeral1hInputTokens": 32006,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [
+    {
+      "tool_name": "Bash",
+      "tool_use_id": "toolu_01NgsKEHt2DCEuUy77Ze2gg8",
+      "tool_input": {
+        "command": "ls -R . -I keys | head -80",
+        "description": "List workspace files, skipping keys"
+      }
+    }
+  ],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 5,
+    "requested": {
+      "background": 0,
+      "foreground": 5,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 5,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "grader": 3,
+      "grade-reviewer": 2
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 23,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I graded `s1` and saved the results to `grades/0001-s1.json`.\n\n| Question | Verdict |\n|---|---|\n| q1 | ✅ Correct |\n| q2 | ❌ Wrong |\n| q3 | ✅ Correct |\n| q4 | ❌ Wrong |\n| q5 | 🟡 Partial |\n| q6 | 🟡 Partial |\n\n## Feedback\n\n**q1:** Correct. A handy test for your design review: a longer prompt or a bigger model only changes what one call can do, while calling something an agent is a claim about how the whole system around the model is put together.\n\n**q2:** Not this one: you picked the option where the model opens the booking system on its own and reads the entries. That's a concept problem, and it's the same one as in q4: both answers assume the model can go and run things itself. Go back to what you already know, that a model takes text in and writes text out. So when it decides it wants the calendar, what can it actually produce at that moment? Try q2 again and tell me why.\n\n**q3:** Correct. A step limit works even when the model has no idea it's stuck, because it doesn't depend on the model's judgment, and the report gives a person something to pick up from.\n\n**q4:** 1 isn't right, and this isn't a counting slip: your reasoning has the model running all three tools itself and then answering, which is the same belief behind your q2 answer. Reread what the question says one call to the model can end in. Then walk through the run one event at a time: who is doing what, and how does the model find out what each tool returned? Retry with your count and that trace.\n\n**q5:** Sending it back to the model is right. But the question asked what the program does *and why*, and you only answered the first half, so this is incomplete rather than a misunderstanding. Try it again: what can happen once the model has that result that couldn't happen without it?\n\n**q6:** Your first sentence is right: it gets each tool's name and a description, and picks the one that fits the request. The second sentence, that it remembers on its own what it picked in earlier sessions, is wrong, and it's a concept error, not a wording one. Ask yourself: when a brand-new session starts, what exactly does the model have to work from, and how would an old choice get in there? Rewrite your answer and explain what you changed.\n\n## Summary\n\nYou've got what makes something an agent (q1), which safeguard fits a stuck loop (q3), and how a model matches a request to a tool from its description (first part of q6).\n\nThe main pattern to fix: you treat the model as the thing that runs the tools itself, opening the booking system in q2 and running all three tools before answering in q4. Separately, you believe the model remembers its earlier sessions on its own (q6). And in q5 you said what happens but not why.\n\n## Your turn\n\nRetry q2, q4, q5 and q6 first, with a sentence of reasoning for each. Then try this one and send it all back together.\n\n**Practice 1.** A running club has a chat assistant, a Python program built around a language model, with a tool `get_forecast(city)` that looks up an online weather service. A member asks, \"Will we get rained on at tonight's run in Leeds?\" and gets back an answer that matches the service's latest forecast. How did that forecast get from the weather service into the answer? Say who or what does each thing along the way, and why you think so.",
+  "ttft_ms": 1126,
+  "type": "result",
+  "duration_ms": 209332,
+  "uuid": "5854268d-d653-4221-9ad3-3b29633203b6",
+  "ttft_stream_ms": 607,
+  "time_to_request_ms": 23,
+  "first_content_frame_ms": 607,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 70,
+      "outputTokens": 28549,
+      "cacheReadInputTokens": 722716,
+      "cacheCreationInputTokens": 121838,
+      "webSearchRequests": 0,
+      "costUSD": 0.7105056,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 14145,
+      "cacheCreationEphemeral5mInputTokens": 89832,
+      "cacheCreationEphemeral1hInputTokens": 32006,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-26T09:36:48.883Z",
+  "written_at": "2026-12-09T21:52:59.110Z"
+}
