@@ -1,0 +1,160 @@
+{
+  "session": "20261209-160026-quiz",
+  "job": "quiz",
+  "topic": "agent-architecture",
+  "configs": [
+    "c0-baseline",
+    "final"
+  ],
+  "created_at": "2026-12-09T16:00:26Z",
+  "minutes": 30,
+  "quick": false,
+  "teach_only": false,
+  "pairs": [
+    {
+      "pair_id": "001",
+      "run_pair": [
+        "20261128-004301-agent-architecture-m30-r1",
+        "20261204-033231-agent-architecture-m30-r1"
+      ],
+      "item": "quiz"
+    },
+    {
+      "pair_id": "002",
+      "run_pair": [
+        "20261128-004815-agent-architecture-m30-r2",
+        "20261204-033927-agent-architecture-m30-r2"
+      ],
+      "item": "quiz"
+    }
+  ],
+  "picks": [
+    {
+      "pair_id": "001",
+      "choice": "left",
+      "reason": "I prefer the left quiz since questions like q4 and q6 require more application and reasoning, whereas q2 on the right only requires identifying who controls the next step.",
+      "could_tell": true,
+      "picked_at": "2026-12-09T16:01:42Z"
+    },
+    {
+      "pair_id": "002",
+      "choice": "left",
+      "reason": "I prefer the variety of questions on the left, particularly the cost calculation in q4 and the scenario in q5 that requires the learner to reason through the limitations of a fixed workflow.",
+      "could_tell": true,
+      "picked_at": "2026-12-09T16:03:10Z"
+    }
+  ],
+  "complete": true,
+  "revealed": {
+    "revealed_at": "2026-12-09T16:19:34Z",
+    "wins": {
+      "c0-baseline": 0,
+      "final": 2
+    },
+    "ties": 0,
+    "non_tie": 2,
+    "p_value": 0.5,
+    "could_tell": {
+      "yes": 2,
+      "pairs": 2,
+      "share": 1.0
+    },
+    "reasons": {
+      "c0-baseline": [],
+      "final": [
+        {
+          "pair_id": "001",
+          "item": "quiz",
+          "reason": "I prefer the left quiz since questions like q4 and q6 require more application and reasoning, whereas q2 on the right only requires identifying who controls the next step."
+        },
+        {
+          "pair_id": "002",
+          "item": "quiz",
+          "reason": "I prefer the variety of questions on the left, particularly the cost calculation in q4 and the scenario in q5 that requires the learner to reason through the limitations of a fixed workflow."
+        }
+      ],
+      "tie": []
+    },
+    "no_reason": 0,
+    "objective": {
+      "c0-baseline": {
+        "quiz_key_agreement": [
+          1.0,
+          1.0
+        ],
+        "quiz_ambiguous": [
+          0,
+          0
+        ],
+        "quiz_wrong_key": [
+          0,
+          0
+        ]
+      },
+      "final": {
+        "quiz_key_agreement": [
+          1.0,
+          1.0
+        ],
+        "quiz_ambiguous": [
+          0,
+          0
+        ],
+        "quiz_wrong_key": [
+          0,
+          0
+        ]
+      }
+    },
+    "cost": {
+      "c0-baseline": {
+        "runs": 2,
+        "scenarios": 2,
+        "tokens": [
+          304009,
+          345649
+        ],
+        "output": [
+          11278,
+          11512
+        ],
+        "minutes": [
+          1.27,
+          1.27
+        ],
+        "subagents": [
+          1,
+          1
+        ],
+        "cost": [
+          0.271645,
+          0.270363
+        ]
+      },
+      "final": {
+        "runs": 2,
+        "scenarios": 2,
+        "tokens": [
+          208783,
+          223839
+        ],
+        "output": [
+          10602,
+          9661
+        ],
+        "minutes": [
+          1.37,
+          1.27
+        ],
+        "subagents": [
+          1,
+          1
+        ],
+        "cost": [
+          0.240662,
+          0.237411
+        ]
+      }
+    }
+  }
+}

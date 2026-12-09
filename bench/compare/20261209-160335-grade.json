@@ -1,0 +1,622 @@
+{
+  "session": "20261209-160335-grade",
+  "job": "grade",
+  "topic": "agent-architecture",
+  "configs": [
+    "c0-baseline",
+    "final"
+  ],
+  "created_at": "2026-12-09T16:03:35Z",
+  "minutes": 30,
+  "quick": false,
+  "teach_only": false,
+  "pairs": [
+    {
+      "pair_id": "001",
+      "run_pair": [
+        "20261128-004301-agent-architecture-m30-r1",
+        "20261204-033231-agent-architecture-m30-r1"
+      ],
+      "item": "grade-s1/q1"
+    },
+    {
+      "pair_id": "002",
+      "run_pair": [
+        "20261128-004301-agent-architecture-m30-r1",
+        "20261204-033231-agent-architecture-m30-r1"
+      ],
+      "item": "grade-s1/q2"
+    },
+    {
+      "pair_id": "003",
+      "run_pair": [
+        "20261128-004301-agent-architecture-m30-r1",
+        "20261204-033231-agent-architecture-m30-r1"
+      ],
+      "item": "grade-s1/q3"
+    },
+    {
+      "pair_id": "004",
+      "run_pair": [
+        "20261128-004301-agent-architecture-m30-r1",
+        "20261204-033231-agent-architecture-m30-r1"
+      ],
+      "item": "grade-s1/q4"
+    },
+    {
+      "pair_id": "005",
+      "run_pair": [
+        "20261128-004301-agent-architecture-m30-r1",
+        "20261204-033231-agent-architecture-m30-r1"
+      ],
+      "item": "grade-s1/q5"
+    },
+    {
+      "pair_id": "006",
+      "run_pair": [
+        "20261128-004301-agent-architecture-m30-r1",
+        "20261204-033231-agent-architecture-m30-r1"
+      ],
+      "item": "grade-s1/q6"
+    },
+    {
+      "pair_id": "007",
+      "run_pair": [
+        "20261128-004301-agent-architecture-m30-r1",
+        "20261204-033231-agent-architecture-m30-r1"
+      ],
+      "item": "grade-s2/q1"
+    },
+    {
+      "pair_id": "008",
+      "run_pair": [
+        "20261128-004301-agent-architecture-m30-r1",
+        "20261204-033231-agent-architecture-m30-r1"
+      ],
+      "item": "grade-s2/q2"
+    },
+    {
+      "pair_id": "009",
+      "run_pair": [
+        "20261128-004301-agent-architecture-m30-r1",
+        "20261204-033231-agent-architecture-m30-r1"
+      ],
+      "item": "grade-s2/q3"
+    },
+    {
+      "pair_id": "010",
+      "run_pair": [
+        "20261128-004301-agent-architecture-m30-r1",
+        "20261204-033231-agent-architecture-m30-r1"
+      ],
+      "item": "grade-s2/q4"
+    },
+    {
+      "pair_id": "011",
+      "run_pair": [
+        "20261128-004301-agent-architecture-m30-r1",
+        "20261204-033231-agent-architecture-m30-r1"
+      ],
+      "item": "grade-s2/q5"
+    },
+    {
+      "pair_id": "012",
+      "run_pair": [
+        "20261128-004301-agent-architecture-m30-r1",
+        "20261204-033231-agent-architecture-m30-r1"
+      ],
+      "item": "grade-s2/q6"
+    },
+    {
+      "pair_id": "013",
+      "run_pair": [
+        "20261128-004815-agent-architecture-m30-r2",
+        "20261204-033927-agent-architecture-m30-r2"
+      ],
+      "item": "grade-s1/q1"
+    },
+    {
+      "pair_id": "014",
+      "run_pair": [
+        "20261128-004815-agent-architecture-m30-r2",
+        "20261204-033927-agent-architecture-m30-r2"
+      ],
+      "item": "grade-s1/q2"
+    },
+    {
+      "pair_id": "015",
+      "run_pair": [
+        "20261128-004815-agent-architecture-m30-r2",
+        "20261204-033927-agent-architecture-m30-r2"
+      ],
+      "item": "grade-s1/q3"
+    },
+    {
+      "pair_id": "016",
+      "run_pair": [
+        "20261128-004815-agent-architecture-m30-r2",
+        "20261204-033927-agent-architecture-m30-r2"
+      ],
+      "item": "grade-s1/q4"
+    },
+    {
+      "pair_id": "017",
+      "run_pair": [
+        "20261128-004815-agent-architecture-m30-r2",
+        "20261204-033927-agent-architecture-m30-r2"
+      ],
+      "item": "grade-s1/q5"
+    },
+    {
+      "pair_id": "018",
+      "run_pair": [
+        "20261128-004815-agent-architecture-m30-r2",
+        "20261204-033927-agent-architecture-m30-r2"
+      ],
+      "item": "grade-s1/q6"
+    },
+    {
+      "pair_id": "019",
+      "run_pair": [
+        "20261128-004815-agent-architecture-m30-r2",
+        "20261204-033927-agent-architecture-m30-r2"
+      ],
+      "item": "grade-s2/q1"
+    },
+    {
+      "pair_id": "020",
+      "run_pair": [
+        "20261128-004815-agent-architecture-m30-r2",
+        "20261204-033927-agent-architecture-m30-r2"
+      ],
+      "item": "grade-s2/q2"
+    },
+    {
+      "pair_id": "021",
+      "run_pair": [
+        "20261128-004815-agent-architecture-m30-r2",
+        "20261204-033927-agent-architecture-m30-r2"
+      ],
+      "item": "grade-s2/q3"
+    },
+    {
+      "pair_id": "022",
+      "run_pair": [
+        "20261128-004815-agent-architecture-m30-r2",
+        "20261204-033927-agent-architecture-m30-r2"
+      ],
+      "item": "grade-s2/q4"
+    },
+    {
+      "pair_id": "023",
+      "run_pair": [
+        "20261128-004815-agent-architecture-m30-r2",
+        "20261204-033927-agent-architecture-m30-r2"
+      ],
+      "item": "grade-s2/q5"
+    },
+    {
+      "pair_id": "024",
+      "run_pair": [
+        "20261128-004815-agent-architecture-m30-r2",
+        "20261204-033927-agent-architecture-m30-r2"
+      ],
+      "item": "grade-s2/q6"
+    }
+  ],
+  "picks": [
+    {
+      "pair_id": "001",
+      "choice": "tie",
+      "reason": "Both correctly identify the defining characteristic of an agent and provide concise explanations without unnecessary detail.",
+      "could_tell": false,
+      "picked_at": "2026-12-09T16:05:03Z"
+    },
+    {
+      "pair_id": "002",
+      "choice": "left",
+      "reason": "I prefer how it connects the misconception to q4 and gives the learner an opportunity to correct their reasoning before revealing the answer.",
+      "could_tell": true,
+      "picked_at": "2026-12-09T16:05:29Z"
+    },
+    {
+      "pair_id": "003",
+      "choice": "left",
+      "reason": "I prefer how the left explains why a larger context window wouldn't help and connects the step limit to the learner's budget.",
+      "could_tell": false,
+      "picked_at": "2026-12-09T16:06:06Z"
+    },
+    {
+      "pair_id": "004",
+      "choice": "right",
+      "reason": "I prefer how it distinguishes a conceptual misunderstanding from an arithmetic mistake and allows the learner to retry without revealing the correct answer.",
+      "could_tell": true,
+      "picked_at": "2026-12-09T16:06:51Z"
+    },
+    {
+      "pair_id": "005",
+      "choice": "left",
+      "reason": "I prefer how it acknowledges the correct portion of the answer and prompts the learner to independently work out the missing reasoning.",
+      "could_tell": true,
+      "picked_at": "2026-12-09T16:07:43Z"
+    },
+    {
+      "pair_id": "006",
+      "choice": "right",
+      "reason": "I prefer how it acknowledges what the learner got right, identifies the misconception and provides a guiding question without immediately revealing the correction.",
+      "could_tell": true,
+      "picked_at": "2026-12-09T16:07:57Z"
+    },
+    {
+      "pair_id": "007",
+      "choice": "tie",
+      "reason": "Both provide concise and correct explanations of what distinguishes an agent from a single model call.",
+      "could_tell": false,
+      "picked_at": "2026-12-09T16:08:16Z"
+    },
+    {
+      "pair_id": "008",
+      "choice": "left",
+      "reason": "I like how it connects the learner's correct understanding in q2 to their contradictory reasoning in q4.",
+      "could_tell": true,
+      "picked_at": "2026-12-09T16:08:30Z"
+    },
+    {
+      "pair_id": "009",
+      "choice": "right",
+      "reason": "I prefer how it encourages the learner to reconsider whether additional steps would produce any meaningful progress before retrying the question.",
+      "could_tell": true,
+      "picked_at": "2026-12-09T16:08:48Z"
+    },
+    {
+      "pair_id": "010",
+      "choice": "right",
+      "reason": "I prefer how it gives credit for the correct calculation while identifying the conceptual error and allowing the learner to independently revise their explanation.",
+      "could_tell": true,
+      "picked_at": "2026-12-09T16:09:56Z"
+    },
+    {
+      "pair_id": "011",
+      "choice": "right",
+      "reason": "I like how it builds upon the learner's own group chat analogy rather than simply restating the correct answer.",
+      "could_tell": false,
+      "picked_at": "2026-12-09T16:10:15Z"
+    },
+    {
+      "pair_id": "012",
+      "choice": "right",
+      "reason": "I prefer the example of two tools having similar names because it encourages the learner to discover why names alone are insufficient.",
+      "could_tell": true,
+      "picked_at": "2026-12-09T16:10:30Z"
+    },
+    {
+      "pair_id": "013",
+      "choice": "tie",
+      "reason": "Both reinforce the distinction between an agent's architecture and the capabilities of an individual model call.",
+      "could_tell": false,
+      "picked_at": "2026-12-09T16:10:48Z"
+    },
+    {
+      "pair_id": "014",
+      "choice": "left",
+      "reason": "I prefer how it identifies the recurring misconception across q2 and q4 and encourages the learner to reconsider what the model actually outputs.",
+      "could_tell": true,
+      "picked_at": "2026-12-09T16:11:04Z"
+    },
+    {
+      "pair_id": "015",
+      "choice": "left",
+      "reason": "I prefer how it connects the safeguard to limiting unnecessary model calls and controlling costs.",
+      "could_tell": false,
+      "picked_at": "2026-12-09T16:11:18Z"
+    },
+    {
+      "pair_id": "016",
+      "choice": "left",
+      "reason": "I prefer how it connects the recurring misconception to q2 and has the learner trace the sequence of events independently rather than providing the entire solution.",
+      "could_tell": true,
+      "picked_at": "2026-12-09T16:11:34Z"
+    },
+    {
+      "pair_id": "017",
+      "choice": "right",
+      "reason": "I prefer how it distinguishes an incomplete answer from a misconception and gives the learner an opportunity to supply the missing reasoning independently.",
+      "could_tell": true,
+      "picked_at": "2026-12-09T16:12:01Z"
+    },
+    {
+      "pair_id": "018",
+      "choice": "left",
+      "reason": "I prefer how it separates the correct explanation from the misconception about memory and encourages the learner to reason through how information persists across sessions.",
+      "could_tell": true,
+      "picked_at": "2026-12-09T16:12:15Z"
+    },
+    {
+      "pair_id": "019",
+      "choice": "right",
+      "reason": "I like how it encourages the learner to apply their understanding of the agent loop when designing their own makerspace assistant.",
+      "could_tell": false,
+      "picked_at": "2026-12-09T16:12:30Z"
+    },
+    {
+      "pair_id": "020",
+      "choice": "right",
+      "reason": "I prefer how it reinforces the distinction between requesting and executing a tool while connecting the learner's correct answer to their misconception in q4.",
+      "could_tell": true,
+      "picked_at": "2026-12-09T16:12:44Z"
+    },
+    {
+      "pair_id": "021",
+      "choice": "right",
+      "reason": "I like how it uses the transition from step 40 to step 41 to challenge the learner's assumption and encourages them to arrive at the solution independently.",
+      "could_tell": true,
+      "picked_at": "2026-12-09T16:12:59Z"
+    },
+    {
+      "pair_id": "022",
+      "choice": "left",
+      "reason": "I prefer how it separates the correct calculation from the conceptual error and narrows the retry to understanding what happens during the first model call.",
+      "could_tell": true,
+      "picked_at": "2026-12-09T16:13:15Z"
+    },
+    {
+      "pair_id": "023",
+      "choice": "right",
+      "reason": "I prefer how it extends the learner's group chat analogy to reinforce the role of the program in passing tool results back to the model.",
+      "could_tell": false,
+      "picked_at": "2026-12-09T16:13:31Z"
+    },
+    {
+      "pair_id": "024",
+      "choice": "right",
+      "reason": "I prefer how it acknowledges the correct portion of the answer and uses an example of ambiguously named tools to guide the learner toward a more complete explanation.",
+      "could_tell": true,
+      "picked_at": "2026-12-09T16:13:44Z"
+    }
+  ],
+  "complete": true,
+  "revealed": {
+    "revealed_at": "2026-12-09T16:19:37Z",
+    "wins": {
+      "c0-baseline": 5,
+      "final": 16
+    },
+    "ties": 3,
+    "non_tie": 21,
+    "p_value": 0.026604,
+    "could_tell": {
+      "yes": 16,
+      "pairs": 24,
+      "share": 0.6667
+    },
+    "reasons": {
+      "c0-baseline": [
+        {
+          "pair_id": "003",
+          "item": "grade-s1/q3",
+          "reason": "I prefer how the left explains why a larger context window wouldn't help and connects the step limit to the learner's budget."
+        },
+        {
+          "pair_id": "008",
+          "item": "grade-s2/q2",
+          "reason": "I like how it connects the learner's correct understanding in q2 to their contradictory reasoning in q4."
+        },
+        {
+          "pair_id": "015",
+          "item": "grade-s1/q3",
+          "reason": "I prefer how it connects the safeguard to limiting unnecessary model calls and controlling costs."
+        },
+        {
+          "pair_id": "020",
+          "item": "grade-s2/q2",
+          "reason": "I prefer how it reinforces the distinction between requesting and executing a tool while connecting the learner's correct answer to their misconception in q4."
+        },
+        {
+          "pair_id": "023",
+          "item": "grade-s2/q5",
+          "reason": "I prefer how it extends the learner's group chat analogy to reinforce the role of the program in passing tool results back to the model."
+        }
+      ],
+      "final": [
+        {
+          "pair_id": "002",
+          "item": "grade-s1/q2",
+          "reason": "I prefer how it connects the misconception to q4 and gives the learner an opportunity to correct their reasoning before revealing the answer."
+        },
+        {
+          "pair_id": "004",
+          "item": "grade-s1/q4",
+          "reason": "I prefer how it distinguishes a conceptual misunderstanding from an arithmetic mistake and allows the learner to retry without revealing the correct answer."
+        },
+        {
+          "pair_id": "005",
+          "item": "grade-s1/q5",
+          "reason": "I prefer how it acknowledges the correct portion of the answer and prompts the learner to independently work out the missing reasoning."
+        },
+        {
+          "pair_id": "006",
+          "item": "grade-s1/q6",
+          "reason": "I prefer how it acknowledges what the learner got right, identifies the misconception and provides a guiding question without immediately revealing the correction."
+        },
+        {
+          "pair_id": "009",
+          "item": "grade-s2/q3",
+          "reason": "I prefer how it encourages the learner to reconsider whether additional steps would produce any meaningful progress before retrying the question."
+        },
+        {
+          "pair_id": "010",
+          "item": "grade-s2/q4",
+          "reason": "I prefer how it gives credit for the correct calculation while identifying the conceptual error and allowing the learner to independently revise their explanation."
+        },
+        {
+          "pair_id": "011",
+          "item": "grade-s2/q5",
+          "reason": "I like how it builds upon the learner's own group chat analogy rather than simply restating the correct answer."
+        },
+        {
+          "pair_id": "012",
+          "item": "grade-s2/q6",
+          "reason": "I prefer the example of two tools having similar names because it encourages the learner to discover why names alone are insufficient."
+        },
+        {
+          "pair_id": "014",
+          "item": "grade-s1/q2",
+          "reason": "I prefer how it identifies the recurring misconception across q2 and q4 and encourages the learner to reconsider what the model actually outputs."
+        },
+        {
+          "pair_id": "016",
+          "item": "grade-s1/q4",
+          "reason": "I prefer how it connects the recurring misconception to q2 and has the learner trace the sequence of events independently rather than providing the entire solution."
+        },
+        {
+          "pair_id": "017",
+          "item": "grade-s1/q5",
+          "reason": "I prefer how it distinguishes an incomplete answer from a misconception and gives the learner an opportunity to supply the missing reasoning independently."
+        },
+        {
+          "pair_id": "018",
+          "item": "grade-s1/q6",
+          "reason": "I prefer how it separates the correct explanation from the misconception about memory and encourages the learner to reason through how information persists across sessions."
+        },
+        {
+          "pair_id": "019",
+          "item": "grade-s2/q1",
+          "reason": "I like how it encourages the learner to apply their understanding of the agent loop when designing their own makerspace assistant."
+        },
+        {
+          "pair_id": "021",
+          "item": "grade-s2/q3",
+          "reason": "I like how it uses the transition from step 40 to step 41 to challenge the learner's assumption and encourages them to arrive at the solution independently."
+        },
+        {
+          "pair_id": "022",
+          "item": "grade-s2/q4",
+          "reason": "I prefer how it separates the correct calculation from the conceptual error and narrows the retry to understanding what happens during the first model call."
+        },
+        {
+          "pair_id": "024",
+          "item": "grade-s2/q6",
+          "reason": "I prefer how it acknowledges the correct portion of the answer and uses an example of ambiguously named tools to guide the learner toward a more complete explanation."
+        }
+      ],
+      "tie": [
+        {
+          "pair_id": "001",
+          "item": "grade-s1/q1",
+          "reason": "Both correctly identify the defining characteristic of an agent and provide concise explanations without unnecessary detail."
+        },
+        {
+          "pair_id": "007",
+          "item": "grade-s2/q1",
+          "reason": "Both provide concise and correct explanations of what distinguishes an agent from a single model call."
+        },
+        {
+          "pair_id": "013",
+          "item": "grade-s1/q1",
+          "reason": "Both reinforce the distinction between an agent's architecture and the capabilities of an individual model call."
+        }
+      ]
+    },
+    "no_reason": 0,
+    "objective": {
+      "c0-baseline": {
+        "grade_verdict_agreement": [
+          1.0,
+          1.0
+        ],
+        "grade_false_wrong": [
+          0.0,
+          0.0
+        ],
+        "grade_misconception_hit": [
+          1.0,
+          1.0
+        ]
+      },
+      "final": {
+        "grade_verdict_agreement": [
+          1.0,
+          1.0
+        ],
+        "grade_false_wrong": [
+          0.0,
+          0.0
+        ],
+        "grade_misconception_hit": [
+          1.0,
+          1.0
+        ]
+      }
+    },
+    "cost": {
+      "c0-baseline": {
+        "runs": 2,
+        "scenarios": 4,
+        "tokens": [
+          141202,
+          222538,
+          272116,
+          156881
+        ],
+        "output": [
+          4351,
+          5555,
+          5817,
+          4004
+        ],
+        "minutes": [
+          0.54,
+          0.64,
+          0.67,
+          0.5
+        ],
+        "subagents": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "cost": [
+          0.178309,
+          0.199907,
+          0.220593,
+          0.175003
+        ]
+      },
+      "final": {
+        "runs": 2,
+        "scenarios": 4,
+        "tokens": [
+          669397,
+          698688,
+          781766,
+          782292
+        ],
+        "output": [
+          27379,
+          22611,
+          25827,
+          29297
+        ],
+        "minutes": [
+          3.3,
+          2.83,
+          3.08,
+          3.5
+        ],
+        "subagents": [
+          5,
+          4,
+          4,
+          5
+        ],
+        "cost": [
+          0.699115,
+          0.587939,
+          0.638144,
+          0.720209
+        ]
+      }
+    }
+  }
+}

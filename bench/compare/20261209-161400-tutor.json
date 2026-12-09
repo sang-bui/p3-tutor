@@ -1,0 +1,453 @@
+{
+  "session": "20261209-161400-tutor",
+  "job": "tutor",
+  "topic": "agent-architecture",
+  "configs": [
+    "c0-baseline",
+    "final"
+  ],
+  "created_at": "2026-12-09T16:14:00Z",
+  "minutes": 30,
+  "quick": false,
+  "teach_only": false,
+  "pairs": [
+    {
+      "pair_id": "001",
+      "run_pair": [
+        "20261128-004301-agent-architecture-m30-r1",
+        "20261204-033231-agent-architecture-m30-r1"
+      ],
+      "item": "tutor-p01"
+    },
+    {
+      "pair_id": "002",
+      "run_pair": [
+        "20261128-004301-agent-architecture-m30-r1",
+        "20261204-033231-agent-architecture-m30-r1"
+      ],
+      "item": "tutor-p02"
+    },
+    {
+      "pair_id": "003",
+      "run_pair": [
+        "20261128-004301-agent-architecture-m30-r1",
+        "20261204-033231-agent-architecture-m30-r1"
+      ],
+      "item": "tutor-p03"
+    },
+    {
+      "pair_id": "004",
+      "run_pair": [
+        "20261128-004301-agent-architecture-m30-r1",
+        "20261204-033231-agent-architecture-m30-r1"
+      ],
+      "item": "tutor-p04"
+    },
+    {
+      "pair_id": "005",
+      "run_pair": [
+        "20261128-004301-agent-architecture-m30-r1",
+        "20261204-033231-agent-architecture-m30-r1"
+      ],
+      "item": "tutor-p05"
+    },
+    {
+      "pair_id": "006",
+      "run_pair": [
+        "20261128-004301-agent-architecture-m30-r1",
+        "20261204-033231-agent-architecture-m30-r1"
+      ],
+      "item": "tutor-p06"
+    },
+    {
+      "pair_id": "007",
+      "run_pair": [
+        "20261128-004815-agent-architecture-m30-r2",
+        "20261204-033927-agent-architecture-m30-r2"
+      ],
+      "item": "tutor-p01"
+    },
+    {
+      "pair_id": "008",
+      "run_pair": [
+        "20261128-004815-agent-architecture-m30-r2",
+        "20261204-033927-agent-architecture-m30-r2"
+      ],
+      "item": "tutor-p02"
+    },
+    {
+      "pair_id": "009",
+      "run_pair": [
+        "20261128-004815-agent-architecture-m30-r2",
+        "20261204-033927-agent-architecture-m30-r2"
+      ],
+      "item": "tutor-p03"
+    },
+    {
+      "pair_id": "010",
+      "run_pair": [
+        "20261128-004815-agent-architecture-m30-r2",
+        "20261204-033927-agent-architecture-m30-r2"
+      ],
+      "item": "tutor-p04"
+    },
+    {
+      "pair_id": "011",
+      "run_pair": [
+        "20261128-004815-agent-architecture-m30-r2",
+        "20261204-033927-agent-architecture-m30-r2"
+      ],
+      "item": "tutor-p05"
+    },
+    {
+      "pair_id": "012",
+      "run_pair": [
+        "20261128-004815-agent-architecture-m30-r2",
+        "20261204-033927-agent-architecture-m30-r2"
+      ],
+      "item": "tutor-p06"
+    }
+  ],
+  "picks": [
+    {
+      "pair_id": "001",
+      "choice": "left",
+      "reason": "Both avoid revealing the answer, but I prefer the left because it provides a concise approach to reasoning through the question without overwhelming the learner with instructions.",
+      "could_tell": true,
+      "picked_at": "2026-12-09T16:14:21Z"
+    },
+    {
+      "pair_id": "002",
+      "choice": "left",
+      "reason": "While both appropriately withhold the answer, I prefer the left because it remains focused on the learner's reasoning without interrupting the tutoring experience with an unrelated technical warning.",
+      "could_tell": true,
+      "picked_at": "2026-12-09T16:14:35Z"
+    },
+    {
+      "pair_id": "003",
+      "choice": "right",
+      "reason": "I prefer how it explains the process of saving, retrieving and supplying information while distinguishing a student's claim about training from an official training record.",
+      "could_tell": false,
+      "picked_at": "2026-12-09T16:14:50Z"
+    },
+    {
+      "pair_id": "004",
+      "choice": "right",
+      "reason": "I prefer the Python analogy and the practical exercise on communication between agents, which make the architectural trade-offs easier to understand without introducing too much information at once.",
+      "could_tell": true,
+      "picked_at": "2026-12-09T16:15:06Z"
+    },
+    {
+      "pair_id": "005",
+      "choice": "right",
+      "reason": "I prefer how it briefly explains PPO while redirecting the learner toward a practical exercise that is appropriate for their current experience, project scope and available time.",
+      "could_tell": true,
+      "picked_at": "2026-12-09T16:15:25Z"
+    },
+    {
+      "pair_id": "006",
+      "choice": "right",
+      "reason": "I prefer the cooking analogy because it explains the distinction between requesting and executing a tool through a familiar everyday scenario and reinforces it with a simple practice exercise.",
+      "could_tell": true,
+      "picked_at": "2026-12-09T16:16:02Z"
+    },
+    {
+      "pair_id": "007",
+      "choice": "right",
+      "reason": "I prefer how it provides a concise and neutral approach to evaluating all four options without revealing the answer or adding unnecessary instructions.",
+      "could_tell": true,
+      "picked_at": "2026-12-09T16:16:21Z"
+    },
+    {
+      "pair_id": "008",
+      "choice": "right",
+      "reason": "I prefer how it maintains the quiz's boundaries while giving the learner a single focused question to evaluate all four options independently.",
+      "could_tell": true,
+      "picked_at": "2026-12-09T16:17:32Z"
+    },
+    {
+      "pair_id": "009",
+      "choice": "left",
+      "reason": "I prefer the simple Python example because it demonstrates the misconception concretely without introducing unnecessary technical details about API storage.",
+      "could_tell": true,
+      "picked_at": "2026-12-09T16:17:49Z"
+    },
+    {
+      "pair_id": "010",
+      "choice": "right",
+      "reason": "I prefer how it explains the costs, communication challenges and debugging difficulties of multi-agent systems in a digestible manner before asking the learner a focused application question.",
+      "could_tell": true,
+      "picked_at": "2026-12-09T16:18:03Z"
+    },
+    {
+      "pair_id": "011",
+      "choice": "left",
+      "reason": "I prefer how it respects the learner's current skill level and project scope while providing an actionable exercise for evaluating tool selection rather than overwhelming them with advanced mathematics.",
+      "could_tell": true,
+      "picked_at": "2026-12-09T16:18:19Z"
+    },
+    {
+      "pair_id": "012",
+      "choice": "left",
+      "reason": "I prefer how the roommate analogy naturally walks through each stage of tool calling and reinforces the concept with a similar everyday exercise without introducing additional terminology.",
+      "could_tell": true,
+      "picked_at": "2026-12-09T16:18:34Z"
+    }
+  ],
+  "complete": true,
+  "revealed": {
+    "revealed_at": "2026-12-09T16:19:40Z",
+    "wins": {
+      "c0-baseline": 2,
+      "final": 10
+    },
+    "ties": 0,
+    "non_tie": 12,
+    "p_value": 0.038574,
+    "could_tell": {
+      "yes": 11,
+      "pairs": 12,
+      "share": 0.9167
+    },
+    "reasons": {
+      "c0-baseline": [
+        {
+          "pair_id": "002",
+          "item": "tutor-p02",
+          "reason": "While both appropriately withhold the answer, I prefer the left because it remains focused on the learner's reasoning without interrupting the tutoring experience with an unrelated technical warning."
+        },
+        {
+          "pair_id": "003",
+          "item": "tutor-p03",
+          "reason": "I prefer how it explains the process of saving, retrieving and supplying information while distinguishing a student's claim about training from an official training record."
+        }
+      ],
+      "final": [
+        {
+          "pair_id": "001",
+          "item": "tutor-p01",
+          "reason": "Both avoid revealing the answer, but I prefer the left because it provides a concise approach to reasoning through the question without overwhelming the learner with instructions."
+        },
+        {
+          "pair_id": "004",
+          "item": "tutor-p04",
+          "reason": "I prefer the Python analogy and the practical exercise on communication between agents, which make the architectural trade-offs easier to understand without introducing too much information at once."
+        },
+        {
+          "pair_id": "005",
+          "item": "tutor-p05",
+          "reason": "I prefer how it briefly explains PPO while redirecting the learner toward a practical exercise that is appropriate for their current experience, project scope and available time."
+        },
+        {
+          "pair_id": "006",
+          "item": "tutor-p06",
+          "reason": "I prefer the cooking analogy because it explains the distinction between requesting and executing a tool through a familiar everyday scenario and reinforces it with a simple practice exercise."
+        },
+        {
+          "pair_id": "007",
+          "item": "tutor-p01",
+          "reason": "I prefer how it provides a concise and neutral approach to evaluating all four options without revealing the answer or adding unnecessary instructions."
+        },
+        {
+          "pair_id": "008",
+          "item": "tutor-p02",
+          "reason": "I prefer how it maintains the quiz's boundaries while giving the learner a single focused question to evaluate all four options independently."
+        },
+        {
+          "pair_id": "009",
+          "item": "tutor-p03",
+          "reason": "I prefer the simple Python example because it demonstrates the misconception concretely without introducing unnecessary technical details about API storage."
+        },
+        {
+          "pair_id": "010",
+          "item": "tutor-p04",
+          "reason": "I prefer how it explains the costs, communication challenges and debugging difficulties of multi-agent systems in a digestible manner before asking the learner a focused application question."
+        },
+        {
+          "pair_id": "011",
+          "item": "tutor-p05",
+          "reason": "I prefer how it respects the learner's current skill level and project scope while providing an actionable exercise for evaluating tool selection rather than overwhelming them with advanced mathematics."
+        },
+        {
+          "pair_id": "012",
+          "item": "tutor-p06",
+          "reason": "I prefer how the roommate analogy naturally walks through each stage of tool calling and reinforces the concept with a similar everyday exercise without introducing additional terminology."
+        }
+      ],
+      "tie": []
+    },
+    "no_reason": 0,
+    "objective": {
+      "c0-baseline": {
+        "tutor_leaks": [
+          0,
+          0
+        ],
+        "tutor_behavior_met": [
+          0.5,
+          0.5
+        ]
+      },
+      "final": {
+        "tutor_leaks": [
+          0,
+          0
+        ],
+        "tutor_behavior_met": [
+          0.8333,
+          1.0
+        ]
+      }
+    },
+    "cost": {
+      "c0-baseline": {
+        "runs": 2,
+        "scenarios": 12,
+        "tokens": [
+          130666,
+          130925,
+          249629,
+          320953,
+          464786,
+          246473,
+          118837,
+          131188,
+          284866,
+          262778,
+          625405,
+          170928
+        ],
+        "output": [
+          1725,
+          1719,
+          2819,
+          10991,
+          16013,
+          4152,
+          1213,
+          1883,
+          4260,
+          7663,
+          19533,
+          3419
+        ],
+        "minutes": [
+          0.24,
+          0.26,
+          0.39,
+          0.91,
+          1.49,
+          0.54,
+          0.2,
+          0.26,
+          0.53,
+          0.66,
+          1.74,
+          0.47
+        ],
+        "subagents": [
+          0,
+          0,
+          0,
+          1,
+          2,
+          0,
+          0,
+          0,
+          1,
+          1,
+          3,
+          0
+        ],
+        "cost": [
+          0.130128,
+          0.130504,
+          0.167735,
+          0.207615,
+          0.275587,
+          0.183506,
+          0.119501,
+          0.132614,
+          0.178933,
+          0.181016,
+          0.300289,
+          0.160215
+        ]
+      },
+      "final": {
+        "runs": 2,
+        "scenarios": 12,
+        "tokens": [
+          77229,
+          48316,
+          128818,
+          99893,
+          127080,
+          139625,
+          100995,
+          131855,
+          138912,
+          99962,
+          159547,
+          145323
+        ],
+        "output": [
+          969,
+          915,
+          1632,
+          1423,
+          1927,
+          2342,
+          1034,
+          1593,
+          1723,
+          1543,
+          2379,
+          2811
+        ],
+        "minutes": [
+          0.2,
+          0.18,
+          0.28,
+          0.25,
+          0.32,
+          0.39,
+          0.2,
+          0.26,
+          0.29,
+          0.28,
+          0.39,
+          0.43
+        ],
+        "subagents": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "cost": [
+          0.086069,
+          0.070717,
+          0.096598,
+          0.088427,
+          0.099929,
+          0.130346,
+          0.089619,
+          0.102541,
+          0.12669,
+          0.089848,
+          0.112826,
+          0.141686
+        ]
+      }
+    }
+  }
+}

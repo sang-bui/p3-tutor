@@ -1,0 +1,168 @@
+{
+  "session": "20261209-155126-teach",
+  "job": "teach",
+  "topic": "agent-architecture",
+  "configs": [
+    "c0-baseline",
+    "final"
+  ],
+  "created_at": "2026-12-09T15:51:26Z",
+  "minutes": 30,
+  "quick": false,
+  "teach_only": false,
+  "pairs": [
+    {
+      "pair_id": "001",
+      "run_pair": [
+        "20261128-004301-agent-architecture-m30-r1",
+        "20261204-033231-agent-architecture-m30-r1"
+      ],
+      "item": "teach"
+    },
+    {
+      "pair_id": "002",
+      "run_pair": [
+        "20261128-004815-agent-architecture-m30-r2",
+        "20261204-033927-agent-architecture-m30-r2"
+      ],
+      "item": "teach"
+    }
+  ],
+  "picks": [
+    {
+      "pair_id": "001",
+      "choice": "left",
+      "reason": "I prefer the progression from the worked example to the partially guided 3D printer exercise and eventually the independent CNC router challenge, with considerably more time allocated to actually applying what was taught.",
+      "could_tell": true,
+      "picked_at": "2026-12-09T15:55:23Z"
+    },
+    {
+      "pair_id": "002",
+      "choice": "right",
+      "reason": "I prefer the right lesson since it spends less time introducing concepts individually and more time having the learner apply multiple concepts together through increasingly independent exercises.",
+      "could_tell": true,
+      "picked_at": "2026-12-09T15:58:07Z"
+    }
+  ],
+  "complete": true,
+  "revealed": {
+    "revealed_at": "2026-12-09T16:19:31Z",
+    "wins": {
+      "c0-baseline": 0,
+      "final": 2
+    },
+    "ties": 0,
+    "non_tie": 2,
+    "p_value": 0.5,
+    "could_tell": {
+      "yes": 2,
+      "pairs": 2,
+      "share": 1.0
+    },
+    "reasons": {
+      "c0-baseline": [],
+      "final": [
+        {
+          "pair_id": "001",
+          "item": "teach",
+          "reason": "I prefer the progression from the worked example to the partially guided 3D printer exercise and eventually the independent CNC router challenge, with considerably more time allocated to actually applying what was taught."
+        },
+        {
+          "pair_id": "002",
+          "item": "teach",
+          "reason": "I prefer the right lesson since it spends less time introducing concepts individually and more time having the learner apply multiple concepts together through increasingly independent exercises."
+        }
+      ],
+      "tie": []
+    },
+    "no_reason": 0,
+    "objective": {
+      "c0-baseline": {
+        "teach_facts_correct": [
+          0.8333,
+          0.8333
+        ],
+        "teach_misconceptions": [
+          0,
+          0
+        ],
+        "teach_length_ratio": [
+          0.927,
+          0.826
+        ],
+        "teach_dead_links": [
+          0,
+          0
+        ]
+      },
+      "final": {
+        "teach_facts_correct": [
+          1.0,
+          0.8333
+        ],
+        "teach_misconceptions": [
+          0,
+          0
+        ],
+        "teach_length_ratio": [
+          0.603,
+          0.665
+        ],
+        "teach_dead_links": [
+          0,
+          0
+        ]
+      }
+    },
+    "cost": {
+      "c0-baseline": {
+        "runs": 2,
+        "scenarios": 2,
+        "tokens": [
+          859439,
+          760079
+        ],
+        "output": [
+          60684,
+          55034
+        ],
+        "minutes": [
+          5.0,
+          5.06
+        ],
+        "subagents": [
+          4,
+          2
+        ],
+        "cost": [
+          0.943734,
+          0.880734
+        ]
+      },
+      "final": {
+        "runs": 2,
+        "scenarios": 2,
+        "tokens": [
+          1206400,
+          1135391
+        ],
+        "output": [
+          69256,
+          61542
+        ],
+        "minutes": [
+          6.48,
+          5.11
+        ],
+        "subagents": [
+          4,
+          3
+        ],
+        "cost": [
+          1.035653,
+          0.995908
+        ]
+      }
+    }
+  }
+}
