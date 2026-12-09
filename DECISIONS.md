@@ -55,7 +55,7 @@ I don't think splitting the teach job paid off, with three of my ratings remaini
 Which components did `final` keep and which did it drop, and what rule did you use to decide?
 Then name one change anywhere on the ladder that did not pay off: what you expected, what you measured, and what you did about it.
 
-TODO: your answer to prompt 4.
+I kept all four dedicated skills, the lesson planner, the grader and the grading reviewer, while removing the quiz reviewer, lesson reviewer and lesson writer and introducing the guard hook. My general rule was to evaluate whether the improvements I observed in the reviews and benchmark results justified the additional computational cost and complexity, while also considering the separation of access to answer keys. One change that didn't pay off was introducing the dedicated lesson writer in c3-split, which I expected to improve pacing and adherence to the planner's word budgets. Instead, compared to c2-review, lesson generation increased from 3.16M to 4.34M tokens, factual coverage remained at 0.83 and my overall lesson rating dropped from a 4 to a 3, so I removed the writer and returned the responsibility of writing the lesson to the main agent.
 
 ---
 
@@ -76,7 +76,7 @@ You reviewed `final` openly, knowing you built it, and then compared it with `c0
 Give the blind tally for each job, and say where it agreed with your open reviews and where it did not.
 Where they disagreed, say what you think happened.
 
-TODO: your answer to prompt 6.
+In the blind comparisons, I preferred final in 2 of 2 lesson comparisons, 2 of 2 quiz comparisons, 16 of 24 grading comparisons with 3 ties, and 10 of 12 tutor comparisons. This was generally consistent with my open reviews, particularly my preference for more independent practice, targeted feedback and explanations appropriate for the learner's level. Interestingly, I still preferred some of the baseline's grading responses, particularly how they connected the learner's understanding in s2 q2 to their incorrect reasoning in q4, which was something I also preferred about c2-review in my open review. Though I could recognize the configurations in most comparisons, particularly all four lesson and quiz comparisons, so I don't think the blind comparisons completely eliminated the possibility of bias.
 
 ---
 
@@ -86,7 +86,7 @@ You tuned the tutor on the shared topic only.
 On your test topic, did `final` still beat `c0-baseline`, and was the gain smaller, the same, or larger than on the shared topic?
 Give one number or one quote from each config's output on it.
 
-TODO: your answer to prompt 7.
+The results on hypothesis-testing-mean were considerably more mixed, with tutor behavior improving from 0.25 to 0.50 compared to the larger improvement from 0.44 to 0.92 on agent-architecture. Factual coverage actually decreased from 0.86 to 0.71, and I preferred the baseline's more comprehensive explanation of the assumptions behind hypothesis testing. Though I preferred final's response to p04, where it provided an intuitive explanation and a Python simulation rather than the baseline's lengthy derivation involving orthogonal matrices and the gamma function, while overall tutor token usage decreased from 989k to 496k. Given the disagreements in our judge check and having only one run of each configuration on this topic, I think there is some evidence of generalization, particularly in tutoring, but not to the same extent as on the shared topic.
 
 ---
 
