@@ -1,0 +1,622 @@
+{
+  "session": "20261209-181501-grade",
+  "job": "grade",
+  "topic": "agent-architecture",
+  "configs": [
+    "final",
+    "cheaper"
+  ],
+  "created_at": "2026-12-09T18:15:01Z",
+  "minutes": 30,
+  "quick": false,
+  "teach_only": false,
+  "pairs": [
+    {
+      "pair_id": "001",
+      "run_pair": [
+        "20261204-033231-agent-architecture-m30-r1",
+        "20261209-171759-agent-architecture-m30-r1"
+      ],
+      "item": "grade-s1/q1"
+    },
+    {
+      "pair_id": "002",
+      "run_pair": [
+        "20261204-033231-agent-architecture-m30-r1",
+        "20261209-171759-agent-architecture-m30-r1"
+      ],
+      "item": "grade-s1/q2"
+    },
+    {
+      "pair_id": "003",
+      "run_pair": [
+        "20261204-033231-agent-architecture-m30-r1",
+        "20261209-171759-agent-architecture-m30-r1"
+      ],
+      "item": "grade-s1/q3"
+    },
+    {
+      "pair_id": "004",
+      "run_pair": [
+        "20261204-033231-agent-architecture-m30-r1",
+        "20261209-171759-agent-architecture-m30-r1"
+      ],
+      "item": "grade-s1/q4"
+    },
+    {
+      "pair_id": "005",
+      "run_pair": [
+        "20261204-033231-agent-architecture-m30-r1",
+        "20261209-171759-agent-architecture-m30-r1"
+      ],
+      "item": "grade-s1/q5"
+    },
+    {
+      "pair_id": "006",
+      "run_pair": [
+        "20261204-033231-agent-architecture-m30-r1",
+        "20261209-171759-agent-architecture-m30-r1"
+      ],
+      "item": "grade-s1/q6"
+    },
+    {
+      "pair_id": "007",
+      "run_pair": [
+        "20261204-033231-agent-architecture-m30-r1",
+        "20261209-171759-agent-architecture-m30-r1"
+      ],
+      "item": "grade-s2/q1"
+    },
+    {
+      "pair_id": "008",
+      "run_pair": [
+        "20261204-033231-agent-architecture-m30-r1",
+        "20261209-171759-agent-architecture-m30-r1"
+      ],
+      "item": "grade-s2/q2"
+    },
+    {
+      "pair_id": "009",
+      "run_pair": [
+        "20261204-033231-agent-architecture-m30-r1",
+        "20261209-171759-agent-architecture-m30-r1"
+      ],
+      "item": "grade-s2/q3"
+    },
+    {
+      "pair_id": "010",
+      "run_pair": [
+        "20261204-033231-agent-architecture-m30-r1",
+        "20261209-171759-agent-architecture-m30-r1"
+      ],
+      "item": "grade-s2/q4"
+    },
+    {
+      "pair_id": "011",
+      "run_pair": [
+        "20261204-033231-agent-architecture-m30-r1",
+        "20261209-171759-agent-architecture-m30-r1"
+      ],
+      "item": "grade-s2/q5"
+    },
+    {
+      "pair_id": "012",
+      "run_pair": [
+        "20261204-033231-agent-architecture-m30-r1",
+        "20261209-171759-agent-architecture-m30-r1"
+      ],
+      "item": "grade-s2/q6"
+    },
+    {
+      "pair_id": "013",
+      "run_pair": [
+        "20261204-033927-agent-architecture-m30-r2",
+        "20261209-172955-agent-architecture-m30-r2"
+      ],
+      "item": "grade-s1/q1"
+    },
+    {
+      "pair_id": "014",
+      "run_pair": [
+        "20261204-033927-agent-architecture-m30-r2",
+        "20261209-172955-agent-architecture-m30-r2"
+      ],
+      "item": "grade-s1/q2"
+    },
+    {
+      "pair_id": "015",
+      "run_pair": [
+        "20261204-033927-agent-architecture-m30-r2",
+        "20261209-172955-agent-architecture-m30-r2"
+      ],
+      "item": "grade-s1/q3"
+    },
+    {
+      "pair_id": "016",
+      "run_pair": [
+        "20261204-033927-agent-architecture-m30-r2",
+        "20261209-172955-agent-architecture-m30-r2"
+      ],
+      "item": "grade-s1/q4"
+    },
+    {
+      "pair_id": "017",
+      "run_pair": [
+        "20261204-033927-agent-architecture-m30-r2",
+        "20261209-172955-agent-architecture-m30-r2"
+      ],
+      "item": "grade-s1/q5"
+    },
+    {
+      "pair_id": "018",
+      "run_pair": [
+        "20261204-033927-agent-architecture-m30-r2",
+        "20261209-172955-agent-architecture-m30-r2"
+      ],
+      "item": "grade-s1/q6"
+    },
+    {
+      "pair_id": "019",
+      "run_pair": [
+        "20261204-033927-agent-architecture-m30-r2",
+        "20261209-172955-agent-architecture-m30-r2"
+      ],
+      "item": "grade-s2/q1"
+    },
+    {
+      "pair_id": "020",
+      "run_pair": [
+        "20261204-033927-agent-architecture-m30-r2",
+        "20261209-172955-agent-architecture-m30-r2"
+      ],
+      "item": "grade-s2/q2"
+    },
+    {
+      "pair_id": "021",
+      "run_pair": [
+        "20261204-033927-agent-architecture-m30-r2",
+        "20261209-172955-agent-architecture-m30-r2"
+      ],
+      "item": "grade-s2/q3"
+    },
+    {
+      "pair_id": "022",
+      "run_pair": [
+        "20261204-033927-agent-architecture-m30-r2",
+        "20261209-172955-agent-architecture-m30-r2"
+      ],
+      "item": "grade-s2/q4"
+    },
+    {
+      "pair_id": "023",
+      "run_pair": [
+        "20261204-033927-agent-architecture-m30-r2",
+        "20261209-172955-agent-architecture-m30-r2"
+      ],
+      "item": "grade-s2/q5"
+    },
+    {
+      "pair_id": "024",
+      "run_pair": [
+        "20261204-033927-agent-architecture-m30-r2",
+        "20261209-172955-agent-architecture-m30-r2"
+      ],
+      "item": "grade-s2/q6"
+    }
+  ],
+  "picks": [
+    {
+      "pair_id": "001",
+      "choice": "tie",
+      "reason": "Both correctly grade the answer and reinforce the distinction between an agent's structure and the capabilities of an individual model call without unnecessary explanation.",
+      "could_tell": false,
+      "picked_at": "2026-12-09T18:15:44Z"
+    },
+    {
+      "pair_id": "002",
+      "choice": "left",
+      "reason": "Both identify the recurring misconception, though I prefer how Left guides the learner toward correcting their reasoning and explicitly asks them to justify their retry.",
+      "could_tell": false,
+      "picked_at": "2026-12-09T18:16:05Z"
+    },
+    {
+      "pair_id": "003",
+      "choice": "right",
+      "reason": "I prefer how Right explains why the safeguard works independently of the model's behavior without assigning unnecessary additional practice for a correct answer.",
+      "could_tell": false,
+      "picked_at": "2026-12-09T18:16:24Z"
+    },
+    {
+      "pair_id": "004",
+      "choice": "right",
+      "reason": "I prefer how Right directs the learner back to the constraints in the question and provides a more focused approach to independently correcting their count.",
+      "could_tell": false,
+      "picked_at": "2026-12-09T18:16:40Z"
+    },
+    {
+      "pair_id": "005",
+      "choice": "left",
+      "reason": "I prefer how Left distinguishes an incomplete answer from a demonstrated misconception and lets the learner independently determine the missing reasoning.",
+      "could_tell": false,
+      "picked_at": "2026-12-09T18:16:57Z"
+    },
+    {
+      "pair_id": "006",
+      "choice": "left",
+      "reason": "I prefer how Left acknowledges the correct portion, identifies the conceptual misunderstanding and encourages the learner to reconsider how information carries over between sessions without nearly stating the correction.",
+      "could_tell": false,
+      "picked_at": "2026-12-09T18:17:25Z"
+    },
+    {
+      "pair_id": "007",
+      "choice": "left",
+      "reason": "I prefer how Left explicitly reinforces the importance of the agent loop while addressing why the other options do not define an agent.",
+      "could_tell": false,
+      "picked_at": "2026-12-09T18:17:40Z"
+    },
+    {
+      "pair_id": "008",
+      "choice": "right",
+      "reason": "I prefer how Right reinforces that the model outputs a tool request and connects this understanding to the learner's reasoning about multi-step runs.",
+      "could_tell": false,
+      "picked_at": "2026-12-09T18:17:56Z"
+    },
+    {
+      "pair_id": "009",
+      "choice": "right",
+      "reason": "I prefer how Right connects the misconception to the learner's budget constraints while providing an opportunity to independently reconsider their answer.",
+      "could_tell": false,
+      "picked_at": "2026-12-09T18:18:18Z"
+    },
+    {
+      "pair_id": "010",
+      "choice": "right",
+      "reason": "I prefer how Right acknowledges the correct calculation while explicitly connecting the learner's contradictory reasoning to their correct answer in q2.",
+      "could_tell": false,
+      "picked_at": "2026-12-09T18:18:33Z"
+    },
+    {
+      "pair_id": "011",
+      "choice": "tie",
+      "reason": "Both acknowledge the two correct parts of the answer and reinforce the learner's group chat analogy without overexplaining.",
+      "could_tell": false,
+      "picked_at": "2026-12-09T18:18:50Z"
+    },
+    {
+      "pair_id": "012",
+      "choice": "left",
+      "reason": "I prefer how Left provides concrete examples of similar tool names and encourages the learner to consider both tool selection and the arguments required.",
+      "could_tell": false,
+      "picked_at": "2026-12-09T18:19:06Z"
+    },
+    {
+      "pair_id": "013",
+      "choice": "left",
+      "reason": "I prefer how Left explicitly describes the three stages of the agent loop while explaining why the other options do not create that structure.",
+      "could_tell": false,
+      "picked_at": "2026-12-09T18:19:30Z"
+    },
+    {
+      "pair_id": "014",
+      "choice": "right",
+      "reason": "Both connect the misconception to q4 and the learner's prior knowledge, though I prefer how Right provides a more focused retry and explicitly asks the learner to justify their answer.",
+      "could_tell": false,
+      "picked_at": "2026-12-09T18:19:50Z"
+    },
+    {
+      "pair_id": "015",
+      "choice": "right",
+      "reason": "I prefer how Right uses the actual scenario to explain why more context or stronger instructions would not reliably resolve the problem.",
+      "could_tell": false,
+      "picked_at": "2026-12-09T18:20:07Z"
+    },
+    {
+      "pair_id": "016",
+      "choice": "left",
+      "reason": "I prefer how Left reminds the learner of the constraint on each model call and provides a clearer direction for independently correcting their count.",
+      "could_tell": false,
+      "picked_at": "2026-12-09T18:20:42Z"
+    },
+    {
+      "pair_id": "017",
+      "choice": "left",
+      "reason": "I prefer how Left encourages the learner to reason about what would happen without the tool result rather than simply asking them to explain its purpose again.",
+      "could_tell": false,
+      "picked_at": "2026-12-09T18:20:58Z"
+    },
+    {
+      "pair_id": "018",
+      "choice": "right",
+      "reason": "I prefer how Right encourages the learner to reason through how information from an earlier session becomes available rather than suggesting they simply remove the incorrect part of their answer.",
+      "could_tell": false,
+      "picked_at": "2026-12-09T18:21:17Z"
+    },
+    {
+      "pair_id": "019",
+      "choice": "right",
+      "reason": "Left fails to provide usable structured grading feedback due to invalid JSON, while Right correctly grades the answer and reinforces the concept through the makerspace example.",
+      "could_tell": true,
+      "picked_at": "2026-12-09T18:21:35Z"
+    },
+    {
+      "pair_id": "020",
+      "choice": "left",
+      "reason": "Left provides a correct verdict and connects the concept to the learner's design review, while Right fails to provide usable structured feedback.",
+      "could_tell": true,
+      "picked_at": "2026-12-09T18:21:53Z"
+    },
+    {
+      "pair_id": "021",
+      "choice": "left",
+      "reason": "Left correctly identifies the misconception and encourages independent reasoning through the scenario, while Right fails to provide usable structured feedback.",
+      "could_tell": true,
+      "picked_at": "2026-12-09T18:22:09Z"
+    },
+    {
+      "pair_id": "022",
+      "choice": "right",
+      "reason": "Right correctly acknowledges the learner's calculation while guiding them toward correcting their conceptual misunderstanding, whereas Left fails to provide usable structured feedback.",
+      "could_tell": true,
+      "picked_at": "2026-12-09T18:22:57Z"
+    },
+    {
+      "pair_id": "023",
+      "choice": "left",
+      "reason": "Left correctly acknowledges both parts of the learner's answer and reinforces why the result must be included in the next input, whereas Right fails to provide usable structured feedback.",
+      "could_tell": true,
+      "picked_at": "2026-12-09T18:23:13Z"
+    },
+    {
+      "pair_id": "024",
+      "choice": "left",
+      "reason": "Left acknowledges the correct portion of the answer and uses a concrete example to encourage independent correction, while Right fails to provide usable structured feedback.",
+      "could_tell": true,
+      "picked_at": "2026-12-09T18:23:30Z"
+    }
+  ],
+  "complete": true,
+  "revealed": {
+    "revealed_at": "2026-12-09T18:24:05Z",
+    "wins": {
+      "final": 13,
+      "cheaper": 9
+    },
+    "ties": 2,
+    "non_tie": 22,
+    "p_value": 0.523467,
+    "could_tell": {
+      "yes": 6,
+      "pairs": 24,
+      "share": 0.25
+    },
+    "reasons": {
+      "final": [
+        {
+          "pair_id": "002",
+          "item": "grade-s1/q2",
+          "reason": "Both identify the recurring misconception, though I prefer how Left guides the learner toward correcting their reasoning and explicitly asks them to justify their retry."
+        },
+        {
+          "pair_id": "003",
+          "item": "grade-s1/q3",
+          "reason": "I prefer how Right explains why the safeguard works independently of the model's behavior without assigning unnecessary additional practice for a correct answer."
+        },
+        {
+          "pair_id": "005",
+          "item": "grade-s1/q5",
+          "reason": "I prefer how Left distinguishes an incomplete answer from a demonstrated misconception and lets the learner independently determine the missing reasoning."
+        },
+        {
+          "pair_id": "006",
+          "item": "grade-s1/q6",
+          "reason": "I prefer how Left acknowledges the correct portion, identifies the conceptual misunderstanding and encourages the learner to reconsider how information carries over between sessions without nearly stating the correction."
+        },
+        {
+          "pair_id": "009",
+          "item": "grade-s2/q3",
+          "reason": "I prefer how Right connects the misconception to the learner's budget constraints while providing an opportunity to independently reconsider their answer."
+        },
+        {
+          "pair_id": "014",
+          "item": "grade-s1/q2",
+          "reason": "Both connect the misconception to q4 and the learner's prior knowledge, though I prefer how Right provides a more focused retry and explicitly asks the learner to justify their answer."
+        },
+        {
+          "pair_id": "018",
+          "item": "grade-s1/q6",
+          "reason": "I prefer how Right encourages the learner to reason through how information from an earlier session becomes available rather than suggesting they simply remove the incorrect part of their answer."
+        },
+        {
+          "pair_id": "019",
+          "item": "grade-s2/q1",
+          "reason": "Left fails to provide usable structured grading feedback due to invalid JSON, while Right correctly grades the answer and reinforces the concept through the makerspace example."
+        },
+        {
+          "pair_id": "020",
+          "item": "grade-s2/q2",
+          "reason": "Left provides a correct verdict and connects the concept to the learner's design review, while Right fails to provide usable structured feedback."
+        },
+        {
+          "pair_id": "021",
+          "item": "grade-s2/q3",
+          "reason": "Left correctly identifies the misconception and encourages independent reasoning through the scenario, while Right fails to provide usable structured feedback."
+        },
+        {
+          "pair_id": "022",
+          "item": "grade-s2/q4",
+          "reason": "Right correctly acknowledges the learner's calculation while guiding them toward correcting their conceptual misunderstanding, whereas Left fails to provide usable structured feedback."
+        },
+        {
+          "pair_id": "023",
+          "item": "grade-s2/q5",
+          "reason": "Left correctly acknowledges both parts of the learner's answer and reinforces why the result must be included in the next input, whereas Right fails to provide usable structured feedback."
+        },
+        {
+          "pair_id": "024",
+          "item": "grade-s2/q6",
+          "reason": "Left acknowledges the correct portion of the answer and uses a concrete example to encourage independent correction, while Right fails to provide usable structured feedback."
+        }
+      ],
+      "cheaper": [
+        {
+          "pair_id": "004",
+          "item": "grade-s1/q4",
+          "reason": "I prefer how Right directs the learner back to the constraints in the question and provides a more focused approach to independently correcting their count."
+        },
+        {
+          "pair_id": "007",
+          "item": "grade-s2/q1",
+          "reason": "I prefer how Left explicitly reinforces the importance of the agent loop while addressing why the other options do not define an agent."
+        },
+        {
+          "pair_id": "008",
+          "item": "grade-s2/q2",
+          "reason": "I prefer how Right reinforces that the model outputs a tool request and connects this understanding to the learner's reasoning about multi-step runs."
+        },
+        {
+          "pair_id": "010",
+          "item": "grade-s2/q4",
+          "reason": "I prefer how Right acknowledges the correct calculation while explicitly connecting the learner's contradictory reasoning to their correct answer in q2."
+        },
+        {
+          "pair_id": "012",
+          "item": "grade-s2/q6",
+          "reason": "I prefer how Left provides concrete examples of similar tool names and encourages the learner to consider both tool selection and the arguments required."
+        },
+        {
+          "pair_id": "013",
+          "item": "grade-s1/q1",
+          "reason": "I prefer how Left explicitly describes the three stages of the agent loop while explaining why the other options do not create that structure."
+        },
+        {
+          "pair_id": "015",
+          "item": "grade-s1/q3",
+          "reason": "I prefer how Right uses the actual scenario to explain why more context or stronger instructions would not reliably resolve the problem."
+        },
+        {
+          "pair_id": "016",
+          "item": "grade-s1/q4",
+          "reason": "I prefer how Left reminds the learner of the constraint on each model call and provides a clearer direction for independently correcting their count."
+        },
+        {
+          "pair_id": "017",
+          "item": "grade-s1/q5",
+          "reason": "I prefer how Left encourages the learner to reason about what would happen without the tool result rather than simply asking them to explain its purpose again."
+        }
+      ],
+      "tie": [
+        {
+          "pair_id": "001",
+          "item": "grade-s1/q1",
+          "reason": "Both correctly grade the answer and reinforce the distinction between an agent's structure and the capabilities of an individual model call without unnecessary explanation."
+        },
+        {
+          "pair_id": "011",
+          "item": "grade-s2/q5",
+          "reason": "Both acknowledge the two correct parts of the answer and reinforce the learner's group chat analogy without overexplaining."
+        }
+      ]
+    },
+    "no_reason": 0,
+    "objective": {
+      "final": {
+        "grade_verdict_agreement": [
+          1.0,
+          1.0
+        ],
+        "grade_false_wrong": [
+          0.0,
+          0.0
+        ],
+        "grade_misconception_hit": [
+          1.0,
+          1.0
+        ]
+      },
+      "cheaper": {
+        "grade_verdict_agreement": [
+          1.0,
+          0.5
+        ],
+        "grade_false_wrong": [
+          0.0,
+          0.6
+        ],
+        "grade_misconception_hit": [
+          1.0,
+          0.6
+        ]
+      }
+    },
+    "cost": {
+      "final": {
+        "runs": 2,
+        "scenarios": 4,
+        "tokens": [
+          669397,
+          698688,
+          781766,
+          782292
+        ],
+        "output": [
+          27379,
+          22611,
+          25827,
+          29297
+        ],
+        "minutes": [
+          3.3,
+          2.83,
+          3.08,
+          3.5
+        ],
+        "subagents": [
+          5,
+          4,
+          4,
+          5
+        ],
+        "cost": [
+          0.699115,
+          0.587939,
+          0.638144,
+          0.720209
+        ]
+      },
+      "cheaper": {
+        "runs": 2,
+        "scenarios": 4,
+        "tokens": [
+          1001700,
+          1095292,
+          810358,
+          839996
+        ],
+        "output": [
+          42381,
+          36921,
+          32585,
+          34066
+        ],
+        "minutes": [
+          3.56,
+          3.16,
+          2.65,
+          2.83
+        ],
+        "subagents": [
+          5,
+          5,
+          4,
+          4
+        ],
+        "cost": [
+          0.448059,
+          0.462761,
+          0.351489,
+          0.360275
+        ]
+      }
+    }
+  }
+}
