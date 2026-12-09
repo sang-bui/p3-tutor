@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s2",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right. What separates an agent from one model call is the structure around the model, not how long the prompt is or how big the model is. Each pass through the cycle gives the model new information to act on."
+    },
+    {
+      "id": "q2",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right. At that point the model has only produced text: a structured request with the tool's name and arguments. Everything that touches the booking system happens outside the model. Keep that split in mind, because q4 depends on it."
+    },
+    {
+      "id": "q3",
+      "verdict": "wrong",
+      "misconception": "M6",
+      "feedback": "You chose to leave the agent alone. That is a misunderstanding of the concept, not a slip. Look at what the agent sees on each of its 40 steps and ask whether step 41 would give it anything new to work with. Then, in your retry, name what would end this loop at step 41 and say why. Retry this item."
+    },
+    {
+      "id": "q4",
+      "verdict": "partial",
+      "misconception": "M4",
+      "feedback": "Your number is right, and you counted the final-answer call. The reason you give is wrong: you say the model runs check_calendar, search_manuals and check_training_record itself. That is a concept error, and it contradicts what you answered on q2. Ask yourself what the model outputs when it picks a tool, and who then does the running. Then re-explain why the count comes out as it does. Retry this item with a corrected reason."
+    },
+    {
+      "id": "q5",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right. You gave both parts: the result goes back in as part of the next input, and the model uses it to decide its next step. The group-chat comparison fits, since the model only knows what is in front of it on its turn."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "You gave one piece of how the model chooses, and it is not wrong, but it is incomplete. This is a gap in the idea, not a wording slip. Suppose two tools had similar names, or a name that misleads. What else would the model need to be given to choose well? Think about what the program hands the model about each tool. Retry this item in one or two sentences."
+    }
+  ],
+  "summary": "You have the loop structure right: q1, q2 and q5 are correct, and your count on q4 is right. Three patterns to work on. First, on q4 you say the model runs the tools itself, even though your q2 answer treats the model as only producing a request. Second, on q3 you treat an agent that keeps trying as one that will get there without anything stopping it. On q6 you rely on a tool's name alone to explain how the model picks it. Retry q3, q4 and q6 first, giving a reason on each. Then try the practice below and send both back.\n\nPractice 1: A makerspace assistant has a tool send_reminder(student_id, text). A teammate implements it as a Python function that sends an email and then returns the string "done". A student asks to be reminded about Friday's safety training, and the model decides a reminder should be sent. Later the teammate rewrites the Python function so that it writes to a log file instead of sending an email, and it also returns the string "done". What, if anything, would differ in what the model writes on its next turn after the call, and why? Answer in a sentence or two with your reason."
+}

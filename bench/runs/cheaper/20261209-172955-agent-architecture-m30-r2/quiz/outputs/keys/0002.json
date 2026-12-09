@@ -1,0 +1,45 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "c",
+      "rationale": "The if/else in the code decides which step runs next; the model's label is only data the code branches on, and each model call just produces text for a step the programmer set up. That is a workflow. Picking a or b shows the belief that using a model to make a decision, or using several calls or a tool, makes a system an agent, when the question is who chooses the next step. Option d uses a wrong test: a workflow can call the model many times."
+    },
+    {
+      "id": "q2",
+      "answer": "A fixed workflow, because the steps and their order are known in advance (look up, then book or list slots), so code can run them directly, cheaper and more predictably than letting a model decide each step.",
+      "accepted": [
+        "workflow, because the steps are always the same and known ahead of time",
+        "workflow; the path is predictable so no model decision is needed, which saves cost and is more reliable",
+        "a fixed workflow since the sequence never varies, code can control it"
+      ],
+      "rationale": "Full credit needs the decision (workflow) and the reason: the path is known and predictable in advance, so code can own the control flow, with lower cost, fewer model calls and more reliability as supporting points. Partial credit for workflow with no reason or a vague one (for example 'it is simpler' with nothing about fixed steps). Choosing agent is wrong: it pays for model-chosen steps that are never needed here."
+    },
+    {
+      "id": "q3",
+      "answer": 7500,
+      "tolerance": 1,
+      "rationale": "Design A makes four calls, each re-reading the growing context: 2000 + 2500 + 3000 + 3500 = 11,000 input tokens. Design B makes one call with 2000 + 3 x 500 = 3,500 tokens. The difference is 7,500. Answers like 7,000 or 9,000 come from skipping that earlier results are re-read on every later call, or from miscounting the calls. 11,000 alone is not the difference."
+    },
+    {
+      "id": "q4",
+      "answer": "b",
+      "rationale": "An agent pays off when the steps cannot be listed in advance because each result decides what to do next, as in diagnosing a warping print. The other three have a known fixed path (a fixed answer, a timed trigger, a field mapping) that code can run at lower cost, so making them agents wastes budget."
+    },
+    {
+      "id": "q5",
+      "answer": "The classifier must pick one label, so only one branch runs and half the request is dropped or answered wrongly; the paths were fixed by the programmer in advance, so a request that needs a combination nobody coded for cannot be handled without changing the code.",
+      "accepted": [
+        "it follows only one branch, so it answers the question or books but not both, because the code decided the possible paths ahead of time",
+        "only one of the two paths is taken so part of the request is missed; a workflow can only do what its designer planned"
+      ],
+      "rationale": "Full credit needs what breaks (only one branch runs, so the request is half-handled) and the reason (the code, not the model, owns the path, and it was fixed in advance). Partial credit for the first part only, or for a vague 'the model gets confused' with no mention of the fixed paths. Suggesting a new combined branch or letting the model choose steps as the fix is fine as an extra."
+    },
+    {
+      "id": "q6",
+      "answer": "d",
+      "rationale": "Only code can guarantee an order: in a workflow the booking step cannot run before the check because the program never reaches it. A prompt instruction, a stronger model and a step limit all leave the model in control of the order, so they make a skip less likely or shorter but never impossible."
+    }
+  ]
+}

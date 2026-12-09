@@ -1,0 +1,44 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "b",
+      "rationale": "In a workflow the code owns the control flow: the next step is written into the program, and the model only produces text or values inside a step. Since step 3 calls book_slot unconditionally, it runs even for a taken slot. Options a, c and d all assume the model (or the presence of a model) decides what happens next, which is the confusion between workflow and agent."
+    },
+    {
+      "id": "q2",
+      "answer": "No. The order of the calls is fixed in code, so the code owns the control flow and it is a workflow; it would be an agent only if the model chose the next action and when to stop.",
+      "accepted": [
+        "No, it is a workflow, because the code fixes the sequence and the model does not decide what happens next",
+        "Disagree: the number of model calls does not matter; who decides the next step does, and here the code does, so it is a workflow (a prompt chain)"
+      ],
+      "rationale": "Full credit needs the decision (disagree, it is a workflow) and the reason that the code, not the model, decides the steps and their order; counting model calls does not make an agent. Right decision with no reason or with a reason based on call count or tool use earns partial credit. Agreeing that it is an agent earns none."
+    },
+    {
+      "id": "q3",
+      "answer": "d",
+      "rationale": "The summary has the same steps every time, fully known in advance, so code can own the flow: it is cheaper, predictable and easy to test. Options a, b and c are all cases where which tools are needed, and in what order, depends on what is found along the way, which is what an agent is for."
+    },
+    {
+      "id": "q4",
+      "answer": 0.4,
+      "tolerance": 0.01,
+      "rationale": "Design A: 0.7 x 4 + 0.3 x 6 = 2.8 + 1.8 = 4.6 calls = 4.6 cents. Design B: 1 classifying call + 0.7 x 2 + 0.3 x 6 = 1 + 1.4 + 1.8 = 4.2 cents. Savings = 0.4 cents. Answering 1.4 forgets the classifying call that B makes on every request; the workflow still pays off, but only by a little."
+    },
+    {
+      "id": "q5",
+      "answer": "No. Which machines, manuals and calendar checks are needed, and in what order, depend on what each lookup returns, so the steps cannot be written in advance; this needs an agent where the model chooses the next tool call.",
+      "accepted": [
+        "No, one search then an answer cannot cover it; it needs several lookups (laser cutter, printer, training, calendar) whose order depends on the results, so the model must choose the steps",
+        "It would not work well, because the path varies with the request and the results, which is the case for an agent rather than a fixed workflow"
+      ],
+      "rationale": "Full credit needs the decision (a single fixed search-then-answer workflow is a poor fit) and the reason that the needed steps and their order are unknown in advance and depend on intermediate results. Saying it will not work because one search is too few, with no mention that the steps vary or depend on results, earns partial credit. Saying it would work earns none."
+    },
+    {
+      "id": "q6",
+      "answer": "c",
+      "rationale": "The code defines the branches, the fixed sequences and where each message goes, so for booking and manual questions the code owns the flow; picking a label is just one step the code uses. Only inside the \"other\" branch does the model choose its own actions. So it is a routing workflow with an agent in one branch. Option a mistakes a model's output used by the code for model control; b ignores the agent branch; d judges by the number of tools instead of who decides the next step."
+    }
+  ]
+}

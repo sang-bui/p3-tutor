@@ -1,0 +1,121 @@
+{
+  "duration_api_ms": 10655,
+  "stop_reason": "end_turn",
+  "session_id": "f370fe9a-f32d-4c2e-9b5f-21f22044e1a0",
+  "total_cost_usd": 0.0793623,
+  "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 15500,
+    "cache_read_input_tokens": 58603,
+    "output_tokens": 1149,
+    "output_tokens_details": {
+      "thinking_tokens": 405
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 15500,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 696,
+        "cache_read_input_tokens": 26027,
+        "cache_creation_input_tokens": 520,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 520
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 6,
+      "outputTokens": 1149,
+      "cacheReadInputTokens": 58603,
+      "cacheCreationInputTokens": 15500,
+      "webSearchRequests": 0,
+      "costUSD": 0.0793623,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 405,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 15500,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 6,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Think of the model as a consultant working by text message from a locked room. They're smart, but they can't see, touch or look up anything. Their helper is your program, standing in a hardware store.\n\nBefore you start, you hand the consultant a menu of what the helper can do: \"check a price\", \"look up stock\", \"read a product label\". Each item has a short description.\n\nYou then ask the consultant a question. If they can answer from what they already know, they just reply. If they need something from the store, they text back a request in a fixed format: \"Do 'check a price' on 10mm bolts.\" That text is all they can do. They never go to the shelf themselves.\n\nThe helper reads the request, walks to the shelf, does it, and texts the result back. The consultant reads it and either asks for another errand or gives you the final answer. Looping that exchange is the agent loop you already traced.\n\nThree things follow from this:\n\n- The consultant only picks from the menu, and the descriptions are the only guide they have.\n- The helper is the one who acts, so the program is in control.\n- The consultant only knows what's in the text thread, so each reply is built from the messages so far.\n\nWhere does the analogy match what you already know, and where does it feel fuzzy? Pick the one part of it that still doesn't click and tell me in your own words what you think happens there.",
+  "ttft_ms": 933,
+  "type": "result",
+  "duration_ms": 10853,
+  "uuid": "efc32c0c-23c7-429a-b1f7-99d3d39a93e7",
+  "ttft_stream_ms": 612,
+  "time_to_request_ms": 161,
+  "first_content_frame_ms": 612,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 6,
+      "outputTokens": 1149,
+      "cacheReadInputTokens": 58603,
+      "cacheCreationInputTokens": 15500,
+      "webSearchRequests": 0,
+      "costUSD": 0.0793623,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 405,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 15500,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-26T09:36:48.883Z",
+  "written_at": "2026-12-09T17:29:47.098Z"
+}

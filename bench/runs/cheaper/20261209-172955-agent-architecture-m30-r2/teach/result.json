@@ -1,0 +1,128 @@
+{
+  "duration_api_ms": 234151,
+  "stop_reason": "end_turn",
+  "session_id": "5fc9fb19-8bdd-402c-b182-b4a97d953f5c",
+  "total_cost_usd": 0.72464982,
+  "usage": {
+    "input_tokens": 14,
+    "cache_creation_input_tokens": 20412,
+    "cache_read_input_tokens": 423012,
+    "output_tokens": 14343,
+    "output_tokens_details": {
+      "thinking_tokens": 836
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 20412,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 578,
+        "cache_read_input_tokens": 80242,
+        "cache_creation_input_tokens": 431,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 431
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 42,
+      "outputTokens": 25848,
+      "cacheReadInputTokens": 865003,
+      "cacheCreationInputTokens": 92580,
+      "webSearchRequests": 0,
+      "costUSD": 0.6809533000000001,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 3357,
+      "cacheCreationEphemeral5mInputTokens": 22954,
+      "cacheCreationEphemeral1hInputTokens": 69626,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 39768,
+      "outputTokens": 11180,
+      "cacheReadInputTokens": 24422,
+      "cacheCreationInputTokens": 31084,
+      "webSearchRequests": 3,
+      "costUSD": 0.04369652,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 3887,
+      "cacheCreationEphemeral5mInputTokens": 31084,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "origin": {
+    "kind": "task-notification",
+    "producer": "session-task",
+    "runId": "0mxgem59t-1e901aed"
+  },
+  "subagent_stats": {
+    "spawned": 5,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 5
+    },
+    "started_in_background": 1,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 5,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "web-fetch": 4,
+      "lesson-planner": 1
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 15,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I've written the lesson and updated the notes; I'm about to give you the summary.\n\n**Lesson:** `lessons/0001-context-and-memory-in-an-agent.html` (objective O3, 30 minutes).\n\n**What it covers:**\n- Tokens and the context window. The model keeps nothing between calls, so each call re-sends the whole history and cost grows with every step.\n- The standard fixes for a context that gets too big: clearing stale tool results, compaction, and returning less from tools.\n- Notes as memory between sessions: short, dated, and backed by the real source of truth.\n- Retrieval from a long manual: chunks, embeddings, and why retrieval costs tokens and can pick the wrong chunk.\n\nPractice is a warm-up recall, a cost check, a worked router example, a faded 3D-printer booking task and a final laser-cutter challenge. It is built around your makerspace assistant.\n\n**Length:** 2,666 visible words by the counter, against a floor of 2,700 for 30 minutes, so it is about 34 words short. I used both allowed fixes and added no padding. The reading time is about 18 minutes, with the rest set aside for the exercises.\n\n**Sources:**\n- I read in full the Anthropic context-engineering article, the Anthropic context-management post, the Cloudflare Context page and the AWS chunking article. All four are in `RESOURCES.md`.\n- I could not open the pages directly, so a helper agent read them and I checked the lesson's claims against its reports.\n- The \"three tokens cover about two words\" rule of thumb is not from a source I opened.\n- The statement that total cost grows roughly with the square of the number of steps comes from my own arithmetic, not a source.\n\nYou can ask me anything about the lesson in the chat.",
+  "ttft_ms": 1189,
+  "type": "result",
+  "duration_ms": 91457,
+  "uuid": "a96add0b-0fc9-4192-b3c3-06cf378eebe9",
+  "ttft_stream_ms": 770,
+  "time_to_request_ms": 10,
+  "first_content_frame_ms": 771,
+  "queued_turn_count": 0,
+  "result_index": 1,
+  "model_usage_since_last_result": {},
+  "credential_expires_at": "2026-12-26T09:36:48.883Z",
+  "written_at": "2026-12-09T17:33:08.811Z"
+}

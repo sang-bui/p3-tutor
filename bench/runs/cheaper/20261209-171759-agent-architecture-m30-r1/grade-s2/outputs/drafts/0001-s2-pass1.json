@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s2",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right. What makes it an agent is the structure of the system, the loop, and not how long the prompt is, how big the model is or whether it remembers. Prompt length and model size change what one call can do, not whether there is a loop."
+    },
+    {
+      "id": "q2",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right. You picked the option where the model's own output is a request that names the tool and gives its arguments. Hold onto that: it matters for how you describe who does what in a multi-step run."
+    },
+    {
+      "id": "q3",
+      "verdict": "wrong",
+      "misconception": "M6",
+      "feedback": "You picked the option that lets the agent keep going, on the belief that more time will get it there. That is a conceptual mistake, not a slip. Look at what the agent sees at step 41 compared with step 5: has anything about its situation changed? Ask what, in the agent program itself, would end a loop that cannot make progress. Try this item again with that question in mind."
+    },
+    {
+      "id": "q4",
+      "verdict": "partial",
+      "misconception": "M4",
+      "feedback": "Your count is right and your counting rule (one tool request or the final answer per call) is sound. The explanation is the problem: you say the model runs check_calendar, search_manuals and check_training_record itself. That is a concept error, not a wording slip, and it conflicts with how you answered q2. Think about what the model actually produces when it wants a tool, and what has to happen next before the result exists. Retry the item with an explanation that is consistent with q2."
+    },
+    {
+      "id": "q5",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right, and you gave both halves: the result goes back in as the model's next input, and it is there so the model can decide what to do next. The group-chat comparison fits: the model only ever responds to what is in front of it."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "Part of this is right: the tool's name does carry a signal, and the model does choose from what it has been shown. But the name alone is thin. Imagine two tools called check_calendar and check_schedule, or a name that is vague or misleading. What else would the model need to be shown to choose well, and to fill in the arguments? Retry it with that in mind."
+    }
+  ],
+  "summary": "You have the loop itself (q1), what the model outputs when it wants a tool (q2), and what happens to a tool result (q5). Two patterns to work on. First, in q4 you treat the model as the one that runs the tools, even though q2 shows you know it only makes a request; the two ideas are not yet joined up. Second, in q3 you treat a stuck agent as one that will get there if given more time, so you have not yet asked what ends the loop. In q6 you rely on a tool's name alone to explain how the model picks it. Retry q3, q4 and q6 first. Then try Practice 1 and send both back.\n\nPractice 1 (targets: the model running the tools itself). Your makerspace assistant has a tool cancel_booking(booking_id). Running it requires a staff password that is stored in the Python program on your team's server. A teammate suggests also pasting that password into the model's instructions, so the model has what it needs when it uses the tool. Do you agree with the teammate? Answer in a sentence or two and give your reason."
+}

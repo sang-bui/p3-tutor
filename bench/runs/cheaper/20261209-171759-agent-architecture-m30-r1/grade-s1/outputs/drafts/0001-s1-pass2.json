@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s1",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct. The insight to keep: a better prompt or a bigger model only changes what one call can do. The loop of choosing, running and feeding back is the structure that makes it an agent."
+    },
+    {
+      "id": "q2",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "This is a concept mistake, not a slip. You picked the option where the model reads the calendar itself by opening the booking system. Think about what a model can actually produce (text) and what the program around it does. Then ask what the model's output must be at the moment it decides to use a tool. You make the same assumption in q4: the model does the tool's work itself. Retry this one."
+    },
+    {
+      "id": "q3",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct. A stopping step is the right kind of fix for a loop that never ends. In a sentence or two, say why each of the other options would not stop the loop."
+    },
+    {
+      "id": "q4",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "The count is off because of a concept mistake, not arithmetic. You wrote that the model runs the 3 tools itself inside one call, which is the same belief as in q2. Go back to the stem: what does each call end with, and who carries out a requested tool? Then count how many separate times the model has to be called. Retry this one."
+    },
+    {
+      "id": "q5",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "You have the 'what': the result goes back to the model. The question also asked why, and you gave no reason. Try again and say what the model does with that result and what the program does next. Add that in a sentence."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": "M3",
+      "feedback": "The first part is good: the model is sent descriptions with names and purposes and picks the one that fits. The added claim is wrong. You said it remembers on its own which tool it picked in earlier sessions. Ask yourself what the model has in front of it at the start of a new session, and whether anything carries over unless the program puts it there. Retry with just the part you can back up."
+    }
+  ],
+  "summary": "You have the overall shape of an agent, your choice for the endless loop was a stopping step, which is the right kind of fix, and you know the model chooses tools from descriptions it is given. Two patterns to fix. First, you treat the model as doing the tool's work itself (q2 and q4), so you picked the wrong option in one and miscounted in the other. Second, you treat the model as remembering earlier sessions on its own (q6). Also, in q5 you gave the what but not the why. Retry q2, q4, q5 and q6 first. Practice 1 (targets: the model carries out tools itself): A photo-sorting program gives a model a tool resize_image(file, width). Its log reads: (1) the user's message is sent to the model; (2) the model returns the text {"tool": "resize_image", "file": "a.png", "width": 200}; (3) a.png is now 200 pixels wide; (4) the model returns the text "Done, resized a.png." Between lines 2 and 3, what carried out the change to a.png? Give your reason in a sentence or two. Try it after the retries and send both back."
+}

@@ -1,0 +1,62 @@
+{
+  "id": "0002",
+  "objective": "O4",
+  "title": "Workflows, agents and who owns the control flow",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "A teammate writes a booking path for the makerspace assistant in Python. Step 1: one model call extracts the machine, date and time from the student's message. Step 2: the code calls check_calendar. Step 3: the code calls book_slot immediately, whatever check_calendar returned. Step 4: one model call writes the confirmation message. A student asks for the laser cutter at a time that check_calendar reports as already taken. What happens?",
+      "options": [
+        {"id": "a", "text": "The model sees the conflict in step 4 and cancels the booking it was about to make"},
+        {"id": "b", "text": "book_slot is still called, because the code decides the next step and the model only fills in text"},
+        {"id": "c", "text": "The model calls check_calendar again for other times, because it sees the slot is taken"},
+        {"id": "d", "text": "The path stops after step 2, because a system that uses a model reacts to bad results"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "short",
+      "objective": "O4",
+      "stem": "A teammate describes a design: call the model to summarize the relevant manual page, call it again to draft a reply from the summary, and call it a third time to check the reply's tone, always in that order, with the code passing each output to the next call. The teammate says, \"It calls the model three times, so it's an agent.\" Do you agree? Answer in one or two sentences, with your decision and the reason for it."
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Your sponsor's budget is small, so you want to build as much of the makerspace assistant as possible as a fixed workflow and keep an agent only where it is needed. Which task is the best candidate for a fixed workflow?",
+      "options": [
+        {"id": "a", "text": "Helping a student whose print keeps failing, when the cause and the lookups needed are unknown at the start"},
+        {"id": "b", "text": "Answering any message a student types, which may need the manuals, the calendar, the training records or none"},
+        {"id": "c", "text": "Helping a student plan a project that may need several machines, in an order that depends on the design"},
+        {"id": "d", "text": "Sending each machine's coordinator a summary of next week's bookings, built from the same calendar query every time"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "numeric",
+      "objective": "O4",
+      "stem": "Each model call costs 1 cent. Your team compares two designs. Design A sends every request to an agent: routine booking requests (70% of traffic) take 4 model calls on average, and open questions (the other 30%) take 6 on average. Design B first makes one model call on every request to classify it as routine or open. Routine requests then go to a fixed workflow that makes 2 model calls; open requests go to the same agent as in Design A, which makes 6 calls (these counts do not include the classifying call). On average, how many cents per request does Design B save compared with Design A? Give your answer in cents to two decimal places; a negative number means B costs more.",
+      "unit": "cents"
+    },
+    {
+      "id": "q5",
+      "type": "short",
+      "objective": "O4",
+      "stem": "A student asks: \"I want to build a box with a laser-cut lid and a 3D-printed hinge. What do I need to do, and when can I do it?\" Your teammate proposes handling every question with a fixed workflow: search the manuals once, then write the answer. Would that work well for this request? Answer in one or two sentences, with your decision and the reason for it."
+    },
+    {
+      "id": "q6",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "A design has this structure. The code makes one model call that labels the student's message as \"booking\", \"manual question\" or \"other\". For \"booking\" the code runs a fixed sequence of steps. For \"manual question\" the code runs a different fixed sequence. For \"other\" the code hands the message to a model that has all the tools and chooses its own actions until it decides to answer. Who owns the control flow in this design?",
+      "options": [
+        {"id": "a", "text": "The model, because it picks the route for every message when it chooses the label"},
+        {"id": "b", "text": "The code throughout, because the model is never called more than once in a fixed path"},
+        {"id": "c", "text": "The code decides the routes and the fixed paths; the model chooses steps only inside \"other\""},
+        {"id": "d", "text": "The model, because the design gives it more than one tool somewhere in it"}
+      ]
+    }
+  ]
+}

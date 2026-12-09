@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s1",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right. What makes it an agent is the structure: the model chooses an action, it gets run, and the result comes back for the next step. Prompts, memory and model size change what a single call can do, but they never create that cycle."
+    },
+    {
+      "id": "q2",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "This is a concept error, not a wording slip. You have the model reaching into the booking system itself. Think about what a model can actually produce, given that it only takes in text and writes text (your own learning record says this), and ask who has the access and ability to run check_calendar. Then decide what the model writes at the moment it 'decides' to use the tool. This shares its core belief with q4: that the model runs the tools itself."
+    },
+    {
+      "id": "q3",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct. All 40 steps were already in view and the agent still repeated itself, so the missing piece was a stopping condition, not more capacity or more urging. A loop needs a way out that does not depend on the model deciding to quit."
+    },
+    {
+      "id": "q4",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "Your answer is a concept error, not arithmetic: you wrote that the model 'runs the 3 tools itself' inside one call, which is the same belief as in q2. Re-trace the run step by step. Each time the model is called it either requests exactly one tool or writes the final answer, so ask who does the running of each tool between calls, and what the model receives each time it is called again. Then retry with a count."
+    },
+    {
+      "id": "q5",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "You have the what: the result goes back to the model. The question also asks why, and that part is missing. Think about what the model could not do next if it never received the result, and add that reason in a sentence. Retry with both parts."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": "M3",
+      "feedback": "Your first sentence is good: the model is sent a list of tools with names and descriptions and picks the one that fits. The added claim that it remembers on its own which tool it picked in earlier sessions is wrong, and it is a different belief from the one above, that memory between sessions comes automatically. Ask yourself what the model has available on a fresh call besides the text it is given, and whether anything carries over unless the program puts it there. Retry with just the part that explains how it chooses."
+    }
+  ],
+  "summary": "You have the loop itself and the stopping condition (q1, q3), and in q6 you correctly see that the model chooses tools from the descriptions it is given. Two patterns to fix. First, you treat the model as the thing that runs the tools (q2 and q4 both rest on it), which is the recurring one. Second, you treat the model as remembering earlier sessions on its own (q6). Also, q5 gives the what but not the why. Please retry q2, q4, q5 and q6 first. Then try Practice 1 and send everything back together.\n\nPractice 1 (targets: the model runs the tools itself): A student asks the makerspace assistant to book the 3D printer for Saturday at 2 pm. The assistant has a tool book_slot(machine, date, time) that writes to the real booking database. The booking appears in the database a moment later. In a sentence or two, explain which part of the whole system actually writes to the database and what the model contributed, and give your reason."
+}

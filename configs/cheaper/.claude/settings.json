@@ -1,0 +1,27 @@
+{
+  "permissions": {
+    "allow": [
+      "WebSearch",
+      "WebFetch",
+      "Bash(cp drafts/*)",
+      "Bash(python3 .claude/tools/wordcount.py *)"
+    ],
+    "deny": [
+      "Agent(p3-guide)"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Read|Grep|Glob|Bash|PowerShell",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/keys_guard.py\"",
+            "onFailure": "block"
+          }
+        ]
+      }
+    ]
+  }
+}

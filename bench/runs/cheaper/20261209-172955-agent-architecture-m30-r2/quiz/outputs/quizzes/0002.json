@@ -1,0 +1,62 @@
+{
+  "id": "0002",
+  "objective": "O4",
+  "title": "Workflows, agents, and who owns the control flow",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "A teammate writes this for the makerspace assistant:\n\nlabel = ask_model('Classify as QUESTION or BOOKING: ' + msg)\nif label == 'QUESTION':\n    reply = ask_model('Answer from these manual pages: ' + search_manuals(msg))\nelse:\n    reply = ask_model('Write a booking confirmation for: ' + msg)\n\nThe model is called twice in total, and it reads the student's message to decide the label. Which description is correct?",
+      "options": [
+        {"id": "a", "text": "An agent, because the model makes a decision about the request when it classifies it"},
+        {"id": "b", "text": "An agent, because it calls the model more than once and uses search_manuals as a tool"},
+        {"id": "c", "text": "A workflow, because the code fixes which step runs next and the model only fills in each step"},
+        {"id": "d", "text": "A workflow, because it never calls a language model more than twice for any request"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "short",
+      "objective": "O4",
+      "stem": "Booking a machine always goes: look up the machine's calendar for the requested time; if it is free, create the booking; if not, list the next three free slots. Should this part of the assistant be a fixed workflow or an agent? Answer in one or two sentences, with the reason for your choice."
+    },
+    {
+      "id": "q3",
+      "type": "numeric",
+      "objective": "O4",
+      "stem": "Answering a training question needs three lookups: check_training_record, search_manuals and check_calendar, each adding 500 tokens of result. Every model call reads the whole conversation so far, and that is billed as input tokens (ignore output tokens). The starting context is 2,000 tokens.\n\nDesign A (agent): the model requests one tool per call, so it is called after each of the three results and once more for the final answer; each result stays in the context for the later calls.\nDesign B (workflow): the code always runs the three lookups itself, then makes one model call with all three results added to the 2,000-token start.\n\nHow many more input tokens does Design A bill than Design B for one request?",
+      "unit": "tokens"
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Your team has limited model budget and can afford to make only one part of the assistant an agent. Which part gains the most from the model choosing its own steps?",
+      "options": [
+        {"id": "a", "text": "Replying with the makerspace opening hours when a student asks what they are"},
+        {"id": "b", "text": "Working out why a student's 3D print keeps warping, where the useful manual sections, past notes and checks are unknown until each result comes back"},
+        {"id": "c", "text": "Sending every student a reminder message 24 hours before each booking starts"},
+        {"id": "d", "text": "Turning a completed booking form into a calendar entry with the same fields every time"}
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "short",
+      "objective": "O4",
+      "stem": "The workflow in the code of question 1 (classify, then follow either the QUESTION branch or the BOOKING branch) receives: \"Can I cut acrylic on the laser cutter? If so, book me the first free hour this week.\" What goes wrong, and why is that a built-in limit of a fixed workflow? Answer in two sentences at most."
+    },
+    {
+      "id": "q6",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "The sponsor insists the assistant must never create a booking without first checking the calendar for that slot. Which design guarantees this?",
+      "options": [
+        {"id": "a", "text": "An agent whose system prompt says \"Always call check_calendar before book_slot\""},
+        {"id": "b", "text": "An agent running on a larger and more capable model that follows instructions well"},
+        {"id": "c", "text": "An agent with a step limit of 10 so that it cannot wander off for long"},
+        {"id": "d", "text": "A workflow in which the code calls check_calendar and only then reaches the booking step"}
+      ]
+    }
+  ]
+}

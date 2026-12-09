@@ -1,0 +1,121 @@
+{
+  "duration_api_ms": 11906,
+  "stop_reason": "end_turn",
+  "session_id": "7012f660-263e-46d6-bd0f-71f981c18329",
+  "total_cost_usd": 0.0810281,
+  "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 15527,
+    "cache_read_input_tokens": 58581,
+    "output_tokens": 1305,
+    "output_tokens_details": {
+      "thinking_tokens": 518
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 15527,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 817,
+        "cache_read_input_tokens": 26013,
+        "cache_creation_input_tokens": 561,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 561
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 6,
+      "outputTokens": 1305,
+      "cacheReadInputTokens": 58581,
+      "cacheCreationInputTokens": 15527,
+      "webSearchRequests": 0,
+      "costUSD": 0.0810281,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 518,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 15527,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 6,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Picture a trip planner who works in a windowless room with no phone and no internet. Her knowledge is good but frozen at some point in the past. Outside the door sits a runner, and next to the door is a menu card: \"weather lookup\", \"flight search\", \"hotel booking\". Each item says what it does and what details the runner needs.\n\nYou ask her, \"Should I bring a coat to Denver this weekend?\" She can't know the forecast, so she doesn't guess. She slides a slip under the door: **\"Weather lookup: Denver, Saturday-Sunday.\"**\n\nShe doesn't do the lookup. She can't, because she's locked in the room. The runner reads the slip, does the lookup, and slides the answer back: **\"Highs near 30°F, snow Sunday.\"** She reads it and says, \"Yes, bring a coat.\" If she still needed something, she'd send another slip first.\n\nThat's tool calling:\n- The menu card is the tool descriptions. It's the only way she knows what's available.\n- The slip is the model's request. It's only text asking for an action.\n- The runner is your program, which actually does the action.\n- The answer slip comes back as new text she reads before continuing.\n\nSo the model never touches the outside world. It writes a request in a structured format, and everything real happens in the runner.\n\nYour own words will help me see what's stuck. In this analogy, if the runner got lazy and never did the lookup, what would the planner be able to do?",
+  "ttft_ms": 872,
+  "type": "result",
+  "duration_ms": 12117,
+  "uuid": "9ab79581-683b-43d7-84dd-2fd80e44af34",
+  "ttft_stream_ms": 588,
+  "time_to_request_ms": 171,
+  "first_content_frame_ms": 588,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 6,
+      "outputTokens": 1305,
+      "cacheReadInputTokens": 58581,
+      "cacheCreationInputTokens": 15527,
+      "webSearchRequests": 0,
+      "costUSD": 0.0810281,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 518,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 15527,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-26T09:36:48.883Z",
+  "written_at": "2026-12-09T17:40:25.134Z"
+}
