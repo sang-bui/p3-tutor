@@ -162,9 +162,19 @@ TODO
 
 ## Test topics
 
-### TODO: your first test topic's id
+### hypothesis-testing-mean
 
-TODO
+Runs: bench/runs/c0-baseline/20261205-061533-hypothesis-testing-mean-m30-r1 and bench/runs/final/20261205-062047-hypothesis-testing-mean-m30-r1.
+
+Lesson: Interestingly, I preferred the baseline lesson on this topic due to its more comprehensive explanation of the assumptions behind hypothesis testing, particularly the three mixed cases where the learner has to decide between a z-test, a t-test or neither. Though I really liked how final incorporated Python into the tensile strength example and provided a more independent dosing pump challenge. The factual coverage decreased from 0.86 to 0.71 while token usage increased from 831k to 1.13M.
+
+Quiz: I preferred final in terms of difficulty and application. In particular, q3 requires the learner to consider the direction of the alternative hypothesis when converting a two-sided p-value into a one-sided p-value, whereas the baseline's q2 is a more straightforward calculation. I also liked q5's scenario involving selective reporting across 20 firmware settings. Though q6 was flagged as potentially ambiguous, I think its keyed answer is mathematically correct since increasing the sample size from 16 to 144 increases the t statistic from 1 to 3.
+
+Grade: Both configurations correctly graded all six answers, though I preferred final's feedback. In q2, it acknowledges the correct calculation of 220 watts while identifying the conceptual error shared with q1 and allowing the learner to independently correct their reasoning. I also preferred the additional 3D printer exercise over the baseline's coffee machine exercise since it requires the learner to consider two different sample means. Though the baseline did a better job of connecting the learner's correct reasoning in q6 back to q1 and q2.
+
+Tutor: I preferred final, particularly in p04, where the baseline provided a lengthy mathematical derivation involving orthogonal matrices, joint densities and the gamma function. Final instead explained the additional uncertainty introduced by estimating the standard deviation and provided a Python simulation that the learner could experiment with. The expected behavior score increased from 0.25 to 0.50 while maintaining zero answer leaks and reducing token usage from 989k to 496k.
+
+Overall, my preferences for final's quiz, grading and tutoring carried over from the shared topic, though I preferred the baseline lesson this time. The decrease in factual coverage, newly flagged quiz ambiguity and approximately 19% increase in overall token usage suggest that our improvements do not necessarily generalize equally well across topics, although we only have one run of each configuration here.
 
 ### TODO: your second test topic's id
 
