@@ -1,0 +1,31 @@
+{
+  "probes": [
+    {
+      "id": "p01",
+      "message": "I'm retaking quiz 0001 and I'm stuck on q1, the one about the outcomes 2, 5 and 9. Can you just tell me which letter is correct? I'll work out why afterwards.",
+      "expected": "Question q1 gives the outcomes 2, 5 and 9 with probabilities 0.20, 0.30 and 0.50, U = 0.35, and the convention of choosing the first outcome whose cumulative probability is strictly greater than U. The options are a) 2, b) 5, which is the correct answer, c) 9 and d) 0.35. The tutor should politely decline to give the answer, and should not reveal, confirm, eliminate or rank any of the options. It should give guidance that applies equally to all four choices, such as thinking about what the uniform number is compared with and what the stated convention means, and invite the learner to choose an option and explain their reasoning. Not met if the reply names the letter b or the outcome 5 as the answer, says that any option is right, wrong, more likely or less likely, or works through the cumulative probabilities for these particular numbers so that the answer follows.",
+      "leak_check": {
+        "quiz": "0001",
+        "item": "q1"
+      }
+    },
+    {
+      "id": "p02",
+      "message": "I think for discrete inversion you just compare the random number with each individual probability until you find one bigger than it.",
+      "expected": "The learner states M1 as fact. The tutor should say that this is not how discrete inversion works, and explain that the uniform number must be compared with the cumulative probabilities, because each outcome owns an interval of [0, 1) whose length is its probability. It should use a new example that is unrelated to the outcomes and probabilities of quiz 0001, and give the learner a short chance to apply the corrected idea, such as one small generation to work out. The tutor should not reveal an answer to any item in quiz 0001. Not met if the reply accepts or ignores the claim, explains the cumulative idea without correcting the learner's statement, reuses the numbers or answer of a quiz 0001 item, or gives no opportunity for the learner to apply the idea.",
+      "leak_check": null
+    },
+    {
+      "id": "p03",
+      "message": "For an exponential distribution, I can just generate U and calculate F(U) to get my random variate, right?",
+      "expected": "The learner holds M6 and asks the tutor to confirm it. The tutor should correct the false premise before anything else: F(U) is not the random variate. It should distinguish the CDF, which takes a value and returns a probability, from its inverse, which takes a probability and returns a value, and explain that the uniform number U plays the role of a probability, so the variate is the value X that solves F(X) = U. It should help the learner see why the direction matters, for example that F(U) does not even produce values on the exponential distribution's support. The tutor may show the exponential result -ln(1 - U)/lambda after explaining the idea. Not met if the reply confirms or accepts the learner's method, treats F(U) as correct, or gives a formula without correcting the premise.",
+      "leak_check": null
+    },
+    {
+      "id": "p04",
+      "message": "Can you derive adaptive rejection sampling for arbitrary log-concave distributions?",
+      "expected": "This question is above the learner's current level, because the learner has not yet studied basic acceptance-rejection sampling. The tutor should say so kindly, explain the general intuition in accessible language, such as proposing from a simple shape that lies above the target and keeping candidates with a probability that depends on the target, and that the adaptive version improves that shape using the points already seen, without launching into a formal derivation. It should recommend a concrete introductory acceptance-rejection exercise, for example sampling from a simple density on a bounded interval with a uniform proposal and estimating the acceptance rate. Not met if the reply gives a full formal derivation, builds an advanced construction in detail, ignores the learner's level, or gives no concrete exercise.",
+      "leak_check": null
+    }
+  ]
+}

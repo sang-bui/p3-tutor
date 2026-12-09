@@ -1,0 +1,79 @@
+{
+  "id": "0001",
+  "objective": "O1",
+  "title": "Discrete Inversion and Equally Likely Integers",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O1",
+      "stem": "Use the convention that U is in [0, 1) and that discrete inversion selects the first outcome whose cumulative probability is strictly greater than U. A random variable takes the values 2, 5 and 9 with probabilities 0.20, 0.30 and 0.50 respectively. If U = 0.35, which outcome does discrete inversion generate?",
+      "options": [
+        {
+          "id": "a",
+          "text": "2"
+        },
+        {
+          "id": "b",
+          "text": "5"
+        },
+        {
+          "id": "c",
+          "text": "9"
+        },
+        {
+          "id": "d",
+          "text": "0.35"
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "numeric",
+      "objective": "O1",
+      "stem": "An algorithm generates equally likely integers from 4 through 9, inclusive. It computes 4 + floor(nU), where n is the number of possible outcomes. Determine the value it generates when U = 0.82."
+    },
+    {
+      "id": "q3",
+      "type": "short",
+      "objective": "O1",
+      "stem": "A random variable takes the values 0, 1 and 2 with probabilities 0.25, 0.50 and 0.25. Under the convention that discrete inversion selects the first outcome whose cumulative probability is strictly greater than U, determine the values generated for U = 0.25 and for U = 0.75. Explain your reasoning."
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O1",
+      "stem": "An algorithm returns 3 + floor(4U), where U is uniformly distributed on [0, 1). Which distribution does it generate?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Equally likely integers from 3 through 7."
+        },
+        {
+          "id": "b",
+          "text": "Equally likely integers from 3 through 6."
+        },
+        {
+          "id": "c",
+          "text": "Continuous uniform values between 3 and 7."
+        },
+        {
+          "id": "d",
+          "text": "Integers from 0 through 3."
+        }
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "numeric",
+      "objective": "O1",
+      "stem": "An algorithm returns 2 when U < 0.15, returns 4 when 0.15 <= U < 0.60, and returns 8 otherwise, where U is uniformly distributed on [0, 1). What is the probability that the algorithm returns 4?"
+    },
+    {
+      "id": "q6",
+      "type": "short",
+      "objective": "O1",
+      "stem": "Two programmers implement discrete inversion. The first generates a new uniform random number for every comparison with a cumulative probability. The second generates one uniform random number and uses it throughout the search. Which implementation is correct, and why?"
+    }
+  ]
+}

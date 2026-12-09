@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submissions": {
+    "s1": [
+      {
+        "id": "q1",
+        "verdict": "wrong",
+        "misconception": "M1",
+        "why": "The answer 9 is the first individual probability above 0.35 (0.50), which compares U with a single mass instead of with the cumulative probabilities 0.20, 0.50 and 1.00."
+      },
+      {
+        "id": "q2",
+        "verdict": "partial",
+        "misconception": "M3",
+        "why": "The value 8 is correct, but the reasoning uses five possible integers when 4 through 9 inclusive contains six. The miscount happens to give the same value for U = 0.82, so the reasoning is wrong even though the number is right."
+      },
+      {
+        "id": "q3",
+        "verdict": "partial",
+        "misconception": null,
+        "why": "Both values, 1 and 2, are correct, but the question also asks for the reasoning from the cumulative boundaries and none is given. This is incomplete, not a misconception."
+      },
+      {
+        "id": "q4",
+        "verdict": "correct",
+        "misconception": null,
+        "why": "Option b is the equally likely integers 3 through 6."
+      },
+      {
+        "id": "q5",
+        "verdict": "correct",
+        "misconception": null,
+        "why": "The probability is 0.60 - 0.15 = 0.45."
+      },
+      {
+        "id": "q6",
+        "verdict": "correct",
+        "misconception": null,
+        "why": "The answer chooses the second implementation, and the ticket-and-bucket analogy says that one draw identifies a single bucket and that redrawing for each check would change the question. It is informal but conveys why one uniform number must stay fixed. The first implementation, which generates a new uniform random number for each comparison, is the mistake named M4, and the learner's answer correctly avoids it, so the misconception is null."
+      }
+    ]
+  }
+}

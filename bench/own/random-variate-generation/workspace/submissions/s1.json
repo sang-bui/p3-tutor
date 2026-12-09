@@ -1,0 +1,30 @@
+{
+  "quiz": "0001",
+  "learner": "Alex",
+  "answers": [
+    {
+      "id": "q1",
+      "response": "c"
+    },
+    {
+      "id": "q2",
+      "response": "8. There are five possible integers, so I used 4 + floor(5 * 0.82)."
+    },
+    {
+      "id": "q3",
+      "response": "1 and 2 respectively."
+    },
+    {
+      "id": "q4",
+      "response": "b"
+    },
+    {
+      "id": "q5",
+      "response": "0.45"
+    },
+    {
+      "id": "q6",
+      "response": "The second one. I think of it like drawing one ticket and figuring out which bucket it belongs to. You wouldn't draw a different ticket every time you check another bucket."
+    }
+  ]
+}

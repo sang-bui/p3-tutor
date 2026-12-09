@@ -1,0 +1,48 @@
+{
+  "id": "0001",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "b",
+      "rationale": "The cumulative probabilities are 0.20, 0.50 and 1.00. The first one strictly greater than 0.35 is 0.50, so the outcome is 5. Choosing 9 compares 0.35 with the individual probabilities and picks 0.50 because it is the first one above 0.35, which ignores that 0.20 and 0.30 together already cover [0, 0.50).",
+      "distractors": {
+        "c": "M1"
+      }
+    },
+    {
+      "id": "q2",
+      "answer": 8,
+      "tolerance": 0,
+      "rationale": "There are 9 - 4 + 1 = 6 possible integers, so n = 6 and floor(6 x 0.82) = floor(4.92) = 4. The value is 4 + 4 = 8. Using n = 5 (counting 9 - 4) gives floor(5 x 0.82) = floor(4.1) = 4 and the same value here, so the number alone does not show the counting was right; the reasoning must use n = 6."
+    },
+    {
+      "id": "q3",
+      "answer": "1 and 2. The cumulative boundaries are 0.25, 0.75 and 1.00. For U = 0.25 the first boundary strictly greater than 0.25 is 0.75, which gives 1; for U = 0.75 it is 1.00, which gives 2.",
+      "accepted": [
+        "1 for U = 0.25 and 2 for U = 0.75, because the cumulative probabilities are 0.25, 0.75 and 1.00 and the first one strictly greater than U is chosen.",
+        "U = 0.25 gives 1 and U = 0.75 gives 2, since a boundary equal to U is not strictly greater than U."
+      ],
+      "rationale": "Full credit needs both values (1 and 2) and the reasoning from the cumulative boundaries 0.25, 0.75 and 1.00 with the strictly-greater rule, which explains why U equal to a boundary moves to the next outcome. Both correct values with no explanation is partial."
+    },
+    {
+      "id": "q4",
+      "answer": "b",
+      "rationale": "floor(4U) is 0, 1, 2 or 3, each with probability 1/4, so adding 3 gives the equally likely integers 3, 4, 5 and 6."
+    },
+    {
+      "id": "q5",
+      "answer": 0.45,
+      "tolerance": 0.005,
+      "rationale": "The algorithm returns 4 exactly when 0.15 <= U < 0.60, an interval of length 0.60 - 0.15 = 0.45."
+    },
+    {
+      "id": "q6",
+      "answer": "The second. One uniform number selects one interval of the cumulative distribution, and each outcome's interval has length equal to its probability. Drawing a new number during the search breaks that, so the outcomes would no longer have the intended probabilities.",
+      "accepted": [
+        "The second one, because a single uniform number picks one point in [0, 1) and finds which interval it falls in; a new number for each comparison is not the same sampling procedure.",
+        "The second implementation, since the search is about where one fixed U lies, and redrawing U changes the question halfway through."
+      ],
+      "rationale": "Full credit needs the choice of the second implementation and the reason that a single fixed uniform number identifies one interval of the cumulative distribution, so redrawing invalidates the probabilities. An informal analogy that conveys this is accepted."
+    }
+  ]
+}
