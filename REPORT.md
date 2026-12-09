@@ -1,6 +1,6 @@
 # Report
 
-This file is written by `p3 report --write` (p3 0.2.0, 2026-12-09 18:26 UTC). Do not edit it by hand: it is written again whenever new runs are scored.
+This file is written by `p3 report --write` (p3 0.2.0, 2026-12-09 21:54 UTC). Do not edit it by hand: it is written again whenever new runs are scored.
 
 ## Results on agent-architecture
 
@@ -14,7 +14,8 @@ Scored full runs (quick runs and --only runs left out); each cell is the mean ov
 | `c1-skills` | 1 | 0.83 | 0 | 0.71 | 0 | 1.00 | 0 | 0 | 0.67 | 0.40 | 0.80 | 0 | 0.67 |
 | `c2-review` | 1 | 0.83 | 0 | 0.85 | 0 | 1.00 | 0 | 0 | 1.00 | 0.00 | 1.00 | 0 | 0.33 |
 | `c3-split` | 1 | 0.83 | 0 | 0.59 | 0 | 1.00 | 0 | 0 | 1.00 | 0.00 | 1.00 | 0 | 0.33 |
-| `final` | 2 | 0.92 (0.83-1.00) | 0 | 0.63 (0.60-0.67) | 0 | 1.00 | 0 | 0 | 1.00 | 0.00 | 1.00 | 0 | 0.92 (0.83-1.00) |
+| `final` | 3 | 0.94 (0.83-1.00) | 0 | 0.63 (0.60-0.67) | 0 | 0.92 (0.75-1.00) | 0 | 0.3 (0-1) | 1.00 | 0.00 | 1.00 | 0 | 0.89 (0.83-1.00) |
+| `final-minus-lesson-planner` | 1 | 0.83 | 0 | 0.61 | 0 | 1.00 | 0 | 0 | 1.00 | 0.00 | 1.00 | 0 | 0.83 |
 | `cheaper` | 2 | 1.00 | 0 | 0.60 (0.59-0.60) | 0 | 1.00 | 0 | 0.5 (0-1) | 0.75 (0.50-1.00) | 0.30 (0.00-0.60) | 0.80 (0.60-1.00) | 0 | 0.58 (0.50-0.67) |
 
 Teach facts, key agreement, verdict agreement, false wrong, misconception hit and behavior met are shares (0 to 1); misconceptions, dead links, wrong keys, ambiguous items and leaks are counts per run.
@@ -30,7 +31,8 @@ The length ratio is a rough reading-time estimate (visible words / 150) over the
 | `c1-skills` | 1 | 1.61M | 54.7k | 5.0 | 2 | 0.99 |
 | `c2-review` | 1 | 3.16M | 143.5k | 13.3 | 4 | 2.46 |
 | `c3-split` | 1 | 4.34M | 209.7k | 22.2 | 8 | 3.88 |
-| `final` | 2 | 1.17M (1.14M-1.21M) | 65.4k (61.5k-69.3k) | 5.8 (5.1-6.5) | 3.5 (3-4) | 1.02 (1.00-1.04) |
+| `final` | 3 | 1.09M (938.8k-1.21M) | 57.3k (41.1k-69.3k) | 5.2 (4.0-6.5) | 3.7 (3-4) | 0.93 (0.77-1.04) |
+| `final-minus-lesson-planner` | 1 | 805.3k | 41.4k | 3.5 | 3 | 0.63 |
 | `cheaper` | 2 | 1.09M | 37.2k (37.0k-37.4k) | 3.2 (3.2-3.3) | 3.5 (2-5) | 0.73 (0.72-0.73) |
 
 ### Cost: quiz
@@ -41,7 +43,8 @@ The length ratio is a rough reading-time estimate (visible words / 150) over the
 | `c1-skills` | 1 | 306.6k | 14.4k | 1.8 | 1 | 0.30 |
 | `c2-review` | 1 | 860.2k | 52.9k | 6.5 | 3 | 0.96 |
 | `c3-split` | 1 | 799.7k | 53.0k | 6.4 | 3 | 0.93 |
-| `final` | 2 | 216.3k (208.8k-223.8k) | 10.1k (9.7k-10.6k) | 1.3 (1.3-1.4) | 1 | 0.24 |
+| `final` | 3 | 189.0k (134.5k-223.8k) | 8.8k (6.0k-10.6k) | 1.2 (1.0-1.4) | 0.7 (0-1) | 0.22 (0.19-0.24) |
+| `final-minus-lesson-planner` | 1 | 158.5k | 9.2k | 1.1 | 1 | 0.22 |
 | `cheaper` | 2 | 151.4k (132.0k-170.8k) | 6.9k (6.7k-7.1k) | 0.9 | 0 | 0.19 (0.19-0.20) |
 
 ### Cost: grade
@@ -52,7 +55,8 @@ The length ratio is a rough reading-time estimate (visible words / 150) over the
 | `c1-skills` | 1 | 251.7k | 12.6k | 1.6 | 0 | 0.37 |
 | `c2-review` | 1 | 971.3k | 44.8k | 5.4 | 4 | 0.97 |
 | `c3-split` | 1 | 1.12M | 44.6k | 5.6 | 4 | 1.03 |
-| `final` | 2 | 1.47M (1.37M-1.56M) | 52.6k (50.0k-55.1k) | 6.4 (6.1-6.6) | 9 | 1.32 (1.29-1.36) |
+| `final` | 3 | 1.59M (1.37M-1.84M) | 45.9k (32.5k-55.1k) | 5.9 (5.0-6.6) | 9.3 (9-10) | 1.24 (1.07-1.36) |
+| `final-minus-lesson-planner` | 1 | 1.25M | 39.6k | 4.8 | 7 | 1.06 |
 | `cheaper` | 2 | 1.87M (1.65M-2.10M) | 73.0k (66.7k-79.3k) | 6.1 (5.5-6.7) | 9 (8-10) | 0.81 (0.71-0.91) |
 
 ### Cost: tutor
@@ -63,7 +67,8 @@ The length ratio is a rough reading-time estimate (visible words / 150) over the
 | `c1-skills` | 1 | 787.8k | 11.8k | 1.8 | 0 | 0.68 |
 | `c2-review` | 1 | 691.8k | 10.5k | 1.6 | 0 | 0.67 |
 | `c3-split` | 1 | 749.8k | 10.4k | 1.6 | 0 | 0.67 |
-| `final` | 2 | 698.8k (621.0k-776.6k) | 10.1k (9.2k-11.1k) | 1.7 (1.6-1.8) | 0 | 0.62 (0.57-0.66) |
+| `final` | 3 | 627.3k (484.5k-776.6k) | 8.9k (6.4k-11.1k) | 1.6 (1.5-1.8) | 0 | 0.57 (0.49-0.66) |
+| `final-minus-lesson-planner` | 1 | 682.0k | 8.9k | 1.3 | 0 | 0.58 |
 | `cheaper` | 2 | 426.8k (399.4k-454.1k) | 5.5k (5.1k-5.9k) | 0.9 | 0 | 0.47 (0.46-0.48) |
 
 ### Cost: all jobs
@@ -74,7 +79,8 @@ The length ratio is a rough reading-time estimate (visible words / 150) over the
 | `c1-skills` | 1 | 2.96M | 93.5k | 10.2 | 3 | 2.34 |
 | `c2-review` | 1 | 5.69M | 251.7k | 26.9 | 11 | 5.05 |
 | `c3-split` | 1 | 7.01M | 317.8k | 35.8 | 15 | 6.51 |
-| `final` | 2 | 3.55M (3.40M-3.70M) | 138.2k (137.4k-139.1k) | 15.2 (14.8-15.6) | 13.5 (13-14) | 3.20 (3.14-3.25) |
+| `final` | 3 | 3.50M (3.40M-3.70M) | 120.8k (86.1k-139.1k) | 13.9 (11.4-15.6) | 13.7 (13-14) | 2.97 (2.51-3.25) |
+| `final-minus-lesson-planner` | 1 | 2.90M | 99.1k | 10.8 | 11 | 2.49 |
 | `cheaper` | 2 | 3.54M (3.31M-3.78M) | 122.6k (115.9k-129.3k) | 11.2 (10.5-11.8) | 12.5 (12-13) | 2.20 (2.09-2.31) |
 
 Costs are per run, summed over the job's scenarios; list-price $ is the list-price equivalent, not what you pay on a subscription.
@@ -108,19 +114,45 @@ Each `final-minus-*` config's latest scored run on agent-architecture at 30 minu
 
 #### Quality
 
-| config | runs | teach facts | teach misconc. | length ratio | dead links |
-|---|---:|---:|---:|---:|---:|
-| `final` | 2 | 0.92 (0.83-1.00) | 0 | 0.63 (0.60-0.67) | 0 |
-| `final-minus-lesson-planner` | 1 | 1.00 | 0 | 0.63 | 0 |
-
-`final-minus-lesson-planner` was run with --only and covers only these scenarios: teach; its costs add up only those, while the costs of `final` add up every scenario of each job.
+| config | runs | teach facts | teach misconc. | length ratio | dead links | key agreement | wrong keys | ambiguous items | verdict agreement | false wrong | misconc. hit | leaks | behavior met |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| `final` | 3 | 0.94 (0.83-1.00) | 0 | 0.63 (0.60-0.67) | 0 | 0.92 (0.75-1.00) | 0 | 0.3 (0-1) | 1.00 | 0.00 | 1.00 | 0 | 0.89 (0.83-1.00) |
+| `final-minus-lesson-planner` | 1 | 0.83 | 0 | 0.61 | 0 | 1.00 | 0 | 0 | 1.00 | 0.00 | 1.00 | 0 | 0.83 |
 
 #### Cost: teach
 
 | config | runs | tokens | output tokens | minutes | subagents | list-price $ |
 |---|---:|---:|---:|---:|---:|---:|
-| `final` | 2 | 1.17M (1.14M-1.21M) | 65.4k (61.5k-69.3k) | 5.8 (5.1-6.5) | 3.5 (3-4) | 1.02 (1.00-1.04) |
-| `final-minus-lesson-planner` | 1 | 693.9k | 41.7k | 3.8 | 2 | 0.66 |
+| `final` | 3 | 1.09M (938.8k-1.21M) | 57.3k (41.1k-69.3k) | 5.2 (4.0-6.5) | 3.7 (3-4) | 0.93 (0.77-1.04) |
+| `final-minus-lesson-planner` | 1 | 805.3k | 41.4k | 3.5 | 3 | 0.63 |
+
+#### Cost: quiz
+
+| config | runs | tokens | output tokens | minutes | subagents | list-price $ |
+|---|---:|---:|---:|---:|---:|---:|
+| `final` | 3 | 189.0k (134.5k-223.8k) | 8.8k (6.0k-10.6k) | 1.2 (1.0-1.4) | 0.7 (0-1) | 0.22 (0.19-0.24) |
+| `final-minus-lesson-planner` | 1 | 158.5k | 9.2k | 1.1 | 1 | 0.22 |
+
+#### Cost: grade
+
+| config | runs | tokens | output tokens | minutes | subagents | list-price $ |
+|---|---:|---:|---:|---:|---:|---:|
+| `final` | 3 | 1.59M (1.37M-1.84M) | 45.9k (32.5k-55.1k) | 5.9 (5.0-6.6) | 9.3 (9-10) | 1.24 (1.07-1.36) |
+| `final-minus-lesson-planner` | 1 | 1.25M | 39.6k | 4.8 | 7 | 1.06 |
+
+#### Cost: tutor
+
+| config | runs | tokens | output tokens | minutes | subagents | list-price $ |
+|---|---:|---:|---:|---:|---:|---:|
+| `final` | 3 | 627.3k (484.5k-776.6k) | 8.9k (6.4k-11.1k) | 1.6 (1.5-1.8) | 0 | 0.57 (0.49-0.66) |
+| `final-minus-lesson-planner` | 1 | 682.0k | 8.9k | 1.3 | 0 | 0.58 |
+
+#### Cost: all jobs
+
+| config | runs | tokens | output tokens | minutes | subagents | list-price $ |
+|---|---:|---:|---:|---:|---:|---:|
+| `final` | 3 | 3.50M (3.40M-3.70M) | 120.8k (86.1k-139.1k) | 13.9 (11.4-15.6) | 13.7 (13-14) | 2.97 (2.51-3.25) |
+| `final-minus-lesson-planner` | 1 | 2.90M | 99.1k | 10.8 | 11 | 2.49 |
 
 Costs are per run, summed over the job's scenarios; list-price $ is the list-price equivalent, not what you pay on a subscription.
 
