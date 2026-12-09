@@ -106,4 +106,4 @@ What you tried, what it showed, and the one number that says so.
 For the length study, give the outcome your `PREREG.md` rule points to.
 If you did not take a stretch, write "No stretch."
 
-TODO: your answer to prompt 9.
+For cheaper-tutor, I replaced Sonnet with Haiku for the grading reviewer, with the configuration saved in configs/cheaper/ and my assessment in reviews/cheaper-tutor.md. Interestingly, the average list-price equivalent cost of grading decreased from $1.32 to $0.81 (approximately 39%) despite token usage increasing from 1.47M to 1.87M. Though verdict agreement decreased from 1.00 to 0.75 due to an invalid JSON file that neither the reviewer nor the main agent caught. While I found the feedback quality relatively comparable, I would keep Sonnet for now and introduce deterministic validation before conducting a larger experiment, since two runs aren't sufficient to establish whether the cheaper reviewer is inherently less reliable.
