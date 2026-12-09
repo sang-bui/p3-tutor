@@ -1,5 +1,7 @@
 # Reviews: cheaper-tutor
 
+*All comparisons with final in this review use its original two benchmark runs, prior to the additional benchmark on December 9.*
+
 ## Major review
 
 **Run:** bench/runs/cheaper/20261209-171759-agent-architecture-m30-r1
