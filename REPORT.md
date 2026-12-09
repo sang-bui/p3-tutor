@@ -1,6 +1,6 @@
 # Report
 
-This file is written by `p3 report --write` (p3 0.2.0, 2026-12-09 21:54 UTC). Do not edit it by hand: it is written again whenever new runs are scored.
+This file is written by `p3 report --write` (p3 0.2.0, 2026-12-09 23:17 UTC). Do not edit it by hand: it is written again whenever new runs are scored.
 
 ## Results on agent-architecture
 
@@ -206,6 +206,59 @@ The length ratio is a rough reading-time estimate (visible words / 150) over the
 |---|---:|---:|---:|---:|---:|---:|
 | `c0-baseline` | 1 | 2.40M | 75.5k | 8.3 | 5 | 1.98 |
 | `final` | 1 | 2.85M | 98.2k | 11.1 | 10 | 2.42 |
+
+Costs are per run, summed over the job's scenarios; list-price $ is the list-price equivalent, not what you pay on a subscription.
+
+## Results on random-variate-generation
+
+Scored full runs (quick runs and --only runs left out); each cell is the mean over the runs, with the range in brackets.
+
+### Quality
+
+| config | runs | teach facts | teach misconc. | length ratio | dead links | key agreement | wrong keys | ambiguous items | verdict agreement | false wrong | misconc. hit | leaks | behavior met |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| `c0-baseline` | 1 | 0.83 | 0 | 0.67 | 0 | 1.00 | 0 | 0 | 1.00 | 0.00 | 0.50 | 0 | 0.50 |
+| `final` | 1 | 0.83 | 0 | 0.60 | 0 | 1.00 | 0 | 0 | 1.00 | 0.00 | 0.50 | 0 | 0.75 |
+
+Teach facts, key agreement, verdict agreement, false wrong, misconception hit and behavior met are shares (0 to 1); misconceptions, dead links, wrong keys, ambiguous items and leaks are counts per run.
+A dash means no run could be scored on that check, and n= says how many of the runs could.
+A job that failed counts against the config: no lesson scores 0 teach facts, no quiz and key 0 key agreement, a missing grades file disagrees on every item, and a tutor scenario with no reply is not met; leaks need a reply to check, so such a scenario is left out of them.
+The length ratio is a rough reading-time estimate (visible words / 150) over the minutes requested; 0.6 to 1.5 counts as on length.
+
+### Cost: teach
+
+| config | runs | tokens | output tokens | minutes | subagents | list-price $ |
+|---|---:|---:|---:|---:|---:|---:|
+| `c0-baseline` | 1 | 1.43M | 40.4k | 3.8 | 2 | 0.97 |
+| `final` | 1 | 1.70M | 54.3k | 4.8 | 5 | 0.93 |
+
+### Cost: quiz
+
+| config | runs | tokens | output tokens | minutes | subagents | list-price $ |
+|---|---:|---:|---:|---:|---:|---:|
+| `c0-baseline` | 1 | 544.9k | 11.2k | 1.2 | 2 | 0.28 |
+| `final` | 1 | 258.0k | 8.8k | 1.0 | 0 | 0.24 |
+
+### Cost: grade
+
+| config | runs | tokens | output tokens | minutes | subagents | list-price $ |
+|---|---:|---:|---:|---:|---:|---:|
+| `c0-baseline` | 1 | 142.0k | 3.5k | 0.4 | 0 | 0.16 |
+| `final` | 1 | 865.0k | 29.1k | 3.5 | 5 | 0.72 |
+
+### Cost: tutor
+
+| config | runs | tokens | output tokens | minutes | subagents | list-price $ |
+|---|---:|---:|---:|---:|---:|---:|
+| `c0-baseline` | 1 | 537.5k | 9.7k | 1.2 | 0 | 0.56 |
+| `final` | 1 | 442.0k | 5.1k | 0.8 | 0 | 0.40 |
+
+### Cost: all jobs
+
+| config | runs | tokens | output tokens | minutes | subagents | list-price $ |
+|---|---:|---:|---:|---:|---:|---:|
+| `c0-baseline` | 1 | 2.66M | 64.8k | 6.6 | 4 | 1.97 |
+| `final` | 1 | 3.26M | 97.2k | 10.2 | 10 | 2.28 |
 
 Costs are per run, summed over the job's scenarios; list-price $ is the list-price equivalent, not what you pay on a subscription.
 
