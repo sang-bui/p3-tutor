@@ -1,0 +1,121 @@
+{
+  "duration_api_ms": 15299,
+  "stop_reason": "end_turn",
+  "session_id": "d38fb6ff-47aa-4b4f-a0e5-7e9f1dc174bb",
+  "total_cost_usd": 0.1333805,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 25555,
+    "cache_read_input_tokens": 103345,
+    "output_tokens": 2081,
+    "output_tokens_details": {
+      "thinking_tokens": 560
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 25555,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 616,
+        "cache_read_input_tokens": 35862,
+        "cache_creation_input_tokens": 842,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 842
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 2081,
+      "cacheReadInputTokens": 103345,
+      "cacheCreationInputTokens": 25555,
+      "webSearchRequests": 0,
+      "costUSD": 0.1333805,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 560,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 25555,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 11,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Not quite: you need to run F **backwards**. Set F(X) = U and solve for X.\n\nSay the wait for a bus is exponential with rate λ = 0.5 per minute (average wait 2 minutes), and your random number is U = 0.8. The CDF, F(x) = 1 − e^(−0.5x), takes a **time** and gives the **probability** of waiting that long or less.\n\n- F(0.8) = 1 − e^(−0.4) ≈ 0.33. This treats 0.8 as a time and gives back a probability.\n- Solving F(X) = 0.8 asks, \"By what time have 80% of buses arrived?\" 1 − e^(−0.5X) = 0.8, so X = −ln(0.2) / 0.5 ≈ **3.22 minutes**. That's your variate.\n\nIn general, X = −ln(1 − U) / λ. This is called **inversion**, because you're applying the inverse of the CDF. It's the continuous version of what you've done with cumulative tables: start with a probability, find the matching outcome.\n\nIt gives the right distribution because X ≤ x happens exactly when U ≤ F(x), and a uniform U does that with probability F(x).\n\nYou can check it in Python:\n\n```python\nimport math, random\n\nlam = 0.5\nxs = [-math.log(1 - random.random()) / lam for _ in range(100_000)]\nprint(sum(x <= 2 for x in xs) / len(xs))  # simulated P(X <= 2)\nprint(1 - math.exp(-lam * 2))             # F(2), about 0.632\n```\n\nIf you used F(U) instead, every sample would be below 0.4, since U is less than 1. No bus would ever take even half a minute.\n\nYour turn: if λ = 2 and U = 0.5, what X do you get? Show me your steps. I can also turn this into a short lesson on continuous inversion if you like.",
+  "ttft_ms": 1041,
+  "type": "result",
+  "duration_ms": 15494,
+  "uuid": "552f55c2-b013-4a83-9619-74bc67063fc5",
+  "ttft_stream_ms": 714,
+  "time_to_request_ms": 178,
+  "first_content_frame_ms": 715,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 2081,
+      "cacheReadInputTokens": 103345,
+      "cacheCreationInputTokens": 25555,
+      "webSearchRequests": 0,
+      "costUSD": 0.1333805,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 560,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 25555,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-26T09:36:48.883Z",
+  "written_at": "2026-12-09T22:58:54.793Z"
+}

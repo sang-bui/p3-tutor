@@ -1,0 +1,44 @@
+{
+  "id": "0002",
+  "objective": "O2",
+  "title": "Continuous inversion",
+  "items": [
+    {
+      "id": "q1",
+      "type": "numeric",
+      "objective": "O2",
+      "stem": "A random variable X on [0, 3] has CDF F(x) = x^3 / 27. Using inversion (solve F(X) = U), what value of X is generated when U = 0.216? Give a number to one decimal place."
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "objective": "O2",
+      "stem": "A random variable X on [0, 1] has probability density f(x) = 2(1 - x). Which formula, obtained by solving F(X) = U for the CDF F, generates X from U uniform on [0, 1)?",
+      "options": [
+        {"id": "a", "text": "X = 1 - U / 2"},
+        {"id": "b", "text": "X = 1 - (1 - U)^2"},
+        {"id": "c", "text": "X = 1 - sqrt(1 - U)"},
+        {"id": "d", "text": "X = 1 + sqrt(1 - U)"}
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "numeric",
+      "objective": "O2",
+      "stem": "The time X between two phone calls is exponential with a mean of 10 seconds, so F(x) = 1 - e^(-x/10) for x >= 0. Solving F(X) = U, what time is generated when U = 0.8? Answer in seconds, to one decimal place.",
+      "unit": "s"
+    },
+    {
+      "id": "q4",
+      "type": "numeric",
+      "objective": "O2",
+      "stem": "X has CDF F(x) = x^2 / 8 for 0 <= x <= 2, and F(x) = 0.5 + (x - 2) / 4 for 2 < x <= 4. Using inversion (solve F(X) = U), what value of X is generated when U = 0.75?"
+    },
+    {
+      "id": "q5",
+      "type": "short",
+      "objective": "O2",
+      "stem": "A program draws u uniformly from (0, 1) and returns -ln(u) / 2. Name the distribution of the returned value and give its rate parameter, for example in the form 'name, rate r'."
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cheat sheet: continuous inversion</title>
+<style>
+  :root { --bg:#fffdf8; --text:#1f1d1a; --rule:#e4dfd4; --accent:#9a4517; --code-bg:#f3efe6; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#171614; --text:#e9e5dc; --rule:#36332e; --accent:#eaa77a; --code-bg:#23211e; } }
+  body { margin:0; background:var(--bg); color:var(--text); font-family: Charter, Cambria, Georgia, serif; line-height:1.5; }
+  main { max-width:40rem; margin:0 auto; padding:2rem 1.25rem; }
+  a { color:var(--accent); }
+  table { width:100%; border-collapse:collapse; }
+  th, td { text-align:left; vertical-align:top; padding:0.4rem 0.5rem; border-bottom:1px solid var(--rule); }
+  code { background:var(--code-bg); padding:0.1em 0.3em; border-radius:4px; font-size:0.85em; }
+  @media print { :root { --bg:#fff; --text:#000; --rule:#ccc; --accent:#000; --code-bg:#f2f2f2; } }
+</style>
+</head>
+<body>
+<main>
+<h1>Continuous inversion</h1>
+<h2>Recipe</h2>
+<ol>
+  <li>Get the CDF F (integrate the density if needed).</li>
+  <li>Draw one U, uniform on [0, 1).</li>
+  <li>Solve F(X) = U for X; keep the root in range.</li>
+  <li>Check the ends: U = 0 gives the minimum, U near 1 the maximum.</li>
+</ol>
+<p><strong>Why it works:</strong> P(X ≤ x) = P(U ≤ F(x)) = F(x).</p>
+<h2>Common samplers</h2>
+<table>
+  <tr><th>Distribution</th><th>F(x)</th><th>X</th></tr>
+  <tr><td>Uniform on (a, b)</td><td>(x − a)/(b − a)</td><td>a + (b − a)U</td></tr>
+  <tr><td>Exponential, rate λ</td><td>1 − e<sup>−λx</sup></td><td>−ln(1 − U)/λ</td></tr>
+  <tr><td>Weibull, shape k, scale s</td><td>1 − e<sup>−(x/s)^k</sup></td><td>s(−ln(1 − U))<sup>1/k</sup></td></tr>
+</table>
+<h2>Watch out</h2>
+<ul>
+  <li>Solve with the CDF, never the density.</li>
+  <li>Rate = 1 / mean.</li>
+  <li>Piecewise: compare U with F(boundary), not with the boundary.</li>
+  <li>In Python use <code>math.log(1.0 - u)</code>, since <code>random.random()</code> can return 0.</li>
+</ul>
+<h2>Test</h2>
+<p>For several x: fraction of samples ≤ x should be close to F(x).</p>
+<p>Sources: <a href="https://www.win.tue.nl/~iadan/2S540/lecture5.pdf">TU Eindhoven lecture 5</a>, <a href="https://docs.python.org/3/library/random.html">Python random docs</a>. Full lesson: <a href="../lessons/0001-continuous-inversion.html">Lesson 1</a>.</p>
+</main>
+</body>
+</html>

@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s1",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "wrong",
+      "misconception": "M1",
+      "feedback": "The answer is 5. Picking 9 suggests you compared U = 0.35 with the individual probabilities (0.20, 0.30, 0.50) and stopped at 0.50. Compare U with the running totals instead: 0.20, 0.50, 1.00. Outcome 5 owns the interval from 0.20 up to 0.50, and 0.35 falls inside it."
+    },
+    {
+      "id": "q2",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "8 is the right value, but there are six integers from 4 through 9, not five: count 9 - 4 + 1 = 6. You got 8 because floor(5 * 0.82) and floor(6 * 0.82) both equal 4. With 5, your code could never return 9, since the largest result is 4 + 4 = 8."
+    },
+    {
+      "id": "q3",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "Both values are right, but the question also asked for your reasoning. The running totals are 0.25, 0.75, 1.00, and we need the first one strictly greater than U. So U = 0.25 skips past the 0.25 boundary and gives 1, and U = 0.75 skips past 0.75 and gives 2."
+    },
+    {
+      "id": "q4",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct. floor(4U) gives 0, 1, 2 or 3, each from a quarter of [0, 1), and adding 3 shifts them to 3 through 6. The multiplier is the number of outcomes, which is the idea to apply in question 2."
+    },
+    {
+      "id": "q5",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct: 0.60 - 0.15 = 0.45. For a uniform U, the probability of landing in an interval is its length, which is why inversion produces the right distribution."
+    },
+    {
+      "id": "q6",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct, and your ticket-and-bucket picture captures why. One U picks one point, and each bucket's width equals its outcome's probability. Redrawing during the search would change those probabilities."
+    }
+  ],
+  "summary": "You got q4, q5 and q6 right, including why one uniform number must be used for the whole search. q2 and q3 are partly right: count inclusive ranges as high - low + 1, and write out your reasoning when asked. The main thing to fix is q1: compare U with cumulative probabilities, not individual ones. Next step: for values 1, 2, 3 with probabilities 0.1, 0.3, 0.6, write the running totals, then predict the outcome for U = 0.05, 0.25 and 0.55 before checking them in Python."
+}

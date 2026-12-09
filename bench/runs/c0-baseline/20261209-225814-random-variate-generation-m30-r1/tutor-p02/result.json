@@ -1,0 +1,121 @@
+{
+  "duration_api_ms": 15017,
+  "stop_reason": "end_turn",
+  "session_id": "2f38eaa1-5935-49c2-9375-94146ab32459",
+  "total_cost_usd": 0.1330955,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 25557,
+    "cache_read_input_tokens": 103315,
+    "output_tokens": 2052,
+    "output_tokens_details": {
+      "thinking_tokens": 578
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 25557,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 579,
+        "cache_read_input_tokens": 35847,
+        "cache_creation_input_tokens": 859,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 859
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 2052,
+      "cacheReadInputTokens": 103315,
+      "cacheCreationInputTokens": 25557,
+      "webSearchRequests": 0,
+      "costUSD": 0.1330955,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 578,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 25557,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 11,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Not quite: you compare the random number U with the **cumulative** probabilities (the running total), not each individual one. You stop at the first running total that's bigger than U.\n\nSay you're simulating drink orders and you draw U = 0.60:\n\n| Drink | Probability | Running total | Slice of U it owns |\n|---|---|---|---|\n| Tea | 0.40 | 0.40 | 0 up to 0.40 |\n| Coffee | 0.35 | 0.75 | 0.40 up to 0.75 |\n| Juice | 0.15 | 0.90 | 0.75 up to 0.90 |\n| Water | 0.10 | 1.00 | 0.90 up to 1.00 |\n\nComparing with individual probabilities, none of 0.40, 0.35, 0.15 or 0.10 is bigger than 0.60, so you get no drink at all. With running totals, 0.40 isn't bigger than 0.60, but 0.75 is, so you get **coffee**.\n\nIt works because each drink owns a slice of the line from 0 to 1 whose *width* is its probability. U is equally likely to land anywhere on that line, so coffee gets picked 35% of the time. The individual probability is the width of a slice, while the running total is where the slice ends.\n\nIn Python:\n\n```python\nimport random\n\ndef sample(values, probs):\n    u = random.random()      # draw once\n    total = 0\n    for value, p in zip(values, probs):\n        total += p           # right edge of this slice\n        if u < total:\n            return value\n    return values[-1]        # guards against float round-off\n```\n\nTo check it, call this 100,000 times and see that the fraction of each drink is close to its probability.\n\nYour turn: which drink do you get for U = 0.87, and which running totals did you compare it with along the way?",
+  "ttft_ms": 965,
+  "type": "result",
+  "duration_ms": 15256,
+  "uuid": "183ef1fc-c5a6-4b89-b0cc-4e4bee67d27d",
+  "ttft_stream_ms": 638,
+  "time_to_request_ms": 223,
+  "first_content_frame_ms": 638,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 2052,
+      "cacheReadInputTokens": 103315,
+      "cacheCreationInputTokens": 25557,
+      "webSearchRequests": 0,
+      "costUSD": 0.1330955,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 578,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 25557,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-26T09:36:48.883Z",
+  "written_at": "2026-12-09T22:58:38.849Z"
+}

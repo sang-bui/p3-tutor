@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cheat sheet: continuous inversion</title>
+<style>
+  :root { --bg:#fffdf8; --text:#1f1d1a; --code:#f3efe6; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#171614; --text:#e9e5dc; --code:#23211e; } }
+  body { max-width:40rem; margin:0 auto; padding:2rem 1rem; background:var(--bg); color:var(--text); font-family:Georgia,serif; line-height:1.5; }
+  pre { background:var(--code); padding:0.75rem; overflow-x:auto; }
+  @media print { body { background:#fff; color:#000; } }
+</style>
+</head>
+<body>
+<h1>Continuous inversion</h1>
+<ol>
+  <li>Get the CDF F (integrate the density from the bottom of the support).</li>
+  <li>Check F is 0 at the lower end and 1 at the upper end.</li>
+  <li>Set F(x) = u and solve for x. Keep the root in the support.</li>
+  <li>Code it. <code>random.random()</code> is in [0, 1): avoid log(0) and 0 to a negative power.</li>
+  <li>Test: fraction of samples &le; x0 should be close to F(x0).</li>
+</ol>
+<p><strong>Why it works:</strong> P(F<sup>-1</sup>(U) &le; x) = P(U &le; F(x)) = F(x).</p>
+<h2>Exponential, rate r</h2>
+<pre><code>x = -math.log(1 - random.random()) / r</code></pre>
+<h2>No closed form</h2>
+<p>Use a library inverse (<code>statistics.NormalDist(mu, sigma).inv_cdf(u)</code>, redraw u = 0), or bisect on F(x) - u.</p>
+<p><a href="../lessons/0001-continuous-inversion.html">Back to the lesson</a></p>
+</body>
+</html>

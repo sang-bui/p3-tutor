@@ -1,0 +1,156 @@
+{
+  "duration_api_ms": 325694,
+  "stop_reason": "end_turn",
+  "session_id": "b916ad5b-b4e6-4786-82dc-04441d41e4ae",
+  "total_cost_usd": 0.9270715600000002,
+  "usage": {
+    "input_tokens": 26,
+    "cache_creation_input_tokens": 81437,
+    "cache_read_input_tokens": 797287,
+    "output_tokens": 22954,
+    "output_tokens_details": {
+      "thinking_tokens": 3078
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 81437,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 455,
+        "cache_read_input_tokens": 92187,
+        "cache_creation_input_tokens": 399,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 399
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 34,
+      "outputTokens": 34468,
+      "cacheReadInputTokens": 838545,
+      "cacheCreationInputTokens": 112194,
+      "webSearchRequests": 0,
+      "costUSD": 0.8312430000000001,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 8404,
+      "cacheCreationEphemeral5mInputTokens": 30757,
+      "cacheCreationEphemeral1hInputTokens": 81437,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 269389,
+      "outputTokens": 19796,
+      "cacheReadInputTokens": 207541,
+      "cacheCreationInputTokens": 215330,
+      "webSearchRequests": 3,
+      "costUSD": 0.09582855999999998,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 8398,
+      "cacheCreationEphemeral5mInputTokens": 215330,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 5,
+    "requested": {
+      "background": 0,
+      "foreground": 5,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 5,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "lesson-planner": 1,
+      "web-fetch": 4
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 36,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Your lesson is ready at `lessons/0001-continuous-inversion.html`, with a one-page cheat sheet at `cheatsheets/continuous-inversion.html`.\n\nIt builds from the cumulative table you've already used to solving F(X) = U:\n\n- a short warm-up on cumulative probabilities and range counting\n- the intuition, then why the method gives the right distribution\n- a worked exponential example in Python, then a fill-in-the-blanks problem\n- what to do when you can't solve for x (library inverse or bisection)\n- a final challenge with no steps given\n\nIt's 2,715 words, which fits the 30-minute range at the low end because much of the time goes to solving problems. The plan puts it at 29.5 minutes, so there's little slack. The final challenge (8.5 minutes) is the part most likely to run over, especially if negative exponents are rusty.\n\nThe Devroye book under \"Go further\" is a link from search results that I didn't read, so no teaching in the lesson relies on it.\n\nTry each problem before opening its answer. Ask me about anything that's unclear, or paste your challenge answer and I'll check it strictly. When you explain why F⁻¹(U) has CDF F in your own words, which step feels least obvious?",
+  "ttft_ms": 1151,
+  "type": "result",
+  "duration_ms": 290208,
+  "uuid": "7590fe10-a5df-4cc5-a9a0-6659ec19d6d1",
+  "ttft_stream_ms": 823,
+  "time_to_request_ms": 159,
+  "first_content_frame_ms": 823,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 34,
+      "outputTokens": 34468,
+      "cacheReadInputTokens": 838545,
+      "cacheCreationInputTokens": 112194,
+      "webSearchRequests": 0,
+      "costUSD": 0.8312430000000001,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 8404,
+      "cacheCreationEphemeral5mInputTokens": 30757,
+      "cacheCreationEphemeral1hInputTokens": 81437,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 269389,
+      "outputTokens": 19796,
+      "cacheReadInputTokens": 207541,
+      "cacheCreationInputTokens": 215330,
+      "webSearchRequests": 3,
+      "costUSD": 0.09582855999999998,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 8398,
+      "cacheCreationEphemeral5mInputTokens": 215330,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-26T09:36:48.883Z",
+  "written_at": "2026-12-09T23:08:22.578Z"
+}

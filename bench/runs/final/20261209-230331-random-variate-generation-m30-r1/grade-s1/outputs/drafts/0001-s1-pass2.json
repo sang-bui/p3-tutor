@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s1",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "wrong",
+      "misconception": "M1",
+      "feedback": "Not right, and this is a concept problem, not an arithmetic one: your choice is what you get by holding U up against each outcome's own probability, which has tripped you up in earlier work too. Picture the interval from 0 to 1 as a line that all three outcomes have to share without overlapping. Retry it: which stretch of that line belongs to each outcome, and where does 0.35 land?"
+    },
+    {
+      "id": "q2",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "The final value you gave is right, but it doesn't earn full credit because the reasoning behind it isn't. You set up the right kind of formula and showed your work, but your count of the possible integers is wrong. That's a mistake about counting an inclusive range (you've had trouble with this before), not a multiplication slip. Retry it: write out every value the algorithm is supposed to be able to produce, then test whether your formula can actually reach all of them as U gets close to 1."
+    },
+    {
+      "id": "q3",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "Both of your values are right. The answer is still incomplete, because you gave no reasoning and the question asked you to explain.Without it I can't tell whether you understand what happens here, especially since both values of U are chosen to be awkward ones. Retry it: show what you compared each U against, and say in your own words how you handled a tie."
+    },
+    {
+      "id": "q4",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct. The thing to hold on to is that U never reaches 1, so 4U never reaches 4, and floor turns that continuous stretch into equally sized steps, each landing on one integer."
+    },
+    {
+      "id": "q5",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct. Because U is uniform on [0, 1), the chance it lands in an interval is just that interval's length, which is why a chain of if-statements on U can produce whatever probabilities you design into it."
+    },
+    {
+      "id": "q6",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct, and your ticket analogy captures the reason: the search is asking where one fixed number belongs. Draw a new one at each check and you're asking about a different number every time, so the outcomes no longer come out with the intended probabilities."
+    }
+  ],
+  "summary": "You've got q4, q5 and q6: you can read what a formula or a set of if-statements on U generates, and you know one draw has to carry through the whole search. Two patterns have shown up both here and in your earlier work: in q1, your choice points to treating each outcome's own probability as the threshold U is compared with; in q2, the way you counted the integers in the inclusive range is the problem. Separately, q3 is missing its explanation. Retry q1, q2 and q3 first, then try these two and send everything back together.\n\nPractice 1. A teammate wrote this function for a cache simulator. It is meant to return \"hit\" with probability 0.15, \"stale\" with probability 0.25 and \"miss\" with probability 0.60:\n\ndef lookup():\n    u = random.random()  # uniform on [0, 1)\n    if u < 0.15:\n        return \"hit\"\n    elif u < 0.25:\n        return \"stale\"\n    else:\n        return \"miss\"\n\nWould you use it in your experiment as written? Justify your decision in a sentence or two.\n\nPractice 2. A test harness has to pick a network port from 5200 through 5215, where both of those ports are allowed and every allowed port should be equally likely. Using u = random.random() and math.floor, write the one-line Python expression that does this, and explain how you chose each number in it."
+}

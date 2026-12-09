@@ -1,0 +1,153 @@
+{
+  "duration_api_ms": 32407,
+  "stop_reason": "end_turn",
+  "session_id": "646cd3d8-5268-46fc-99b8-48ccda9cdb6e",
+  "total_cost_usd": 0.1761439,
+  "usage": {
+    "input_tokens": 12,
+    "cache_creation_input_tokens": 28545,
+    "cache_read_input_tokens": 134231,
+    "output_tokens": 3651,
+    "output_tokens_details": {
+      "thinking_tokens": 1385
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 28545,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 1281,
+        "cache_read_input_tokens": 38299,
+        "cache_creation_input_tokens": 1395,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1395
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 12,
+      "outputTokens": 3651,
+      "cacheReadInputTokens": 134231,
+      "cacheCreationInputTokens": 28545,
+      "webSearchRequests": 0,
+      "costUSD": 0.1641371,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 1385,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 28545,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 15098,
+      "outputTokens": 994,
+      "cacheReadInputTokens": 0,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 1,
+      "costUSD": 0.0120068,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 181,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 12,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Yes. The idea is to build a \"roof\" over the density out of tangent lines, sample under the roof, and lower the roof as you learn more about the density.\n\n**The example.** We want a standard normal, `f(x) = exp(-x²/2)`, without the normalizing constant. Its log is `h(x) = -x²/2`. This curve bends downward everywhere, which is what **log-concave** means.\n\n**1. Rejection sampling.** Find a roof `g(x) ≥ f(x)`. Propose x with density proportional to g, then accept it with probability `f(x)/g(x)`. The chance of proposing near x *and* accepting is proportional to `g × f/g = f`, so accepted values have the right distribution.\n\n**2. Build the roof.** A downward-bending curve lies below all its tangent lines. At a point `a`, the tangent is `h(a) + h'(a)(x − a)`. Using a = −1 and a = 1:\n\n```\nleft:   u(x) =  x + 0.5     (for x < 0)\nright:  u(x) = -x + 0.5     (for x > 0)\n```\n\nSince `h ≤ u`, we get `f = exp(h) ≤ exp(u)`. So `g = exp(u)` is our roof, made of exponential pieces.\n\nIn general, neighboring tangents at a and b cross at\n\n`z = [h(b) − h(a) − b·h'(b) + a·h'(a)] / [h'(a) − h'(b)]`\n\n**3. Sample under the roof.** First pick a piece with probability proportional to its area, using discrete inversion as you've practiced. Then draw x within it by **continuous inversion** (solve CDF(x) = V for x).\n\nFor a piece on `[z₀, z₁]` with slope `s ≠ 0`:\n\n`x = (1/s) · ln( exp(s·z₀) + V·[exp(s·z₁) − exp(s·z₀)] )`\n\nHere the two areas are equal, and the formula becomes `x = ln V` on the left and `x = −ln V` on the right.\n\n**4. Accept or reject.** Say we pick the right piece and V = 0.2, so x = 1.609. Then h = −1.295 and u = −1.109. Accept with probability `exp(h − u) = 0.83`.\n\n**5. Adapt.** Add a tangent at any x where you had to compute h. The roof gets tighter there, so fewer later proposals are rejected. Each roof still satisfies step 1, so accepted samples remain exact and independent.\n\n**6. Shortcut (the \"squeeze\").** A concave curve also lies *above* the straight chords joining its points. Call that floor `l(x)`. Draw W uniform on (0,1). If `W ≤ exp(l − u)`, accept immediately without computing h. Otherwise compute h and accept if `W ≤ exp(h − u)`. Outside the outermost points there is no chord, so skip the shortcut.\n\n**For any log-concave density**, only `h` and `h'` change. If the range is unbounded, start with a positive slope on the far left and a negative slope on the far right, so the roof has finite area. This covers one-dimensional, differentiable h. The method is from [Gilks and Wild (1992)](https://khoury.northeastern.edu/home/vip/teach/DMcourse/5_topicmodel_summ/sampling/Gilks-AdaptiveRejectionSampling-1992.pdf).\n\n**Try it:** in the example, the chord from x = −1 to x = 1 is flat at `l(x) = −0.5`. If you propose x = 0.5, what is the probability of accepting it without ever computing h?\n\nThis builds on continuous inversion and basic rejection sampling, which are both on your list to learn. If steps 1 or 3 felt fast, I can make you a lesson on those first, then one where you code this in Python and check the histogram against the normal curve.",
+  "ttft_ms": 1245,
+  "type": "result",
+  "duration_ms": 32687,
+  "uuid": "dcd654b5-03aa-45c4-81ca-71db51930dd2",
+  "ttft_stream_ms": 756,
+  "time_to_request_ms": 197,
+  "first_content_frame_ms": 756,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 12,
+      "outputTokens": 3651,
+      "cacheReadInputTokens": 134231,
+      "cacheCreationInputTokens": 28545,
+      "webSearchRequests": 0,
+      "costUSD": 0.1641371,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 1385,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 28545,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 15098,
+      "outputTokens": 994,
+      "cacheReadInputTokens": 0,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 1,
+      "costUSD": 0.0120068,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 181,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-26T09:36:48.883Z",
+  "written_at": "2026-12-09T22:59:12.121Z"
+}

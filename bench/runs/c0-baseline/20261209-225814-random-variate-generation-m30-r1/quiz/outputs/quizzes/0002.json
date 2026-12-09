@@ -1,0 +1,56 @@
+{
+  "id": "0002",
+  "objective": "O3",
+  "title": "Acceptance-rejection sampling: propose, test, keep or retry",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "You want samples from a target density f(x) = 2x on [0, 1]. Acceptance-rejection draws a candidate Y from an easy proposal density g, here uniform on [0, 1] so g(x) = 1, then draws a separate uniform number U on [0, 1). It accepts Y if U <= f(Y) / (c g(Y)), where c = 2 is a constant. If Y = 0.7 and U = 0.5, what does the algorithm do?",
+      "options": [
+        {"id": "a", "text": "Output 0.7 as the sample"},
+        {"id": "b", "text": "Output 0.5 as the sample"},
+        {"id": "c", "text": "Output 1.4 as the sample"},
+        {"id": "d", "text": "Discard 0.7 and try again"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "numeric",
+      "objective": "O3",
+      "stem": "A sensor's scaled reading has density f(x) = 6x(1 - x) on [0, 1]. You sample it by acceptance-rejection: draw candidates from a uniform proposal density, g(x) = 1 on [0, 1], and keep some of them. This needs a constant c with f(x) <= c g(x) for every x in [0, 1]. What is the smallest c that works? Give a decimal."
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "In acceptance-rejection, a program draws a candidate Y from the proposal density and a uniform number U, then runs the accept test. The test rejects Y. What should the program do next?",
+      "options": [
+        {"id": "a", "text": "Draw new Y, reuse old U"},
+        {"id": "b", "text": "Reuse old Y, draw new U"},
+        {"id": "c", "text": "Draw new Y and new U"},
+        {"id": "d", "text": "Return old Y, skip test"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "numeric",
+      "objective": "O3",
+      "stem": "You sample the density f(x) = 3x^2 on [0, 1] by acceptance-rejection, using a uniform proposal density, g(x) = 1, and the smallest constant c for which f(x) <= c g(x) on [0, 1]. A candidate Y is accepted if U <= f(Y) / (c g(Y)), with U uniform on [0, 1). If the candidate is Y = 0.8, what is the probability that it is accepted? Give a decimal to two places."
+    },
+    {
+      "id": "q5",
+      "type": "numeric",
+      "objective": "O3",
+      "stem": "A simulation of part lifetimes uses acceptance-rejection: it draws candidates from a proposal density g and accepts each with probability f(Y) / (c g(Y)), where f is the target density, f(x) <= c g(x) everywhere, and c = 2.5. On average, how many candidates must be drawn in total to collect 200 accepted samples?",
+      "unit": "candidates"
+    },
+    {
+      "id": "q6",
+      "type": "short",
+      "objective": "O3",
+      "stem": "A programmer wants samples with density f(x) = 2x on [0, 1]. Their code draws Y uniformly on [0, 1] and U uniformly on [0, 1), and accepts Y if U <= f(Y) / c, but they wrongly set c = 1. Looking only between x = 0.5 and x = 1, is the density of the accepted samples rising, flat, or falling? Answer with one word."
+    }
+  ]
+}

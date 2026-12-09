@@ -1,0 +1,121 @@
+{
+  "duration_api_ms": 22803,
+  "stop_reason": "end_turn",
+  "session_id": "dac61596-de6a-47ba-9c78-07f2b603e4a8",
+  "total_cost_usd": 0.16367550000000003,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 29467,
+    "cache_read_input_tokens": 109015,
+    "output_tokens": 3489,
+    "output_tokens_details": {
+      "thinking_tokens": 415
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 29467,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 591,
+        "cache_read_input_tokens": 38264,
+        "cache_creation_input_tokens": 2352,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 2352
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 3489,
+      "cacheReadInputTokens": 109015,
+      "cacheCreationInputTokens": 29467,
+      "webSearchRequests": 0,
+      "costUSD": 0.16367550000000003,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 415,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 29467,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 15,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Alex, I graded your quiz: 3 correct, 2 partly correct and 1 wrong. Feedback for each answer is saved in `grades/0001-s1.json`.\n\n| Question | Verdict | Feedback |\n|---|---|---|\n| q1 | Wrong | The answer is 5. Compare U = 0.35 with the running totals (0.20, 0.50, 1.00), not the individual probabilities. |\n| q2 | Partial | 8 is right, but 4 through 9 is **six** integers (9 − 4 + 1). Using 5, you could never generate 9. |\n| q3 | Partial | 1 and 2 are right, but you didn't explain why. The totals are 0.25, 0.75, 1.00, and you take the first one *strictly* greater than U, so a U that lands on a boundary moves to the next value. |\n| q4 | Correct | `floor(4U)` gives 0 to 3 with equal probability, and adding 3 shifts that to 3 to 6. |\n| q5 | Correct | The probability is the length of the interval: 0.60 − 0.15 = 0.45. |\n| q6 | Correct | Your ticket-and-bucket analogy captures why you draw only one U. |\n\nThe main thing to fix is q1, because continuous inversion also relies on cumulative probability: you'll solve F(X) = U using the CDF.\n\n**Next step:** take the values 1, 2, 3 with probabilities 0.1, 0.3, 0.6. Write down the running totals, then predict the outcome for U = 0.05, 0.25 and 0.55. Send me your answers with your reasoning, and we can check them before moving on to continuous inversion.",
+  "ttft_ms": 841,
+  "type": "result",
+  "duration_ms": 22847,
+  "uuid": "43d9dc04-51c8-4ab4-a95f-09ce0acfa4d0",
+  "ttft_stream_ms": 514,
+  "time_to_request_ms": 28,
+  "first_content_frame_ms": 514,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 3489,
+      "cacheReadInputTokens": 109015,
+      "cacheCreationInputTokens": 29467,
+      "webSearchRequests": 0,
+      "costUSD": 0.16367550000000003,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 415,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 29467,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-26T09:36:48.883Z",
+  "written_at": "2026-12-09T22:58:38.996Z"
+}

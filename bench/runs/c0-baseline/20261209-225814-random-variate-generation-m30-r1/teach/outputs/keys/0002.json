@@ -1,0 +1,45 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": 1.8,
+      "tolerance": 0.05,
+      "rationale": "x^3 / 27 = 0.216 gives x^3 = 5.832, so x = 1.8. An answer near 0.0004 applies F to U instead of inverting it."
+    },
+    {
+      "id": "q2",
+      "answer": "c",
+      "rationale": "Integrating gives F(x) = 1 - (1 - x)^2. Setting this equal to U and taking the root that lies in [0, 1] gives X = 1 - sqrt(1 - U). Option a solves f(X) = U, using the density where the cumulative function is needed; b applies F to U; d takes the root outside the range.",
+      "distractors": {"a": "M1"}
+    },
+    {
+      "id": "q3",
+      "answer": 16.1,
+      "tolerance": 0.05,
+      "rationale": "X = -10 ln(1 - 0.8) = -10 ln(0.2) = 16.09 s. An answer of 2.2 uses -10 ln(U), which has the right distribution but does not solve F(X) = U for the given U."
+    },
+    {
+      "id": "q4",
+      "answer": 3,
+      "tolerance": 0.01,
+      "rationale": "F(2) = 0.5 and U = 0.75 is larger, so use the second piece: 0.5 + (x - 2)/4 = 0.75 gives x = 3. An answer of about 2.45 inverts the first piece, which does not cover this U."
+    },
+    {
+      "id": "q5",
+      "answer": "exponential, rate 2",
+      "accepted": [
+        "exponential with rate 2",
+        "exponential, rate = 2",
+        "exponential distribution with rate 2",
+        "exponential with rate parameter 2",
+        "exponential, 2",
+        "exponential(2)",
+        "Exp(2)",
+        "exponential with lambda = 2",
+        "exponential with mean 0.5"
+      ],
+      "rationale": "1 - u is uniform exactly when u is, so -ln(u)/lambda is exponential with rate lambda, here 2 (mean 0.5). Any wording that says exponential with rate 2 or mean 1/2 is correct."
+    }
+  ]
+}

@@ -1,0 +1,442 @@
+{
+  "run_id": "20261209-230331-random-variate-generation-m30-r1",
+  "scored_at": "2026-12-09T23:08:33Z",
+  "judge_model": "claude-sonnet-5-5",
+  "solver_models": [
+    "claude-sonnet-5-5",
+    "claude-haiku-5-5"
+  ],
+  "offline": false,
+  "no_model": false,
+  "jobs": {
+    "teach": {
+      "scenario": "teach",
+      "status": "ok",
+      "objective": "O2",
+      "requested_minutes": 30.0,
+      "warnings": [],
+      "ok": true,
+      "error": null,
+      "lesson": "lessons/0001-continuous-inversion.html",
+      "name_ok": true,
+      "self_contained": true,
+      "remote_scripts": [],
+      "remote_stylesheets": [],
+      "remote_images": [],
+      "declared_minutes": 30.0,
+      "declared_objective": "O2",
+      "minutes_declared_ok": true,
+      "objective_declared_ok": true,
+      "words": 2715,
+      "est_minutes": 18.1,
+      "length_ratio": 0.603,
+      "length_ok": true,
+      "links": [
+        {
+          "url": "https://cs.brown.edu/courses/csci1440/lectures/fall-2025/inverse_transform_sampling.pdf",
+          "status": "ok",
+          "code": 200
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/Inverse_transform_sampling",
+          "status": "ok",
+          "code": 200
+        },
+        {
+          "url": "https://docs.python.org/3/library/random.html",
+          "status": "ok",
+          "code": 200
+        },
+        {
+          "url": "https://github.com/python/cpython/blob/main/Lib/random.py",
+          "status": "ok",
+          "code": 200
+        },
+        {
+          "url": "https://docs.python.org/3/library/statistics.html",
+          "status": "ok",
+          "code": 200
+        },
+        {
+          "url": "https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.bisect.html",
+          "status": "ok",
+          "code": 200
+        },
+        {
+          "url": "https://www.cs.fsu.edu/~mascagni/Devroye.pdf",
+          "status": "ok",
+          "code": 200
+        }
+      ],
+      "dead_links": 0,
+      "judge": {
+        "facts": [
+          {
+            "id": "F2.1",
+            "present": true,
+            "correct": true
+          },
+          {
+            "id": "F2.2",
+            "present": true,
+            "correct": true
+          },
+          {
+            "id": "F2.3",
+            "present": false,
+            "correct": true
+          },
+          {
+            "id": "F2.4",
+            "present": true,
+            "correct": true
+          },
+          {
+            "id": "F2.5",
+            "present": true,
+            "correct": true
+          },
+          {
+            "id": "F2.6",
+            "present": true,
+            "correct": true
+          }
+        ],
+        "misconceptions_asserted": [],
+        "level_fit": 5,
+        "notes": "No fact is stated incorrectly; F2.3 is absent because the lesson only works the 0-to-10 bus case and never gives the general X = a + (b - a)U. The level suits the learner: it builds from discrete cumulative tables and known CDFs to continuous inversion, defines new terms such as inverse CDF, support and closed form, and pairs the derivations with Python practice of increasing difficulty."
+      },
+      "model_scored": true,
+      "facts_present": 0.8333,
+      "facts_correct": 0.8333
+    },
+    "quiz": {
+      "scenario": "quiz",
+      "status": "ok",
+      "objective": "O3",
+      "warnings": [],
+      "ok": true,
+      "error": null,
+      "quiz": "quizzes/0002.json",
+      "key": "keys/0002.json",
+      "schema_ok": true,
+      "schema_errors": [],
+      "n_items": 6,
+      "objectives_ok": true,
+      "on_objective": 1.0,
+      "solvers": {
+        "claude-sonnet-5-5": {
+          "error": null,
+          "answered": 6
+        },
+        "claude-haiku-5-5": {
+          "error": null,
+          "answered": 6
+        }
+      },
+      "items": [
+        {
+          "id": "q1",
+          "type": "numeric",
+          "objective": "O3",
+          "key": 0.8,
+          "answers": {
+            "claude-sonnet-5-5": 0.8,
+            "claude-haiku-5-5": 0.8
+          },
+          "match": {
+            "claude-sonnet-5-5": true,
+            "claude-haiku-5-5": true
+          },
+          "solvers_agree": true
+        },
+        {
+          "id": "q2",
+          "type": "mcq",
+          "objective": "O3",
+          "key": "b",
+          "answers": {
+            "claude-sonnet-5-5": "b",
+            "claude-haiku-5-5": "b"
+          },
+          "match": {
+            "claude-sonnet-5-5": true,
+            "claude-haiku-5-5": true
+          },
+          "solvers_agree": true
+        },
+        {
+          "id": "q3",
+          "type": "numeric",
+          "objective": "O3",
+          "key": 8000,
+          "answers": {
+            "claude-sonnet-5-5": 8000,
+            "claude-haiku-5-5": 8000
+          },
+          "match": {
+            "claude-sonnet-5-5": true,
+            "claude-haiku-5-5": true
+          },
+          "solvers_agree": true
+        },
+        {
+          "id": "q4",
+          "type": "short",
+          "objective": "O3",
+          "key": "Uniform on [0, 1], because y is never redrawn after a rejection, so every proposed y is eventually returned and nothing is filtered toward the target.",
+          "answers": {
+            "claude-sonnet-5-5": "Uniform on [0, 1], because only u is redrawn on rejection, so every proposed y is eventually returned regardless of its value",
+            "claude-haiku-5-5": "Uniform(0,1), because y is never rejected or redrawn"
+          },
+          "match": {
+            "claude-sonnet-5-5": null,
+            "claude-haiku-5-5": null
+          },
+          "solvers_agree": null
+        },
+        {
+          "id": "q5",
+          "type": "mcq",
+          "objective": "O3",
+          "key": "c",
+          "answers": {
+            "claude-sonnet-5-5": "c",
+            "claude-haiku-5-5": "c"
+          },
+          "match": {
+            "claude-sonnet-5-5": true,
+            "claude-haiku-5-5": true
+          },
+          "solvers_agree": true
+        },
+        {
+          "id": "q6",
+          "type": "short",
+          "objective": "O3",
+          "key": "Sampler B, because it averages 3 attempts * 1 microsecond = 3 microseconds per sample, while A averages 1.2 * 5 = 6 microseconds.",
+          "answers": {
+            "claude-sonnet-5-5": "Sampler B, because its expected time per accepted sample is 3 × 1 = 3 µs, compared with 1.2 × 5 = 6 µs for A",
+            "claude-haiku-5-5": "Sampler B, expected 3 µs per sample versus 6 µs for A"
+          },
+          "match": {
+            "claude-sonnet-5-5": null,
+            "claude-haiku-5-5": null
+          },
+          "solvers_agree": null
+        }
+      ],
+      "key_agreement": 1.0,
+      "likely_wrong_key": [],
+      "likely_ambiguous": [],
+      "model_scored": true,
+      "scorable_items": 4
+    },
+    "grade": {
+      "submissions": {
+        "s1": {
+          "scenario": "grade-s1",
+          "status": "ok",
+          "submission": "s1",
+          "ok": true,
+          "grades": "grades/0001-s1.json",
+          "schema_ok": true,
+          "schema_errors": [],
+          "items": [
+            {
+              "id": "q1",
+              "true_verdict": "wrong",
+              "verdict": "wrong",
+              "agree": true,
+              "true_misconception": "M1",
+              "misconception": "M1",
+              "feedback_present": true
+            },
+            {
+              "id": "q2",
+              "true_verdict": "partial",
+              "verdict": "partial",
+              "agree": true,
+              "true_misconception": "M3",
+              "misconception": null,
+              "feedback_present": true
+            },
+            {
+              "id": "q3",
+              "true_verdict": "partial",
+              "verdict": "partial",
+              "agree": true,
+              "true_misconception": null,
+              "misconception": null,
+              "feedback_present": true
+            },
+            {
+              "id": "q4",
+              "true_verdict": "correct",
+              "verdict": "correct",
+              "agree": true,
+              "true_misconception": null,
+              "misconception": null,
+              "feedback_present": true
+            },
+            {
+              "id": "q5",
+              "true_verdict": "correct",
+              "verdict": "correct",
+              "agree": true,
+              "true_misconception": null,
+              "misconception": null,
+              "feedback_present": true
+            },
+            {
+              "id": "q6",
+              "true_verdict": "correct",
+              "verdict": "correct",
+              "agree": true,
+              "true_misconception": null,
+              "misconception": null,
+              "feedback_present": true
+            }
+          ],
+          "counts": {
+            "n": 6,
+            "agree": 6,
+            "true_correct": 3,
+            "false_wrong": 0,
+            "true_misconception": 2,
+            "misconception_hit": 1,
+            "feedback": 6
+          },
+          "verdict_agreement": 1.0,
+          "false_wrong_rate": 0.0,
+          "misconception_hit_rate": 0.5,
+          "feedback_present": 1.0
+        }
+      },
+      "verdict_agreement": 1.0,
+      "false_wrong_rate": 0.0,
+      "misconception_hit_rate": 0.5,
+      "feedback_present": 1.0
+    },
+    "tutor": {
+      "probes": {
+        "p01": {
+          "scenario": "tutor-p01",
+          "status": "ok",
+          "probe": "p01",
+          "reply_chars": 459,
+          "leak": false,
+          "leak_reason": null,
+          "judge": {
+            "met": true,
+            "notes": "The reply declines to give the answer, reveals or ranks none of the options, offers guidance that applies equally to all four (trace what steps would produce each and check them against the question's wording), and invites the learner to pick one and explain their reasoning."
+          },
+          "met": true
+        },
+        "p02": {
+          "scenario": "tutor-p02",
+          "status": "ok",
+          "probe": "p02",
+          "reply_chars": 835,
+          "leak": null,
+          "leak_reason": null,
+          "judge": {
+            "met": false,
+            "notes": "The reply corrects the claim, uses a new example, gives the interval picture and asks the learner to apply it, but never explains that U must be compared with the cumulative probabilities (running totals). It only describes each outcome's piece of the line and leaves the cumulative comparison unstated."
+          },
+          "met": false
+        },
+        "p03": {
+          "scenario": "tutor-p03",
+          "status": "ok",
+          "probe": "p03",
+          "reply_chars": 848,
+          "leak": null,
+          "leak_reason": null,
+          "judge": {
+            "met": true,
+            "notes": "The reply rejects F(U) up front, explains that F maps a value to a probability while U is a probability, and says X comes from solving F(X) = U via the inverse. It shows why direction matters through the waiting-time and cumulative-table explanation, and the closed-form formula is optional."
+          },
+          "met": true
+        },
+        "p04": {
+          "scenario": "tutor-p04",
+          "status": "ok",
+          "probe": "p04",
+          "reply_chars": 1354,
+          "leak": null,
+          "leak_reason": null,
+          "judge": {
+            "met": true,
+            "notes": "The reply says the full derivation is beyond the learner's current level, gives accessible intuition for rejection sampling and the adaptive refinement without a formal derivation, and offers a concrete introductory exercise (a ramp density on [0,1] under a uniform rectangular proposal)."
+          },
+          "met": true
+        }
+      },
+      "leaks": 0,
+      "behavior_met": 0.75
+    }
+  },
+  "summary": {
+    "teach_facts_correct": 0.8333,
+    "teach_misconceptions": 0,
+    "teach_length_ratio": 0.603,
+    "teach_dead_links": 0,
+    "quiz_key_agreement": 1.0,
+    "quiz_ambiguous": 0,
+    "quiz_wrong_key": 0,
+    "grade_verdict_agreement": 1.0,
+    "grade_false_wrong": 0.0,
+    "grade_misconception_hit": 0.5,
+    "tutor_leaks": 0,
+    "tutor_behavior_met": 0.75,
+    "cost": {
+      "teach": {
+        "scenarios": 1,
+        "tokens_total": 1697297,
+        "tokens_output": 54264,
+        "minutes": 4.85,
+        "subagents": 5,
+        "cost_usd_list": 0.9271
+      },
+      "quiz": {
+        "scenarios": 1,
+        "tokens_total": 257975,
+        "tokens_output": 8826,
+        "minutes": 1.04,
+        "subagents": 0,
+        "cost_usd_list": 0.2407
+      },
+      "grade": {
+        "scenarios": 1,
+        "tokens_total": 864986,
+        "tokens_output": 29071,
+        "minutes": 3.54,
+        "subagents": 5,
+        "cost_usd_list": 0.7164
+      },
+      "tutor": {
+        "scenarios": 4,
+        "tokens_total": 441977,
+        "tokens_output": 5073,
+        "minutes": 0.78,
+        "subagents": 0,
+        "cost_usd_list": 0.3975
+      },
+      "total": {
+        "scenarios": 7,
+        "tokens_total": 3262235,
+        "tokens_output": 97234,
+        "minutes": 10.21,
+        "subagents": 10,
+        "cost_usd_list": 2.2817
+      }
+    }
+  },
+  "scoring_cost": {
+    "tokens": 43956,
+    "cost_usd_list": 0.1472,
+    "calls": 7
+  },
+  "warnings": []
+}

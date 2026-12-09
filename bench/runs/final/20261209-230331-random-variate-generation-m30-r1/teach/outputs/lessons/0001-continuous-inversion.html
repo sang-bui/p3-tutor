@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="p3-minutes" content="30">
+  <meta name="p3-objective" content="O2">
+  <title>Continuous inversion: turning a uniform number into any sample you can solve for</title>
+  <style>
+    :root {
+      --bg: #fffdf8; --text: #1f1d1a; --muted: #6b665e; --rule: #e4dfd4; --accent: #9a4517; --accent-soft: #f7ede4;
+      --warn: #8c2f39; --warn-soft: #f9eaec; --ok: #2f6b3a; --ok-soft: #e7f2e9; --code-bg: #f3efe6;
+      --serif: Charter, "Bitstream Charter", "Iowan Old Style", "Sitka Text", Cambria, Georgia, serif;
+      --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --mono: ui-monospace, "Cascadia Code", "SF Mono", Menlo, Consolas, monospace;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root { --bg: #171614; --text: #e9e5dc; --muted: #a49e93; --rule: #36332e; --accent: #eaa77a; --accent-soft: #2c231d;
+              --warn: #f0a3ac; --warn-soft: #2f1f22; --ok: #9fd3a8; --ok-soft: #1c2a1f; --code-bg: #23211e; }
+    }
+    * { box-sizing: border-box; }
+    html { font-size: 19px; -webkit-text-size-adjust: 100%; }
+    body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--serif); line-height: 1.6; }
+    main { max-width: 40rem; margin: 0 auto; padding: 3rem 1.25rem 4rem; }
+    a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+    h1, h2, h3 { line-height: 1.25; font-weight: 600; }
+    h1 { font-size: 2.1rem; margin: 0.25rem 0 1rem; }
+    h2 { font-size: 1.45rem; margin: 3rem 0 0.75rem; }
+    .kicker, .label, .meta, .section-time, figcaption, summary, th, nav.toc, footer.closing { font-family: var(--sans); }
+    .kicker { font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+    .lead { font-size: 1.15rem; }
+    .meta { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; font-size: 0.85rem; color: var(--muted);
+            border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); padding: 0.5rem 0; margin: 1.5rem 0; }
+    nav.toc { font-size: 0.9rem; margin: 1.5rem 0 2rem; }
+    nav.toc ol { padding-left: 1.2rem; margin: 0.4rem 0 0; }
+    .section-time { font-size: 0.8rem; font-weight: 400; color: var(--muted); margin-left: 0.4rem; white-space: nowrap; }
+    dfn { font-style: normal; font-weight: 600; }
+    .box { border-radius: 6px; padding: 1rem 1.25rem; margin: 1.75rem 0; }
+    .box > :first-child { margin-top: 0; }
+    .box > :last-child { margin-bottom: 0; }
+    .label { display: block; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.4rem; }
+    .mission { background: var(--accent-soft); }
+    .mission .label { color: var(--accent); }
+    .misconception { background: var(--warn-soft); border-left: 4px solid var(--warn); }
+    .misconception .label { color: var(--warn); }
+    .worked, .summary { border: 1px solid var(--rule); }
+    figure { margin: 2rem 0; }
+    figure svg { display: block; width: 100%; height: auto; }
+    figcaption { font-size: 0.85rem; color: var(--muted); margin-top: 0.5rem; }
+    code, pre { font-family: var(--mono); font-size: 0.85em; background: var(--code-bg); border-radius: 4px; }
+    code { padding: 0.1em 0.3em; }
+    pre { padding: 1rem; overflow-x: auto; line-height: 1.45; }
+    pre code { padding: 0; background: none; font-size: 1em; }
+    .math { text-align: center; margin: 0.75rem 0; }
+    .check { border: 1px solid var(--rule); border-radius: 6px; padding: 1rem 1.25rem; margin: 1.75rem 0; }
+    .check .label { color: var(--accent); }
+    .choices { list-style: none; padding: 0; margin: 0.75rem 0 0; display: grid; gap: 0.5rem; }
+    .choices button { width: 100%; text-align: left; font: inherit; font-size: 0.95rem; color: inherit; background: transparent;
+                      border: 1px solid var(--rule); border-radius: 6px; padding: 0.55rem 0.8rem; cursor: pointer; }
+    .choices button:hover { border-color: var(--accent); }
+    .choices button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .choices button.right { border-color: var(--ok); background: var(--ok-soft); }
+    .choices button.wrong { border-color: var(--warn); background: var(--warn-soft); }
+    .feedback { font-size: 0.95rem; margin: 0.6rem 0 0; }
+    .feedback:empty { margin: 0; }
+    textarea { width: 100%; min-height: 5rem; font-family: var(--mono); font-size: 0.85rem; color: inherit; background: transparent;
+               border: 1px solid var(--rule); border-radius: 6px; padding: 0.5rem; }
+    details { margin-top: 0.75rem; }
+    summary { font-size: 0.85rem; color: var(--accent); cursor: pointer; }
+    .go-further li { margin-bottom: 0.6rem; }
+    footer.closing { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--rule); font-size: 0.9rem; color: var(--muted); }
+    @media (max-width: 32rem) { html { font-size: 17px; } h1 { font-size: 1.75rem; } main { padding-top: 2rem; } }
+    @media print {
+      :root { --bg: #fff; --text: #000; --muted: #444; --rule: #ccc; --accent: #000; --accent-soft: #f2f2f2;
+              --warn: #000; --warn-soft: #f2f2f2; --ok: #000; --ok-soft: #fff; --code-bg: #f2f2f2; }
+      html { font-size: 11.5pt; }
+      main { max-width: none; padding: 0; }
+      nav.toc, textarea { display: none; }
+      a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 0.8em; word-break: break-all; }
+      .box, .check, figure, pre { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+<main>
+
+  <header>
+    <div class="kicker">Lesson 1 &middot; 30 minutes</div>
+    <h1>Continuous inversion: from a uniform number to the sample you need</h1>
+    <p class="lead">By the end of this lesson you can take a simple continuous distribution, solve F(X) = U for X, write it as a Python sampler, and test that the sampler is right.</p>
+    <div class="meta">
+      <span>Objective O2: generate continuous random variates using inverse CDFs</span>
+      <span>About 30 minutes</span>
+    </div>
+    <div class="box mission">
+      <span class="label">Why this matters for you</span>
+      <p>A simulation needs waiting times, job lengths and file sizes, but your random number generator only hands you uniform numbers between 0 and 1. Inversion is the most direct way to turn one into the other.</p>
+    </div>
+  </header>
+
+  <nav class="toc" aria-label="In this lesson">
+    <strong>In this lesson</strong>
+    <ol>
+      <li><a href="#warm-up">Warm-up</a></li>
+      <li><a href="#s1">From a table to a curve</a></li>
+      <li><a href="#s2">Why it gives the right distribution</a></li>
+      <li><a href="#worked">Worked example: gaps between requests</a></li>
+      <li><a href="#faded">Your turn, with the steps laid out</a></li>
+      <li><a href="#s3">When you can't solve for x</a></li>
+      <li><a href="#challenge">On your own</a></li>
+      <li><a href="#summary">Summary</a></li>
+    </ol>
+  </nav>
+
+  <section id="warm-up">
+    <h2>Warm-up <span class="section-time">2 min</span></h2>
+    <p>Answer both from memory before opening anything.</p>
+    <div class="check">
+      <span class="label">Recall 1</span>
+      <p>Outcomes A, B and C have probabilities 0.5, 0.3 and 0.2, listed in that order. Your uniform number is u = 0.6. Which outcome do you generate?</p>
+      <details>
+        <summary>Check your answer</summary>
+        <p><strong>B.</strong> The cumulative boundaries are 0.5, 0.8 and 1.0, and the first one above 0.6 is 0.8, which belongs to B. If you compared 0.6 with the individual probabilities 0.5, 0.3, 0.2, that's a concept slip worth catching now: u is always compared with <em>cumulative</em> probability. Today's whole method depends on that.</p>
+      </details>
+    </div>
+    <div class="check">
+      <span class="label">Recall 2</span>
+      <p>How many integers are there from 3 to 7, including both ends?</p>
+      <details>
+        <summary>Check your answer</summary>
+        <p><strong>5</strong>, which is 7 &minus; 3 + 1 (they are 3, 4, 5, 6, 7). Answering 4 drops one endpoint. A <em>continuous</em> interval from 3 to 7 is different: its length is just 4, with no "+1", because we measure length instead of counting points.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="s1">
+    <h2>From a table to a curve <span class="section-time">3.5 min</span></h2>
+    <p>In the warm-up you did something you can picture: put u on a vertical probability scale, then see which outcome's step covers that height. The cumulative table is a staircase, and you read it backwards, from probability to outcome.</p>
+    <p>A continuous distribution is the same picture with the stairs smoothed into a ramp. Say a bus arrives at a time spread evenly over the next 10 minutes. Its CDF is F(x) = x/10: the chance it has arrived by minute x. You draw u = 0.3. At what minute has the probability climbed to 0.3? Solve x/10 = 0.3, so <strong>x = 3</strong>. That 3 is your simulated arrival time.</p>
+
+    <figure>
+      <svg viewBox="0 0 640 300" role="img" aria-labelledby="fig1-title">
+        <title id="fig1-title">A staircase CDF where u = 0.6 selects outcome B, beside a straight-line CDF where u = 0.3 maps to x = 3</title>
+        <g fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M50,40 V240 H290"/>
+          <path d="M380,40 V240 H620"/>
+          <path d="M50,140 H120 M120,80 H190 M190,40 H260" stroke-width="4"/>
+          <path d="M380,240 L600,40" stroke-width="4"/>
+        </g>
+        <g fill="none" stroke-width="2.5" stroke-dasharray="7 5" style="stroke: var(--accent)">
+          <path d="M50,120 H120 V240"/>
+          <path d="M380,180 H446 V240"/>
+        </g>
+        <g fill="currentColor" font-family="system-ui, sans-serif" font-size="18" text-anchor="middle">
+          <text x="170" y="22">Discrete: a staircase</text>
+          <text x="500" y="22">Continuous: a ramp</text>
+          <text x="85" y="263">A</text>
+          <text x="155" y="263">B</text>
+          <text x="225" y="263">C</text>
+          <text x="380" y="263">0</text>
+          <text x="446" y="263" style="fill: var(--accent)">3</text>
+          <text x="600" y="263">10</text>
+          <text x="25" y="126" style="fill: var(--accent)">0.6</text>
+          <text x="355" y="186" style="fill: var(--accent)">0.3</text>
+          <text x="35" y="46">1</text>
+          <text x="365" y="46">1</text>
+          <text x="500" y="290">x (minutes)</text>
+          <text x="170" y="290">outcome</text>
+        </g>
+      </svg>
+      <figcaption>Figure 1. Same move both times: start at height u, go <em>across</em> until you hit the CDF, then go <em>down</em> to read the sample.</figcaption>
+    </figure>
+
+    <p>"Go across, then down" is the <dfn>inverse CDF</dfn>, written F<sup>&minus;1</sup>(u) and also called the quantile function. F takes a value x and returns a probability. F<sup>&minus;1</sup> takes a probability u and returns the value x. So <strong>sampling means solving F(x) = u for x</strong>.</p>
+
+    <div class="box misconception">
+      <span class="label">A common mix-up</span>
+      <p>It's tempting to plug u into F, since F is the formula you were given. But u is a probability, so it belongs on the <em>output</em> side of F. Also never compare u with the density f(x): a density's height is not a probability (it can even exceed 1).</p>
+    </div>
+
+    <div class="check" data-check>
+      <span class="label">Check yourself</span>
+      <p>A value between 0 and 1 has CDF F(x) = x<sup>2</sup>. You draw u = 0.25. What sample do you get? Work it out, then pick.</p>
+      <ul class="choices">
+        <li><button type="button" data-correct="false" data-why="That is F(0.25): you put u into F. u is a height on the probability axis, so set F(x) equal to it and solve for x.">x = 0.0625</button></li>
+        <li><button type="button" data-correct="true" data-why="You solve x² = 0.25 and keep the root between 0 and 1.">x = 0.5000</button></li>
+        <li><button type="button" data-correct="false" data-why="That returns u unchanged, which is only right when F(x) = x. Here the curve is bent, so going across from 0.25 hits it somewhere else.">x = 0.2500</button></li>
+      </ul>
+      <p class="feedback" aria-live="polite"></p>
+      <details>
+        <summary>Hint, if you're stuck or got it wrong</summary>
+        <p>Which side of F(x) = &hellip; does u go on? Try again before reading the answer.</p>
+      </details>
+      <details>
+        <summary>Show the answer</summary>
+        <p><strong>x = 0.5.</strong> Set x<sup>2</sup> = 0.25 and solve. There are two roots, 0.5 and &minus;0.5, but only 0.5 lies between 0 and 1. You can verify it by going forwards: F(0.5) = 0.25, so a quarter of all samples should fall at or below 0.5.</p>
+        <p>Picking 0.0625 means evaluating F when you needed to invert it, which is a concept mistake. Picking 0.25 means skipping the CDF entirely, which would give you a plain uniform sample.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="s2">
+    <h2>Why it gives the right distribution <span class="section-time">4 min</span></h2>
+    <p>Here's the intuition. Take any stretch of x values, say from a to b, and suppose F climbs from 0.5 to 0.7 across it. That means the target distribution should land there 20% of the time.</p>
+    <p>Now what does our method do? It returns an x between a and b exactly when u falls between heights 0.5 and 0.7. A uniform u falls in a band of height 0.2 with probability 0.2. So we land in that stretch 20% of the time, just as we should. Where the CDF is steep, a short stretch of x grabs a tall band of u values, so samples crowd there. Where it's flat-ish, samples are sparse.</p>
+    <p>Now the same thing in three lines. Call the sample X = F<sup>&minus;1</sup>(U). The set of values X can plausibly take is called the <dfn>support</dfn> (0 to 10 for the bus). Assume F is continuous and strictly increasing there. We want to know P(X &le; x):</p>
+    <p class="math">P(X &le; x) = P(F<sup>&minus;1</sup>(U) &le; x)<br>
+    = P(U &le; F(x))<br>
+    = F(x)</p>
+    <ul>
+      <li>Line 1 is just the definition of X.</li>
+      <li>Line 2: F is increasing, so applying it to both sides keeps the inequality's direction. The two events are the same event.</li>
+      <li>Line 3: for a uniform U, P(U &le; p) = p. Here p is the number F(x).</li>
+    </ul>
+    <p>So X has CDF F, which is what "X has the right distribution" means (<a href="https://cs.brown.edu/courses/csci1440/lectures/fall-2025/inverse_transform_sampling.pdf">Brown CSCI 1440 notes, section 3</a>). It's not an approximation, and no draws get thrown away: one uniform in, one sample out.</p>
+
+    <div class="check">
+      <span class="label">Check yourself</span>
+      <p>A program draws U uniformly and returns X = &radic;U. What is P(X &le; 0.6)? Write the number and one sentence saying why.</p>
+      <details>
+        <summary>Hint, if you're unsure</summary>
+        <p>Don't think about X directly. Which values of U make &radic;U &le; 0.6 true?</p>
+      </details>
+      <details>
+        <summary>Show the answer</summary>
+        <p><strong>0.36.</strong> &radic;U &le; 0.6 happens exactly when U &le; 0.36, and a uniform number does that with probability 0.36. Notice that &radic;u is the inverse of F(x) = x<sup>2</sup>, so this program samples from the CDF in the last check.</p>
+        <p>If you said <strong>0.6</strong>, you treated X as uniform; the square root pushes values upward, so fewer than 60% stay below 0.6. That's a concept mistake. If you said <strong>about 0.77</strong>, you took &radic;0.6, applying the transformation to x when you needed to undo it.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="worked">
+    <h2>Worked example: gaps between server requests <span class="section-time">4 min</span></h2>
+    <p>You're load-testing a server. Requests arrive at an average of 2 per second, and you model the gap between them as exponential. For x &ge; 0 its CDF is F(x) = 1 &minus; e<sup>&minus;2x</sup>. The recipe has three moves: <strong>get F, set F(x) = u, solve for x</strong>.</p>
+    <div class="box worked">
+      <span class="label">Solve it</span>
+      <ol>
+        <li><strong>Get F.</strong> Given: 1 &minus; e<sup>&minus;2x</sup>. Quick test: it is 0 at x = 0 and approaches 1 as x grows. Good.</li>
+        <li><strong>Set it equal to u:</strong> 1 &minus; e<sup>&minus;2x</sup> = u.</li>
+        <li><strong>Isolate the exponential:</strong> e<sup>&minus;2x</sup> = 1 &minus; u.</li>
+        <li><strong>Take logs and divide:</strong> x = &minus;ln(1 &minus; u) / 2.</li>
+        <li><strong>Sanity check:</strong> u = 0 gives x = 0. u = 0.5 gives x &asymp; 0.347 seconds, so half of all gaps are shorter than that.</li>
+      </ol>
+    </div>
+    <p>Before reading the code, predict: since 1 &minus; U is just as uniform as U, could we write <code>log(u)</code> instead of <code>log(1 - u)</code>?</p>
+    <p>In distribution, yes: swapping them <a href="https://en.wikipedia.org/wiki/Inverse_transform_sampling">doesn't change what you get</a>. In code, no. Python's <code>random.random()</code> returns numbers in <a href="https://docs.python.org/3/library/random.html">0.0 &le; X &lt; 1.0</a>. It can return exactly 0, and <code>log(0)</code> raises an error. It never returns 1, so <code>1 - u</code> is never 0.</p>
+<pre><code>import math, random
+
+def next_gap(rate=2.0):
+    u = random.random()               # 0 &lt;= u &lt; 1
+    return -math.log(1 - u) / rate    # F inverse
+
+random.seed(1)                        # repeatable run
+n = 100_000
+gaps = [next_gap() for _ in range(n)]
+print(sum(g &lt;= 0.5 for g in gaps) / n)
+print(1 - math.exp(-2 * 0.5))         # F(0.5), about 0.632</code></pre>
+    <p>Reading it from the top: <code>next_gap</code> draws one height u, then goes across and down using the formula you solved for. The <code>rate</code> argument replaces the 2, so the same function works for a busier or quieter server. A higher rate divides by a bigger number, which gives shorter gaps, as it should. To turn gaps into arrival times, keep a running total of them.</p>
+    <p>The last lines are how you <strong>test a sampler</strong>: pick a point x<sub>0</sub>, count the fraction of samples at or below it, and compare with F(x<sub>0</sub>). With 100,000 samples, expect agreement to within about 0.005. A bigger gap means a bug, not bad luck.</p>
+    <p>Each sample costs one uniform and a logarithm. In real projects you'd call <code>random.expovariate(2.0)</code>, and CPython's version is <a href="https://github.com/python/cpython/blob/main/Lib/random.py">this exact formula</a>, with a comment saying <code>1 - random()</code> is there to avoid taking the log of zero. You derive it by hand so you can handle distributions no library offers.</p>
+  </section>
+
+  <section id="faded">
+    <h2>Your turn, with the steps laid out <span class="section-time">4 min</span></h2>
+    <div class="check">
+      <span class="label">Fill in the blanks</span>
+      <p>A job's duration X, in seconds, has <em>density</em> f(x) = x/8 for 0 &le; x &le; 4. This time you aren't handed F. Write down all four before opening anything.</p>
+      <ol>
+        <li>F(x) = the integral of ____ from ____ to x, which equals ____.</li>
+        <li>Set F(x) = u and solve: x = ____. (If there's more than one solution, say which you keep and why.)</li>
+        <li>Complete the code:
+<pre><code>def job_time():
+    u = random.random()
+    return ________</code></pre></li>
+        <li>At u = 0.25 the function returns ____. The fraction of many samples that are at most 1 should be near ____.</li>
+      </ol>
+      <textarea aria-label="Your answers to the four blanks" placeholder="1.&#10;2.&#10;3.&#10;4."></textarea>
+      <details>
+        <summary>Hints, if a line won't come out</summary>
+        <p>Step 1: the CDF accumulates density from the lowest possible value. Check that your F gives 0 at x = 0 and 1 at x = 4. Step 4: one blank uses F<sup>&minus;1</sup> and the other uses F. Fix your work before opening the solution.</p>
+      </details>
+      <details>
+        <summary>Show the solution</summary>
+        <p><strong>1.</strong> Integrate t/8 from 0 to x: F(x) = x<sup>2</sup>/16. At 4 that's 16/16 = 1, so it checks out.</p>
+        <p><strong>2.</strong> x<sup>2</sup>/16 = u gives x<sup>2</sup> = 16u, so x = 4&radic;u. Keep the positive root: &minus;4&radic;u is outside the support, since a job can't take negative time.</p>
+        <p><strong>3.</strong> <code>return 4 * math.sqrt(u)</code>. Here u = 0 is harmless: it just returns 0.</p>
+        <p><strong>4.</strong> At u = 0.25: 4 &times; 0.5 = <strong>2</strong>. The fraction at most 1 is F(1) = <strong>1/16 = 0.0625</strong>.</p>
+        <p><strong>Does it make sense?</strong> The density x/8 rises with x, so long jobs are more common than short ones. Only about 6% of jobs finish within the first second, even though that second is a quarter of the range. And u = 0.25 lands at 2 seconds: a quarter of jobs take up to half the maximum time. The square root does this by pushing uniform numbers toward the high end.</p>
+        <p><strong>If you missed one:</strong> inverting x/8 to get x = 8u is a concept mistake, because inversion uses the CDF, never the density. Writing x = &radic;(16u) is the same answer as 4&radic;u. Writing 16&radic;u is an algebra slip, and testing u = 1 exposes it, since the result should be 4.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="s3">
+    <h2>When you can't solve for x <span class="section-time">1.5 min</span></h2>
+    <p>So far, algebra gave us a formula for x. That's called a <dfn>closed-form</dfn> inverse. Many distributions don't have one. The normal is the classic case: even its CDF is an integral you <a href="https://en.wikipedia.org/wiki/Inverse_transform_sampling">can't work out as a formula</a>. You have two practical ways to still use inversion.</p>
+    <p><strong>1. Use a library inverse.</strong> Python's <a href="https://docs.python.org/3/library/statistics.html"><code>NormalDist.inv_cdf(p)</code></a> finds the x with P(X &le; x) = p:</p>
+<pre><code>from statistics import NormalDist
+u = random.random()
+while u == 0:              # 0 has no finite inverse
+    u = random.random()
+x = NormalDist(100, 15).inv_cdf(u)</code></pre>
+    <p><strong>2. Solve F(x) = u numerically</strong> by <dfn>bisection</dfn>. Start with an interval that contains the answer, check F at the midpoint, keep the half where F crosses u, and repeat (<a href="https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.bisect.html">SciPy has a routine</a> that finds where F(x) &minus; u hits zero). About 30 halvings shrink the interval roughly a billionfold, but that's about 30 evaluations of F for <em>every</em> sample.</p>
+    <p>For example, with u = 0.3 on the bus ramp F(x) = x/10, start with the interval 0 to 10. The midpoint 5 has F = 0.5, which is too high, so keep 0 to 5. The next midpoint, 2.5, has F = 0.25, which is too low, so keep 2.5 to 5. Each step traps x = 3 in an interval half as wide. You'd never do this for the bus, but it works for any continuous, increasing F you can evaluate.</p>
+    <p>When that's too slow, other methods can be <a href="https://en.wikipedia.org/wiki/Inverse_transform_sampling">preferable</a>. One is acceptance-rejection, which gets its own lesson.</p>
+  </section>
+
+  <section id="challenge">
+    <h2>On your own <span class="section-time">8.5 min</span></h2>
+    <div class="check">
+      <span class="label">Challenge</span>
+      <p>Your load test needs file sizes in MB. They have density f(x) = 3/x<sup>4</sup> for x &ge; 1, and 0 otherwise.</p>
+      <p>Write a Python function that returns one file size using only <code>random.random()</code> as its source of randomness. Then give one probability your samples should match, so someone else can tell whether your function is right. Add a sentence of reasoning for each.</p>
+      <textarea aria-label="Your answer to the challenge" placeholder="Your work, your function and your test"></textarea>
+      <details>
+        <summary>Done? First test your answer (not the solution)</summary>
+        <p>Feed u = 0.875 into your formula. You should get 2. If you get about 1.05, your formula may use u where the direct derivation has 1 &minus; u; that can still have the right distribution, but check what it does when u = 0. Anything else: go back and find the step that broke.</p>
+      </details>
+      <details>
+        <summary>Show a solution and what a good answer covers</summary>
+        <p><strong>CDF.</strong> The support starts at 1, so integrate from there: F(x) = &int;<sub>1</sub><sup>x</sup> 3t<sup>&minus;4</sup> dt = [&minus;t<sup>&minus;3</sup>]<sub>1</sub><sup>x</sup> = 1 &minus; x<sup>&minus;3</sup>. It is 0 at x = 1 and approaches 1 for huge x.</p>
+        <p><strong>Invert.</strong> 1 &minus; x<sup>&minus;3</sup> = u, so x<sup>&minus;3</sup> = 1 &minus; u, so x = (1 &minus; u)<sup>&minus;1/3</sup>.</p>
+<pre><code>def file_size():
+    u = random.random()
+    return (1 - u) ** (-1 / 3)</code></pre>
+        <p>This works because F<sup>&minus;1</sup> of a uniform number has CDF F, so the sizes follow your density exactly. It's also safe: u is below 1, so 1 &minus; u is never 0 and the negative power is always defined. When u = 0 you get the smallest file, 1 MB, and as u approaches 1 the size grows without limit, matching a support with no upper end.</p>
+        <p><strong>Test.</strong> P(X &le; 2) = F(2) = 1 &minus; 1/8 = 0.875, so about 87.5% of many samples should be 2 MB or less. Any other x &ge; 1 with its correct F(x) is just as good.</p>
+        <p><strong>A defensible alternative:</strong> <code>(1 - random.random()) ** (-1/3)</code> in one line is the same thing. <code>u ** (-1/3)</code> has the right distribution in theory, but crashes with <code>ZeroDivisionError</code> if u = 0, so you'd have to redraw zeros.</p>
+        <p><strong>Where did yours differ?</strong></p>
+        <ul>
+          <li><em>Integrated from 0</em> (concept): the integral blows up there, and sizes below 1 are impossible. Start at the bottom of the support.</li>
+          <li><em>Solved 3/x<sup>4</sup> = u</em> (concept): that inverts the density. u is a cumulative probability, so it pairs with F.</li>
+          <li><em>Lost a sign or got exponent 3 or &minus;3</em> (algebra slip): plug in u = 0. You must get the smallest size, 1.</li>
+          <li><em>Used u<sup>&minus;1/3</sup></em> (implementation slip): right idea, unsafe endpoint.</li>
+        </ul>
+        <p><strong>Self-check:</strong></p>
+        <ol>
+          <li>F = 1 &minus; x<sup>&minus;3</sup>, built by integrating from 1.</li>
+          <li>The function solves F(x) = u and can't crash on any u that <code>random()</code> returns.</li>
+          <li>Your test compares a fraction of samples with F at some point, not with the density.</li>
+        </ol>
+      </details>
+    </div>
+  </section>
+
+  <section id="summary">
+    <h2>Summary <span class="section-time">1.5 min</span></h2>
+    <div class="box summary">
+      <ul>
+        <li>To sample: get F, set F(x) = u, solve for x, keep the solution in the support.</li>
+        <li>It works because F<sup>&minus;1</sup>(U) &le; x exactly when U &le; F(x), which has probability F(x).</li>
+        <li><code>random.random()</code> can give 0 but not 1, so watch your logs and divisions.</li>
+        <li>Test by comparing sample fractions with F. No closed form? Use a library inverse or bisection.</li>
+      </ul>
+    </div>
+    <div class="check">
+      <span class="label">Say it in your own words</span>
+      <p>In two sentences, without scrolling up: why does F<sup>&minus;1</sup>(U) have CDF F?</p>
+      <textarea aria-label="Your explanation"></textarea>
+      <details>
+        <summary>Compare with a model answer</summary>
+        <p>Because F is increasing, the sample is at most x exactly when the uniform number is at most F(x). A uniform number on 0 to 1 is at most F(x) with probability F(x), so the sample's CDF is F. A good answer needs both halves: the matching events <em>and</em> the uniform property.</p>
+        <p>If yours only said "because we inverted the CDF", that names the method without explaining it. Try again using the words "exactly when", then check that you said where the probability F(x) comes from.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="further" class="go-further">
+    <h2>Go further</h2>
+    <p><strong>Read next:</strong> <a href="https://cs.brown.edu/courses/csci1440/lectures/fall-2025/inverse_transform_sampling.pdf">Brown CSCI 1440, "Sampling from a Probability Distribution"</a>. Section 3 is a short version of today's proof with the exponential example. (Its section 1 defines "quantile" the reverse of the usual way, so skip that.)</p>
+    <ul>
+      <li><a href="https://en.wikipedia.org/wiki/Inverse_transform_sampling">Wikipedia: Inverse transform sampling</a>: the generalized inverse, for CDFs with flat stretches or jumps.</li>
+      <li><a href="https://www.cs.fsu.edu/~mascagni/Devroye.pdf">Devroye, <em>Non-Uniform Random Variate Generation</em></a>: the standard reference, for implementing numerical inversion.</li>
+      <li><a href="https://docs.python.org/3/library/random.html">Python <code>random</code> documentation</a>: the built-in samplers.</li>
+    </ul>
+    <p>Piecewise CDFs, such as the triangular distribution, use today's recipe with an <code>if</code> on u to pick the piece.</p>
+  </section>
+
+  <footer class="closing">
+    <p>Anything unclear? Ask me in the chat. Paste your challenge answer if you want it checked strictly.</p>
+  </footer>
+
+</main>
+<script>
+  document.querySelectorAll("[data-check]").forEach(function (box) {
+    var buttons = box.querySelectorAll("button[data-correct]");
+    var out = box.querySelector(".feedback");
+    buttons.forEach(function (button) {
+      button.addEventListener("click", function () {
+        buttons.forEach(function (b) { b.classList.remove("right", "wrong"); });
+        var right = button.getAttribute("data-correct") === "true";
+        button.classList.add(right ? "right" : "wrong");
+        if (out) { out.textContent = (right ? "Yes. " : "Not quite. ") + (button.getAttribute("data-why") || ""); }
+      });
+    });
+  });
+</script>
+</body>
+</html>

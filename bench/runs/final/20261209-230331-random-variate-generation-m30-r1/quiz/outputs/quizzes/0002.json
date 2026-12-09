@@ -1,0 +1,57 @@
+{
+  "id": "0002",
+  "objective": "O3",
+  "title": "Acceptance-Rejection Sampling",
+  "items": [
+    {
+      "id": "q1",
+      "type": "numeric",
+      "objective": "O3",
+      "stem": "You are simulating a delay X (in seconds) with density f(x) = (x + 1)/4 for 0 <= x <= 2. You use acceptance-rejection: propose Y uniformly on [0, 2], so g(y) = 1/2, draw U uniformly on [0, 1), and accept Y if U <= f(Y) / (c g(Y)), where c is the smallest constant with f(x) <= c g(x) on the whole interval. Your program tries these (Y, U) pairs in order: (0.2, 0.55), (1.1, 0.80), (0.8, 0.50), (1.7, 0.30). What is the first delay it returns, in seconds?",
+      "unit": "s"
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "A game should drop items A, B and C with probabilities 0.20, 0.30 and 0.50. The only generator you can call proposes A, B and C with probabilities 0.50, 0.30 and 0.20. You accept or reject each proposal, and after a rejection you ask for a new one. You want the target probabilities with as few rejections as possible. With what probabilities should you accept a proposed A, B and C, in that order?",
+      "options": [
+        {"id": "a", "text": "A: 0.20, B: 0.30, C: 0.50"},
+        {"id": "b", "text": "A: 0.16, B: 0.40, C: 1.00"},
+        {"id": "c", "text": "A: 0.40, B: 1.00, C: 1.00"},
+        {"id": "d", "text": "A: 0.40, B: 0.60, C: 1.00"}
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "numeric",
+      "objective": "O3",
+      "stem": "You need 1000 samples from the density f(x) = 4x^3 on [0, 1]. You use acceptance-rejection with a Uniform(0, 1) proposal and the smallest valid bounding constant c. Each attempt calls random.random() once to propose a value and once more for the accept test. What is the expected total number of calls to random.random() needed to get all 1000 samples?",
+      "unit": "calls"
+    },
+    {
+      "id": "q4",
+      "type": "short",
+      "objective": "O3",
+      "stem": "A classmate wants samples from the density f(x) = 3x^2 on [0, 1] and writes this Python code:\n\ny = random.random()\nu = random.random()\nwhile u > y**2:\n    u = random.random()\nreturn y\n\nWhat distribution do the returned values actually have, and why? Answer in one or two sentences."
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "You want samples from f(x) = 2x on [0, 1] using a Uniform(0, 1) proposal Y. To reduce rejections, you set c = 1.5 and accept Y whenever U <= f(Y)/c, where U is uniform on [0, 1). What is the shape of the density of the accepted values?",
+      "options": [
+        {"id": "a", "text": "It rises in proportion to x over all of [0, 1], exactly matching the target"},
+        {"id": "b", "text": "It rises in proportion to x up to 0.75, then drops to zero from there to 1"},
+        {"id": "c", "text": "It rises in proportion to x up to 0.75, then stays flat from there to 1"},
+        {"id": "d", "text": "It rises in proportion to x up to 0.75, then rises more steeply up to 1"}
+      ]
+    },
+    {
+      "id": "q6",
+      "type": "short",
+      "objective": "O3",
+      "stem": "You can sample the same target distribution with either of two correct acceptance-rejection samplers. Sampler A has bounding constant c = 1.2 and each attempt (accepted or not) takes 5 microseconds. Sampler B has bounding constant c = 3 and each attempt takes 1 microsecond. Which would you use to generate millions of samples as quickly as possible, and why? Answer in one or two sentences."
+    }
+  ]
+}

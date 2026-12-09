@@ -1,0 +1,39 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "a",
+      "rationale": "The threshold is f(0.7) / (2 x 1) = 1.4 / 2 = 0.7, and U = 0.5 <= 0.7, so the candidate Y = 0.7 is the output. Choosing 0.5 returns the test number instead of the candidate, 1.4 returns the density value, and discarding means the test was computed or compared wrongly."
+    },
+    {
+      "id": "q2",
+      "answer": 1.5,
+      "tolerance": 0.005,
+      "rationale": "With g = 1, the smallest c is the maximum of f. 6x(1 - x) peaks at x = 0.5, where it equals 1.5. An answer of 6 reads off the coefficient, and 1 uses the area under f instead of its greatest height."
+    },
+    {
+      "id": "q3",
+      "answer": "c",
+      "rationale": "Each trial needs a fresh, independent candidate and test number. Reusing a U that just caused a rejection biases the next trial, and redrawing only U lets any candidate with f(Y) > 0 pass eventually, so the output follows the proposal instead of the target."
+    },
+    {
+      "id": "q4",
+      "answer": 0.64,
+      "tolerance": 0.005,
+      "rationale": "The maximum of 3x^2 on [0, 1] is c = 3, so the acceptance probability is 3(0.8^2) / 3 = 0.64. An answer of 1.92 is f(0.8) without dividing by c; 0.33 is the overall acceptance rate 1/c, not the rate for this candidate."
+    },
+    {
+      "id": "q5",
+      "answer": 500,
+      "tolerance": 0.5,
+      "rationale": "A candidate is accepted with overall probability 1/c = 0.4, so each accepted sample takes c = 2.5 candidates on average, and 200 x 2.5 = 500. An answer of 80 multiplies by the acceptance probability instead of dividing."
+    },
+    {
+      "id": "q6",
+      "answer": "flat",
+      "accepted": ["it is flat", "flat.", "constant", "level", "uniform"],
+      "rationale": "For x >= 0.5, f(x) / 1 >= 1, so every candidate there is accepted and the accepted density follows the uniform proposal, which is flat. An answer of rising assumes the test still reproduces f even though c g(x) does not cover f."
+    }
+  ]
+}
