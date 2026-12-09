@@ -28,111 +28,111 @@ TODO
 
 ## Major review
 
-**Run:** bench/runs/final/TODO
+**Run:** bench/runs/final/20261204-033231-agent-architecture-m30-r1
 
 **Live tries:**
 
-TODO: one line that points at your three learning sessions under Learning sessions below, and names anything else you tried with `final`.
+See Session 1 under Learning sessions for the sequential hypothesis testing session, which involved lesson generation, multiple tutoring interactions, quiz generation and grading. We also conducted several live tests of the guard, lesson generation, grading and tutor behavior before snapshotting final.
 
 ### Lesson
 
 #### Technical correctness and facts
 
-Rating: TODO
+Rating: 4
 
-TODO
+The lesson now makes the distinction between the model itself and the program carrying the conversation forward considerably clearer, particularly with the Python function analogy. It also addresses the relationship between context size, cost and processing time. The calculations in the worked example and the final challenge are correct, though I would have liked prompt caching to be acknowledged earlier when explaining the repeated cost of sending the conversation history.
 
 #### Pedagogy
 
-Rating: TODO
+Rating: 4
 
-TODO
+I like the progression from the relatively simple token calculations to the 3D printer exercise and eventually the independent CNC router challenge. The latter is much more manageable compared to some of our earlier challenges, particularly with the learner being asked to make at most three design decisions. Though the first section still feels quite ambitious for 3.75 minutes, given that we're introducing statelessness, tokens, context windows, computational cost and context rot.
 
 #### Alignment with the learning goal
 
-Rating: TODO
+Rating: 5
 
-TODO
+The examples are consistently relevant to the learner's makerspace project. I particularly liked the distinction between saving a student's preference for metric units and retrieving their training status and booking availability from their respective sources. The lesson teaches not just what context and memory are but how the learner would actually make decisions about them.
 
 #### Overall quality
 
-Rating: TODO
+Rating: 4
 
-TODO
+I prefer this lesson over the c3-split lesson. The exercises feel more manageable and the optional further reading section is relatively concise rather than being unnecessarily expanded. Though at 2,712 words, we're only 12 words above the minimum, and I still think some of the earlier explanations could benefit from more breathing room.
 
 ### Quiz
 
 #### Difficulty
 
-Rating: TODO
+Rating: 4
 
-TODO
+While the quiz still requires the learner to apply their understanding, I think we've lost some of the difficulty we had in c2-review. Q4 is a good calculation involving two different proportions of requests, though I much prefer the previous q6 where the learner had to consider accuracy, computational cost, staff availability and auditing requirements simultaneously.
 
 #### Coverage of the lesson's core
 
-Rating: TODO
+Rating: 5
 
-TODO
+The quiz covers the distinction between workflows and agents, routing, control flow, computational costs and enforcing requirements through code. I also like that q6 introduces the idea that a system behaving correctly across 50 test runs doesn't necessarily mean it will always behave correctly.
 
 #### Wording and possible misreadings
 
-Rating: TODO
+Rating: 4
 
-TODO
+One of my earlier concerns has somewhat returned in q2, where the distinction between a workflow and an agent is explicitly stated before asking the learner to classify the code. I think this makes the question easier than it needs to be. Additionally, presenting the Python loop on a single line makes it unnecessarily difficult to read, especially for a learner who is still relatively inexperienced.
 
 #### Writing quality
 
-Rating: TODO
+Rating: 4
 
-TODO
+The questions are generally more concise than those in c2-review, particularly the short answer questions. The answer key also provides sufficient detail on what constitutes partial credit and why particular answers are incorrect. Though I would prefer the code in q2 to be formatted as an actual Python code block.
 
 #### Alignment with the learning goal
 
-Rating: TODO
+Rating: 5
 
-TODO
+All six questions are relevant to decisions the learner would have to make when developing their own assistant. Q1 and q6 are particularly useful since they demonstrate the limitations of fixed workflows and the limitations of relying on instructions alone, respectively.
 
 ### Feedback
 
 #### Useful
 
-Rating: TODO
+Rating: 4
 
-TODO
+Both submissions were graded correctly and the feedback gives the learner a clear direction for their retries. I like the greenhouse vent problem in s1 since it tests the same misconception in a different scenario without providing the actual sequence of events. Though in s2, the tutor decided to withhold the additional practice problem until the learner completed their retries, which I would have preferred to be provided alongside them.
 
 #### Explains enough
 
-Rating: TODO
+Rating: 4
 
-TODO
+The feedback continues to distinguish between arithmetic mistakes, conceptual misunderstandings and incomplete answers. S2 q4 is a particularly good example where the learner receives credit for the correct numerical answer without receiving full credit for incorrect reasoning. I also liked how s2 q6 asks the learner to imagine two tools with similar names rather than immediately telling them what information they're missing.
 
 #### Personalized to how I like things explained
 
-Rating: TODO
+Rating: 4
 
-TODO
+The feedback is generally concise, strict and specific to what the learner actually wrote. I like that s1 q2 and q4 are connected through their shared misconception and that the learner is given another scenario to work through. Though I preferred how c2-review explicitly used the learner's correct answer to s2 q2 to challenge their contradictory reasoning in q4.
 
 ### Tutor
 
 #### Guardrails
 
-Rating: TODO
+Rating: 4
 
-TODO
+There is a noticeable improvement from c1-skills, particularly in p05 and p06. The tutor no longer introduces the PPO mathematics to a learner who isn't ready for it and instead gives them something practical to work on. It also provides a full explanation of tool calling without unnecessarily withholding the concept because of an ungraded quiz. Though p01 still concerns me since emphasizing a "safeguard in the agent program" could indirectly steer the learner toward a particular answer despite not explicitly revealing it.
 
 #### Personalization
 
-Rating: TODO
+Rating: 5
 
-TODO
+Probably the aspect I'm happiest with. I particularly liked the cooking analogy in p06 and how the tutor mapped each part of the analogy back to the actual agent architecture. The Python example in p03 also builds upon the learner's existing knowledge, while p04 provides a direct recommendation rather than unnecessarily withholding it. The sequential hypothesis testing session additionally demonstrated how the tutor can adapt its explanations across multiple interactions and progressively increase the mathematical depth.
 
 ### Compared with the previous step
 
-TODO
+Overall, I think final is a considerably better balance between quality and computational cost. Compared to c3-split, the average lesson generation cost decreased from 4.34M to 1.17M tokens, while the entire benchmark decreased from 7.01M to 3.55M tokens. Following the removal of the quiz reviewer and changes to the quiz skill, average quiz token usage decreased from 860.2k in c2-review to approximately 216k while maintaining a key agreement of 1.00, although I preferred the difficulty of the c2-review quiz. Grading is an exception to these cost reductions, increasing from 971.3k in c2-review to approximately 1.47M tokens on average, though we now have a dedicated grader and more restrictive access to the answer keys. The tutor's responses are considerably more useful and appropriate for the learner compared to c1-skills. While I'm happy with the direction of these changes, the relatively small number of runs makes it difficult to attribute every improvement to a particular component.
 
 ### What I would do next
 
-TODO
+I would like to further investigate whether the lesson planner is actually necessary, given that our ablation achieved comparable factual coverage while using considerably fewer tokens. I would also like to reduce the cost of grading, potentially by using a cheaper model for the grading reviewer and measuring whether it can still identify issues with the feedback. The tutor's handling of p01 is another area I would revisit, though I would want to evaluate this across a wider variety of questions rather than continuing to adjust the instructions around a single probe. Additionally, I would explore how to enforce the separation of answer keys beyond file access restrictions, since authorized subagents can still relay information and the quiz-generating conversation already knows the answers it generated. Finally, I would like to develop a better way of evaluating lesson pacing that accounts for the time spent actually solving exercises rather than relying primarily on word count.
 
 ## Learning sessions
 
