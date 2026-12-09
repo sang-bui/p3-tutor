@@ -96,7 +96,7 @@ The bench's judge scored your lessons' facts and your tutor's replies.
 Label ten of the items it judged yourself, before you look at its verdicts.
 On how many of the ten did you agree with it, and what was one disagreement about?
 
-TODO: your answer to prompt 8.
+The ten labels agreed with the judge on 8 of 10 decisions, with 4 of 5 agreements for both tutor behavior and lesson facts. In final's p03, I considered the explanation of the assumptions sufficient, though I understand the judge's reasoning that the tutor didn't provide a concrete way for the learner to assess those assumptions. Interestingly, the opposite occurred with the baseline's F2.4, where the judge accepted the explanation of the t-distribution despite the lesson not explicitly stating that the distribution holds under the null hypothesis. These disagreements could eliminate the difference in factual coverage on our test topic and increase final's tutor behavior score from 0.50 to 0.75, which makes me hesitant to draw strong conclusions from the automated scores alone.
 
 ---
 
