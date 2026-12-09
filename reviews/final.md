@@ -146,19 +146,19 @@ I asked the tutor for a 30-minute introductory lesson on sequential hypothesis t
 
 ### Session 2
 
-**Date:** TODO
+**Date:** 2026-12-09
 
-**Topic:** TODO
+**Topic:** hypothesis-testing-mean — Capped sequential hypothesis testing and Monte Carlo simulation
 
-TODO
+I asked the tutor to continue from the previous session, and it was able to identify gaps in the earlier discussion through my existing learning records without requiring me to explain everything again. I liked how it broke down the mathematical justification for the SPRT into individual questions before transitioning into a practical Python simulation. The simulation showed that imposing a cap of 100 observations reduced the estimated power from 80.62% to 73.58%, with 150 being the smallest cap tested that achieved the desired power of at least 78%. Though I would like the tutor to independently verify numerical results before recording them as evidence of learning.
 
 ### Session 3
 
-**Date:** TODO
+**Date:** 2026-12-09
 
-**Topic:** TODO
+**Topic:** hypothesis-testing-mean — SPRT boundary calibration and Monte Carlo uncertainty
 
-TODO
+I continued from the previous session by investigating how adjusting the decision boundaries affects both Type I error and statistical power. I liked how the tutor transitioned from identifying unused Type I error to exploring whether we could recover some of the power lost through truncation. Lowering the upper boundary from 2.773 to 2.55 increased the estimated power from approximately 79% to 80.049%, while keeping the estimated Type I error below 5%. The tutor also addressed the uncertainty associated with Monte Carlo estimates and emphasized the importance of using a different random seed to validate the selected boundaries.
 
 ## Test topics
 
