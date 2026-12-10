@@ -43,7 +43,7 @@ I think the planner helped to an extent, particularly with allocating 17.5 minut
 
 **Live tries:**
 
-TODO
+None for this step. As it is optional according to the checks.
 
 ### Lesson
 
