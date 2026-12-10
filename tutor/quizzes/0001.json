@@ -1,0 +1,45 @@
+{
+  "id": "0001",
+  "objective": "O1",
+  "title": "Sequential testing in A/B tests and deployments",
+  "items": [
+    {
+      "id": "q1",
+      "type": "numeric",
+      "objective": "O1",
+      "stem": "An A/B test runs Wald's SPRT on a new button, with H0: click rate 0.20, H1: click rate 0.30, alpha = 0.05 and beta = 0.10, using Wald's approximate boundaries and independent visitors. After 30 visitors there are 12 clicks and 18 non-clicks, and no boundary has been crossed so far. What is the smallest number of additional consecutive clicks that would make the test stop and accept H1? Answer with a whole number.",
+      "unit": "visitors"
+    },
+    {
+      "id": "q2",
+      "type": "numeric",
+      "objective": "O1",
+      "stem": "A payment service deployment is monitored with Wald's SPRT: H0: failure rate 0.02, H1: failure rate 0.08, alpha = 0.05, beta = 0.20, independent requests. The release is in fact bad, with a true failure rate of 0.08. Ignoring overshoot and using Wald's approximate boundaries and the target error rates, estimate the expected number of requests before the test stops. Answer to the nearest whole request.",
+      "unit": "requests"
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O1",
+      "stem": "An SPRT was launched with H0: conversion 0.10 and H1: conversion 0.15. After 80 visitors the observed rate is 0.14 and no boundary has been crossed. A teammate proposes changing H1 to 0.14, recomputing the score from the first visitor, and keeping the same boundaries. Which assessment is correct?",
+      "options": [
+        {"id": "a", "text": "It stays valid, because the boundaries depend only on the chosen alpha and beta values"},
+        {"id": "b", "text": "It stays valid, because recomputing from the first visitor treats all of the data consistently"},
+        {"id": "c", "text": "It loses its guarantee, because the alternative was picked using the very data being scored"},
+        {"id": "d", "text": "It loses only some power, because changing the alternative cannot affect the false positive rate"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "short",
+      "objective": "O1",
+      "stem": "A canary SPRT with H0: error rate 0.01 and H1: error rate 0.05 stops early and accepts H1. At that moment 4 of 40 requests have failed, and the incident report states that 10% is an unbiased estimate of the new release's error rate. Do you agree with that statement? Give your decision and the reason in one or two sentences."
+    },
+    {
+      "id": "q5",
+      "type": "short",
+      "objective": "O1",
+      "stem": "Two teams run A/A tests, so there is no true difference. Each applies an ordinary two-sided z-test at the nominal 5% level to its accumulating data and stops at the first significant look. Team A looks at 200, 400, 600, 800 and 1000 users; Team B looks at 960, 970, 980, 990 and 1000 users. Which team has the higher chance of a false positive? Give your choice and the reason in one or two sentences."
+    }
+  ]
+}

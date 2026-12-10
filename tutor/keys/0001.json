@@ -1,0 +1,38 @@
+{
+  "id": "0001",
+  "items": [
+    {
+      "id": "q1",
+      "answer": 2,
+      "tolerance": 0,
+      "rationale": "A click adds ln(1.5) = 0.4055, a non-click ln(0.7/0.8) = -0.1335, and b = ln(0.90/0.05) = 2.890. S = 12(0.4055) + 18(-0.1335) = 2.462. The gap 0.428 divided by 0.4055 is 1.06, so 2 clicks are needed. An answer of 1 rounds down; about 8 measures from zero instead of the current score."
+    },
+    {
+      "id": "q2",
+      "answer": 36,
+      "tolerance": 1,
+      "rationale": "a = ln(0.20/0.95) = -1.558, b = ln(0.80/0.05) = 2.773. Steps: ln 4 = 1.386 and ln(0.92/0.98) = -0.0632. Under p = 0.08, E[z] = 0.0528. E[S_N] is about 0.8(2.773) + 0.2(-1.558) = 1.906. The ratio is 36.1. Using alpha and 1 - alpha as exit weights is the H0 calculation, a conceptual error; dividing b alone by E[z] (about 53) ignores the chance of ending at a."
+    },
+    {
+      "id": "q3",
+      "answer": "c",
+      "rationale": "H1 must be fixed before the data. Choosing it from the observed rate makes the likelihood ratio favor the alternative by construction, so the argument bounding the error rates no longer applies, including the false positive rate."
+    },
+    {
+      "id": "q4",
+      "answer": "No: the test stopped because the data looked unusually bad, so the observed rate at stopping tends to be biased (upward here).",
+      "accepted": [
+        "No, stopping when the evidence crosses the boundary selects runs with many early failures, so 10% tends to overstate the error rate."
+      ],
+      "rationale": "Full credit needs disagreement and the reason that the data-dependent stopping rule selects favorable or extreme paths, biasing the raw rate at stopping. Disagreement with no reason, or only citing the small sample size, earns partial credit. Agreement is wrong."
+    },
+    {
+      "id": "q5",
+      "answer": "Team A: its looks are widely spaced, so the test statistics are less correlated and give more nearly separate chances to cross the threshold, while Team B's looks share almost all their data.",
+      "accepted": [
+        "Team A, because its looks add much more new data between them and so are less correlated, giving more distinct chances to reject by chance."
+      ],
+      "rationale": "Full credit needs Team A and the reason that overlap or correlation between looks is lower. Team A with no reason, or only 'it looks earlier or has smaller samples', earns partial credit: each single look is still a 5% test at any sample size. Team B, or saying both are equal because both look five times, is wrong."
+    }
+  ]
+}

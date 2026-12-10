@@ -1,0 +1,11 @@
+{
+  "quiz": "0001",
+  "learner": "Sang",
+  "answers": [
+    {"id": "q1", "response": "2 visitors.\n\nb = ln(0.90/0.05) = 2.8904\n\nS = 12ln(0.30/0.20) + 18ln(0.70/0.80) = 2.4620\n\n(2.8904 - 2.4620)/ln(1.5) = 1.0565\n\nWe would need to round up to 2 since one additional click wouldn't cross the boundary."},
+    {"id": "q2", "response": "36 requests.\n\na = ln(0.20/0.95) = -1.5581\n\nb = ln(0.80/0.05) = 2.7726\n\nE[z] = 0.08ln(0.08/0.02) + 0.92ln(0.92/0.98) = 0.05278\n\nE[S_N] = 0.8(2.7726) + 0.2(-1.5581) = 1.9064\n\nE[N] = 1.9064/0.05278 = 36.12"},
+    {"id": "q3", "response": "C. We're essentially choosing our alternative based on the observed data, which violates the original testing procedure and its error guarantees."},
+    {"id": "q4", "response": "No. Since we're stopping based on evidence favoring H1, we're more likely to stop early when we observe an unusually high proportion of failures. So the observed 10% could be an overestimate of the actual error rate."},
+    {"id": "q5", "response": "Team A. Although both teams are looking at their data the same number of times, Team B's observations at each look overlap considerably more, making their test statistics more correlated and reducing the additional opportunities for a false positive."}
+  ]
+}

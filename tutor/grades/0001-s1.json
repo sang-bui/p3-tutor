@@ -1,0 +1,37 @@
+{
+  "quiz": "0001",
+  "submission": "s1",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct: 2 is right, and so are your boundary, current score, per-click step and decision to round up. The thing to hold on to is that you measured the gap from where the score already stands and then asked for the first whole number of clicks that reaches the line, so even a small remainder past 1 costs a full extra visitor."
+    },
+    {
+      "id": "q2",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct: 36 is right, with both the drift and the exit weights taken for a release that really is bad. Keep those two tied to the same assumed truth, because it sets both how fast the score moves on average and how often it ends at each line. To stretch it: if requests failed in bursts instead of independently, which step behind this estimate would you re-examine first, and why?"
+    },
+    {
+      "id": "q3",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct: C, and your reason names the cause, which is that the alternative was chosen from the data it then scores. Recomputing from the first visitor does not undo that, since the choice has already seen every one of those observations. To push yourself, try saying which step in the argument for the error bounds needs the alternative to be fixed in advance."
+    },
+    {
+      "id": "q4",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct: you disagreed and tied the problem to the stopping rule, since runs that happen to see many early failures are the ones likely to stop there with H1. To make the wording tighter, bias describes the average of the estimate over many repetitions of the procedure, so this one 10% could be above or below the truth while the method that produced it tends to run high in this situation."
+    },
+    {
+      "id": "q5",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct: Team A, because looks that share most of their data tend to agree with each other, so they add few new chances to reject by luck. The useful takeaway is that counting looks is not enough to judge the damage from peeking; how much new information arrives between them matters too."
+    }
+  ],
+  "summary": "All five are correct. You applied the SPRT stopping rule from a running score, estimated expected sample size under a bad release, and explained in your own words why choosing the alternative from the observed data undermines the error guarantees, why the raw rate at early stopping could overestimate the error rate, and why looks that overlap more are more correlated and add fewer chances of a false positive. No misconception shows up in this submission, so there is nothing to retry and no extra practice problem. Two things this quiz did not directly ask, why unplanned looks break the error guarantee and what to do when a test hits a cap on sample size (truncation), are still worth working through next."
+}

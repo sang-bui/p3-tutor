@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="p3-minutes" content="30">
+  <meta name="p3-objective" content="O1">
+  <title>Sequential testing: deciding while the data arrive</title>
+  <style>
+    :root { --bg:#fffdf8; --text:#1f1d1a; --muted:#6b665e; --rule:#e4dfd4; --accent:#9a4517; --accent-soft:#f7ede4; --warn:#8c2f39; --warn-soft:#f9eaec; --ok:#2f6b3a; --ok-soft:#e7f2e9; --code-bg:#f3efe6;
+      --serif:Charter,"Bitstream Charter","Iowan Old Style",Cambria,Georgia,serif; --sans:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif; --mono:ui-monospace,"Cascadia Code",Menlo,Consolas,monospace; }
+    @media (prefers-color-scheme: dark) { :root { --bg:#171614; --text:#e9e5dc; --muted:#a49e93; --rule:#36332e; --accent:#eaa77a; --accent-soft:#2c231d; --warn:#f0a3ac; --warn-soft:#2f1f22; --ok:#9fd3a8; --ok-soft:#1c2a1f; --code-bg:#23211e; } }
+    * { box-sizing:border-box; }
+    html { font-size:19px; -webkit-text-size-adjust:100%; }
+    body { margin:0; background:var(--bg); color:var(--text); font-family:var(--serif); line-height:1.6; }
+    main { max-width:40rem; margin:0 auto; padding:3rem 1.25rem 4rem; }
+    a { color:var(--accent); text-underline-offset:2px; }
+    h1,h2,h3 { line-height:1.25; font-weight:600; }
+    h1 { font-size:2.1rem; margin:.25rem 0 1rem; }
+    h2 { font-size:1.45rem; margin:3rem 0 .75rem; }
+    .kicker,.label,.meta,.section-time,figcaption,summary,th,nav.toc,footer.closing { font-family:var(--sans); }
+    .kicker { font-size:.78rem; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); }
+    .lead { font-size:1.15rem; }
+    .meta { display:flex; flex-wrap:wrap; gap:.5rem 1.25rem; font-size:.85rem; color:var(--muted); border-top:1px solid var(--rule); border-bottom:1px solid var(--rule); padding:.5rem 0; margin:1.5rem 0; }
+    nav.toc { font-size:.9rem; margin:1.5rem 0 2rem; }
+    .section-time { font-size:.8rem; font-weight:400; color:var(--muted); margin-left:.4rem; white-space:nowrap; }
+    dfn { font-style:normal; font-weight:600; }
+    .box,.check { border-radius:6px; padding:1rem 1.25rem; margin:1.75rem 0; }
+    .box > :first-child { margin-top:0; } .box > :last-child { margin-bottom:0; }
+    .label { display:block; font-size:.72rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; margin-bottom:.4rem; }
+    .mission { background:var(--accent-soft); } .mission .label,.check .label { color:var(--accent); }
+    .misconception { background:var(--warn-soft); border-left:4px solid var(--warn); } .misconception .label { color:var(--warn); }
+    .worked,.summary,.check { border:1px solid var(--rule); }
+    figure { margin:2rem 0; } figure svg { display:block; width:100%; height:auto; }
+    figcaption { font-size:.85rem; color:var(--muted); margin-top:.5rem; }
+    table { width:100%; border-collapse:collapse; font-size:.92rem; margin:1.5rem 0; }
+    th,td { text-align:left; padding:.35rem .5rem; border-bottom:1px solid var(--rule); }
+    code,pre { font-family:var(--mono); font-size:.85em; background:var(--code-bg); border-radius:4px; }
+    code { padding:.1em .3em; } pre { padding:1rem; overflow-x:auto; line-height:1.45; } pre code { padding:0; background:none; font-size:1em; }
+    .math { text-align:center; overflow-x:auto; font-size:1.02rem; margin:1rem 0; }
+    .choices { list-style:none; padding:0; margin:.75rem 0 0; display:grid; gap:.5rem; }
+    .choices button { width:100%; text-align:left; font:inherit; font-size:.95rem; color:inherit; background:transparent; border:1px solid var(--rule); border-radius:6px; padding:.55rem .8rem; cursor:pointer; }
+    .choices button:hover { border-color:var(--accent); } .choices button:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+    .choices button.right { border-color:var(--ok); background:var(--ok-soft); } .choices button.wrong { border-color:var(--warn); background:var(--warn-soft); }
+    .feedback { font-size:.95rem; margin:.6rem 0 0; } .feedback:empty { margin:0; }
+    details { margin-top:.75rem; } summary { font-size:.85rem; color:var(--accent); cursor:pointer; }
+    .go-further li { margin-bottom:.6rem; }
+    footer.closing { margin-top:3rem; padding-top:1rem; border-top:1px solid var(--rule); font-size:.9rem; color:var(--muted); }
+    @media (max-width:32rem) { html { font-size:17px; } h1 { font-size:1.75rem; } }
+    @media print { :root { --bg:#fff; --text:#000; --muted:#444; --rule:#ccc; --accent:#000; --accent-soft:#f2f2f2; --warn:#000; --warn-soft:#f2f2f2; --code-bg:#f2f2f2; } html { font-size:11.5pt; } nav.toc { display:none; } .box,.check,figure,table,pre { break-inside:avoid; } }
+  </style>
+</head>
+<body>
+<main>
+
+<header>
+  <div class="kicker">Lesson 1 &middot; 30 minutes</div>
+  <h1>Sequential testing: deciding while the data arrive</h1>
+  <p class="lead">By the end of this lesson you can run Wald's sequential probability ratio test on a stream of yes/no data: set two boundaries from &alpha; and &beta;, keep a running score, decide when to stop, and say what breaks the guarantee.</p>
+  <div class="meta"><span>Objective O1: intuition, mathematics and use of sequential tests</span><span>Keep a calculator or Python open</span></div>
+  <div class="box mission">
+    <span class="label">Why this matters</span>
+    <p>A fixed-sample test makes you choose <em>n</em> first and look once. Real data (visitors, requests, manufactured parts) arrive one at a time, and you want to act as soon as the evidence is good enough, without fooling yourself.</p>
+  </div>
+</header>
+
+<nav class="toc" aria-label="In this lesson">
+  <strong>In this lesson</strong>
+  <ol>
+    <li><a href="#warm-up">Warm-up</a></li>
+    <li><a href="#s1">Why you cannot just peek</a></li>
+    <li><a href="#s2">Evidence as a walk</a></li>
+    <li><a href="#s3">Where to draw the lines</a></li>
+    <li><a href="#s4">What it costs, and where it stops working</a></li>
+    <li><a href="#practice">Worked example and practice</a></li>
+    <li><a href="#challenge">On your own</a></li>
+    <li><a href="#summary">Summary</a></li>
+  </ol>
+</nav>
+
+<section id="warm-up">
+  <h2>Warm-up <span class="section-time">1.5 min</span></h2>
+  <div class="check">
+    <span class="label">Recall</span>
+    <p>H<sub>0</sub>: p = 0.5 and H<sub>1</sub>: p = 0.7. You observe success, success, failure, independently. Compute the likelihood ratio L<sub>1</sub>/L<sub>0</sub>. Which hypothesis does it favor, and how strongly?</p>
+    <details>
+      <summary>Check your answer</summary>
+      <p>L<sub>1</sub> = 0.7 &times; 0.7 &times; 0.3 = 0.147 and L<sub>0</sub> = 0.5<sup>3</sup> = 0.125, so the ratio is 1.176. That favors H<sub>1</sub>, but only weakly: the data are about 18% more probable under H<sub>1</sub>. Today you take the logarithm of this ratio, update it after every observation, and decide how large or small it must get before you stop.</p>
+    </details>
+  </div>
+</section>
+
+<section id="s1">
+  <h2>Why you cannot just peek <span class="section-time">2.5 min</span></h2>
+  <p>Suppose you planned a 5% test, but you check the p-value as data come in and stop the first time it drops below 0.05. This is <dfn>peeking</dfn>, also called optional stopping. The 5% promise was made for one look at one sample size chosen in advance. Every extra look is another chance for noise to wander across the threshold, and you only need it to cross once.</p>
+  <p>The damage is large. Five looks at a nominal 5% level give a true false positive rate of <a href="https://confidence.spotify.com/glossary/peeking-problem">about 14%</a>. Under continuous monitoring, Johari and colleagues report that even with 10,000 samples, <a href="https://ar5iv.arxiv.org/html/1512.04922">Type I error can easily increase fivefold</a>.</p>
+  <p>Yet the wish to stop early is reasonable. If the first 40 observations are overwhelming, collecting 400 more wastes time and money. So do not ban looking. Instead, use a rule that was <em>designed</em> for repeated looks. Think of it as asking after each observation: is there enough evidence for H<sub>1</sub>, enough for H<sub>0</sub>, or should I keep going? A fixed-sample test has two outcomes at one moment; a sequential test has three options at every moment. The classic version is Abraham Wald's <a href="https://en.wikipedia.org/wiki/Sequential_probability_ratio_test">sequential probability ratio test</a> (<dfn>SPRT</dfn>).</p>
+  <div class="box misconception">
+    <span class="label">A common mix-up</span>
+    <p>"Each look is a valid 5% test, so my result is valid at 5%." Each look taken alone is. Your procedure, though, is "reject if <em>any</em> look rejects", and the probability of a union of events is bigger than the probability of one of them.</p>
+  </div>
+  <div class="check" data-check>
+    <span class="label">Check yourself</span>
+    <p>H<sub>0</sub> is true. A dashboard runs a nominal 5% test at five points as data accumulate and stops at the first significant look. What is the overall false positive rate?</p>
+    <ul class="choices">
+      <li><button type="button" data-correct="false" data-why="That is the rate for a single planned look. Five chances to reject must add some risk.">Exactly 5 percent</button></li>
+      <li><button type="button" data-correct="true" data-why="Above 5% because there are five chances, below 25% because the looks share data and tend to reject together.">About 14 percent</button></li>
+      <li><button type="button" data-correct="false" data-why="5 times 5% is only a union bound. It would be reached if no two looks ever rejected together, but they share data.">About 25 percent</button></li>
+    </ul>
+    <p class="feedback" aria-live="polite"></p>
+    <details>
+      <summary>Show the answer</summary>
+      <p>About 14%. "Exactly 5%" forgets that rejecting at any of five looks is a union of events. "25%" adds the five probabilities as if the events were disjoint, but each look reuses all earlier data, so their rejections overlap heavily. Even five independent looks would give 1 &minus; 0.95<sup>5</sup> = 23%.</p>
+    </details>
+  </div>
+</section>
+
+<section id="s2">
+  <h2>Evidence as a walk <span class="section-time">3.5 min</span></h2>
+  <p>Take two fully specified hypotheses, with densities f<sub>0</sub> and f<sub>1</sub>, and independent observations. The likelihood ratio is a product, so its log is a sum that you can update <a href="https://en.wikipedia.org/wiki/Sequential_probability_ratio_test">one observation at a time</a>:</p>
+  <p class="math">S<sub>n</sub> = S<sub>n&minus;1</sub> + z<sub>n</sub>, &nbsp; z<sub>n</sub> = ln [ f<sub>1</sub>(x<sub>n</sub>) / f<sub>0</sub>(x<sub>n</sub>) ], &nbsp; S<sub>0</sub> = 0</p>
+  <p>Picture a score that starts at zero. Each observation pushes it up (more typical of H<sub>1</sub>) or down (more typical of H<sub>0</sub>). For yes/no data with p<sub>0</sub> = 0.5 and p<sub>1</sub> = 0.7:</p>
+  <ul>
+    <li>success: z = ln(0.7/0.5) = +0.336</li>
+    <li>failure: z = ln(0.3/0.5) = &minus;0.511</li>
+  </ul>
+  <p>The score is a random walk with <dfn>drift</dfn>, its average step. If H<sub>1</sub> is true the average step is 0.7(0.336) + 0.3(&minus;0.511) = +0.082. If H<sub>0</sub> is true it is &minus;0.087. (You may recognize these as a Kullback&ndash;Leibler divergence, with a sign.) So the truth steadily pulls the walk one way, while noise jiggles it. You wait until the pull has clearly won, which means drawing one line above zero and one below.</p>
+
+  <figure>
+    <svg viewBox="0 0 640 330" role="img" aria-labelledby="f1t">
+      <title id="f1t">The running log likelihood ratio rising step by step until it crosses the upper boundary at the fourteenth observation</title>
+      <g stroke="currentColor" stroke-width="1.2" fill="none">
+        <line x1="60" y1="200" x2="620" y2="200" opacity="0.4"/>
+        <line x1="60" y1="20" x2="60" y2="290"/>
+        <line x1="60" y1="61" x2="620" y2="61" stroke-dasharray="8 5" style="stroke:var(--accent)" stroke-width="2"/>
+        <line x1="60" y1="278" x2="620" y2="278" stroke-dasharray="8 5" style="stroke:var(--warn)" stroke-width="2"/>
+        <polyline stroke-width="2.5" points="60,200 98,183 136,166 174,192 212,175 250,158 288,141 326,167 364,150 402,133 440,116 478,100 516,83 554,66 592,49"/>
+      </g>
+      <circle cx="592" cy="49" r="6" style="fill:var(--accent)"/>
+      <g fill="currentColor" font-family="system-ui, sans-serif" font-size="18">
+        <text x="72" y="50" style="fill:var(--accent)">upper line b: stop, accept H1</text>
+        <text x="72" y="305" style="fill:var(--warn)">lower line a: stop, accept H0</text>
+        <text x="72" y="248">between the lines: keep sampling</text>
+        <text x="30" y="206">0</text>
+        <text x="30" y="66">b</text>
+        <text x="30" y="283">a</text>
+        <text x="540" y="228">n = 14</text>
+      </g>
+    </svg>
+    <figcaption>Figure 1. The walk from the worked example below. Dips are failures. Nothing is decided until a line is crossed.</figcaption>
+  </figure>
+
+  <p>Notice what H<sub>1</sub> is here: one specific value. Choose it before seeing data, typically as the smallest effect you would care to detect. The break-even success rate, where the average step is zero, is about 0.603. It is not simply the midpoint 0.6, because successes and failures carry steps of different sizes.</p>
+  <div class="check" data-check>
+    <span class="label">Check yourself</span>
+    <p>Same hypotheses. You have 3 successes and 2 failures, an observed rate of 0.6. Where is S?</p>
+    <ul class="choices">
+      <li><button type="button" data-correct="false" data-why="Closeness of the observed rate to 0.7 is not the criterion. Add the log increments: the sum is negative.">Clearly favoring H1</button></li>
+      <li><button type="button" data-correct="false" data-why="0.6 is the midpoint of the two rates, but the steps are unequal, so the neutral rate is about 0.603.">Exactly at zero</button></li>
+      <li><button type="button" data-correct="true" data-why="3(0.336) + 2(-0.511) is about -0.012: a hair toward H0, essentially no evidence.">Slightly favoring H0</button></li>
+    </ul>
+    <p class="feedback" aria-live="polite"></p>
+    <details>
+      <summary>Show the answer</summary>
+      <p>Slightly favoring H<sub>0</sub>: S = 3(0.336) + 2(&minus;0.511) = &minus;0.012. "Favoring H<sub>1</sub>" judges by distance between rates, not by likelihood. "Exactly zero" assumes the break-even rate is the midpoint; it is about 0.603, just above 0.6.</p>
+    </details>
+  </div>
+</section>
+
+<section id="s3">
+  <h2>Where to draw the lines <span class="section-time">5 min</span></h2>
+  <p>The rule: continue while a &lt; S<sub>n</sub> &lt; b. The first time S<sub>n</sub> &ge; b, accept H<sub>1</sub> (reject H<sub>0</sub>); the first time S<sub>n</sub> &le; a, accept H<sub>0</sub>. These two <dfn>boundaries</dfn> come from your target error rates, with <a href="https://en.wikipedia.org/wiki/Sequential_probability_ratio_test">Wald's approximations</a>:</p>
+  <p class="math">a &asymp; ln [ &beta; / (1 &minus; &alpha;) ], &nbsp;&nbsp; b &asymp; ln [ (1 &minus; &beta;) / &alpha; ]</p>
+  <p><strong>Why these?</strong> Before reading on, ask yourself: if a particular data sequence made you stop at the top, how do its probabilities under H<sub>0</sub> and H<sub>1</sub> compare?</p>
+  <ol>
+    <li>Stopping at the top means ln(L<sub>1</sub>/L<sub>0</sub>) &ge; b. So for that sequence, L<sub>1</sub> &ge; e<sup>b</sup> L<sub>0</sub>.</li>
+    <li>This holds for <em>every</em> sequence that stops at the top, whatever its length. Add the inequality over all of them.</li>
+    <li>The left side becomes P<sub>1</sub>(reject), the power, 1 &minus; &beta;. The right side becomes e<sup>b</sup> P<sub>0</sub>(reject), which is e<sup>b</sup> &alpha;.</li>
+    <li>Therefore 1 &minus; &beta; &ge; e<sup>b</sup> &alpha;, that is, e<sup>b</sup> &le; (1 &minus; &beta;)/&alpha;.</li>
+  </ol>
+  <p>Treat the inequality as an equality and you get b. Run the same argument on sequences that stop at the bottom and you get a. (This assumes the test ends, which it does when the walk keeps moving.) No sampling distribution of a test statistic was needed, and no table of critical values. The sample size never entered, which is why looking after every observation is allowed.</p>
+  <p>The equality is only approximate because of <dfn>overshoot</dfn>: S jumps in steps, so it usually lands somewhat <em>past</em> a line, not exactly on it. If you use Wald's thresholds, write &alpha;&prime; and &beta;&prime; for the error rates you actually get. Step 4 then reads e<sup>b</sup> &le; (1 &minus; &beta;&prime;)/&alpha;&prime;, which guarantees &alpha;&prime; &le; &alpha;/(1 &minus; &beta;). With &alpha; = 0.05 and &beta; = 0.20, the guaranteed ceiling is 0.0625. Likewise &beta;&prime; &le; &beta;/(1 &minus; &alpha;).</p>
+  <div class="box misconception">
+    <span class="label">A common mix-up</span>
+    <p>"Wald's thresholds give exactly &alpha; and &beta;." They are approximations. In 200,000 simulated runs of the 0.5 versus 0.7 test with &alpha; = 0.05 and &beta; = 0.20, the false positive rate came out near 0.046 and the power near 0.84. When exact rates matter, simulate your own design.</p>
+  </div>
+  <div class="check">
+    <span class="label">Check yourself</span>
+    <p>For &alpha; = 0.05 and &beta; = 0.10 the boundaries are a = &minus;2.25 and b = 2.89. Now tighten to &alpha; = 0.01, keeping &beta; = 0.10. Compute both boundaries, and explain in one sentence why one moved much more than the other. Write it down before opening.</p>
+    <details>
+      <summary>Show the answer</summary>
+      <p>a = ln(0.10/0.99) = &minus;2.29 and b = ln(0.90/0.01) = 4.50. The upper line guards against false positives: it is mostly set by 1/&alpha;, so dividing &alpha; by five adds about ln 5 = 1.6. The lower line depends on &alpha; only through 1 &minus; &alpha;, which barely changed. If you got a &asymp; &minus;4.5, you swapped &alpha; and &beta; (a concept slip: ask which error each line protects against). If only a decimal differs, that is arithmetic.</p>
+    </details>
+  </div>
+</section>
+
+<section id="s4">
+  <h2>What it costs, and where it stops working <span class="section-time">3.5 min</span></h2>
+  <p>The sample size N is now random. A rough guide to its average: the expected final score divided by the average step. Under H<sub>1</sub> you end near b with probability 1 &minus; &beta; and near a with probability &beta;, so (ignoring overshoot)</p>
+  <p class="math">E<sub>1</sub>[N] &asymp; [ (1 &minus; &beta;) b + &beta; a ] / E<sub>1</sub>[z]</p>
+  <p>Under H<sub>0</sub> use E<sub>0</sub>[N] &asymp; [ &alpha; b + (1 &minus; &alpha;) a ] / E<sub>0</sub>[z]. For 0.5 versus 0.7 with &alpha; = 0.05, &beta; = 0.20, these give about 23 under H<sub>1</sub> and 15 under H<sub>0</sub>. A fixed one-sided test with the same targets needs about 37 (normal approximation). Simulation, which includes overshoot, gives averages of about 26 and 18: still a clear saving.</p>
+
+  <figure>
+    <svg viewBox="0 0 640 190" role="img" aria-labelledby="f2t">
+      <title id="f2t">Bar comparison of sample sizes when H1 is true: simulated average 26, fixed test 37, simulated 95th percentile 62</title>
+      <g fill="currentColor" font-family="system-ui, sans-serif" font-size="18">
+        <text x="0" y="40">SPRT average</text>
+        <rect x="190" y="22" width="156" height="26" style="fill:var(--accent)"/><text x="356" y="42">26</text>
+        <text x="0" y="95">Fixed test</text>
+        <rect x="190" y="77" width="222" height="26" opacity="0.45"/><text x="422" y="97">37</text>
+        <text x="0" y="150">SPRT 95th pct.</text>
+        <rect x="190" y="132" width="372" height="26" style="fill:var(--warn)"/><text x="572" y="152">62</text>
+      </g>
+    </svg>
+    <figcaption>Figure 2. Observations needed when p = 0.7 (my simulation of this design). Cheaper on average, but with a long tail.</figcaption>
+  </figure>
+
+  <div class="box misconception">
+    <span class="label">A common mix-up</span>
+    <p>"A sequential test always finishes sooner." Only on average, in a case like this one. With p = 0.7, about 19% of simulated runs took more than 37 observations. With p near break-even there is little drift, and 5% of runs took more than 82.</p>
+  </div>
+  <p>Real budgets are finite, so you use <dfn>truncation</dfn>: a maximum sample size fixed <em>in advance</em>, together with a stated decision rule if you reach it (for example, "do not reject H<sub>0</sub>"). Then check the resulting error rates by simulation. Running an ordinary unadjusted 5% test at the cap is just one more peek.</p>
+  <p><strong>Other limits.</strong> The guarantee assumes independent observations from the stated model and lines fixed beforehand. If you look only in batches, a <em>group sequential test</em> plans those looks and uses an <a href="https://confidence.spotify.com/glossary/peeking-problem">alpha spending function</a> to share the error budget among them. If the effect size is unknown, the <em>mSPRT</em> (mixture SPRT) averages the likelihood ratio over possible alternatives, and yields <a href="https://ar5iv.arxiv.org/html/1512.04922">always-valid p-values</a>, which control Type I error at any data-dependent stopping time. Finally, stopping on a lucky streak flatters the estimate: in my simulation with true p = 0.7, runs that rejected H<sub>0</sub> had an average observed rate of 0.77. Do not report that raw rate as unbiased; use an adjusted estimator or fresh data.</p>
+  <div class="check" data-check>
+    <span class="label">Check yourself</span>
+    <p>Your budget allows at most 60 observations. Which plan keeps the test honest?</p>
+    <ul class="choices">
+      <li><button type="button" data-correct="false" data-why="That final test ignores all the earlier chances to reject, so the total false positive rate exceeds its nominal level.">At 60, run an ordinary 5% test</button></li>
+      <li><button type="button" data-correct="true" data-why="The whole procedure, cap included, is defined before the data, so its error rates can be computed or simulated.">Fix cap and rule first, simulate</button></li>
+      <li><button type="button" data-correct="false" data-why="Lines chosen after seeing the path are chosen to produce an answer, and the derivation no longer applies.">Near 60, pull both lines closer</button></li>
+    </ul>
+    <p class="feedback" aria-live="polite"></p>
+    <details>
+      <summary>Show the answer</summary>
+      <p>Fix the cap and its rule first, then simulate. An ordinary test at 60 adds an extra, uncorrected chance to reject. Moving lines after watching the walk makes the boundary depend on the data you are judging, so the inequality from the last section no longer protects you.</p>
+    </details>
+  </div>
+</section>
+
+<section id="practice">
+  <h2>Worked example and practice <span class="section-time">6 min</span></h2>
+  <div class="box worked">
+    <span class="label">Worked example</span>
+    <p>A new autocomplete is useful to users at rate p. Test p = 0.5 against p = 0.7 with &alpha; = 0.05, &beta; = 0.20. The stream is 1 1 0 1 1 1 0 1 1 1 1 1 1 1.</p>
+    <ol>
+      <li>Boundaries: a = ln(0.20/0.95) = &minus;1.558 and b = ln(0.80/0.05) = 2.773.</li>
+      <li>Steps: +0.336 for a 1, &minus;0.511 for a 0.</li>
+      <li>Accumulate, and compare with both lines after every observation.</li>
+    </ol>
+    <pre><code>import math
+
+def sprt(data, p0, p1, alpha, beta):
+    a = math.log(beta / (1 - alpha))
+    b = math.log((1 - beta) / alpha)
+    s, n = 0.0, 0
+    for n, x in enumerate(data, 1):
+        s += math.log(p1/p0 if x else (1-p1)/(1-p0))
+        if s &gt;= b: return "accept H1", n, s
+        if s &lt;= a: return "accept H0", n, s
+    return "undecided", n, s
+
+x = [1,1,0,1,1,1,0,1,1,1,1,1,1,1]
+print(sprt(x, 0.5, 0.7, 0.05, 0.20))</code></pre>
+    <table>
+      <tr><th>n</th><th>x</th><th>S</th><th>Decision</th></tr>
+      <tr><td>1</td><td>1</td><td>0.336</td><td>continue</td></tr>
+      <tr><td>3</td><td>0</td><td>0.162</td><td>continue</td></tr>
+      <tr><td>7</td><td>0</td><td>0.661</td><td>continue</td></tr>
+      <tr><td>13</td><td>1</td><td>2.680</td><td>continue (just short)</td></tr>
+      <tr><td>14</td><td>1</td><td>3.016</td><td>stop: accept H1</td></tr>
+    </table>
+    <p>The final 3.016 sits past b = 2.773. That gap is overshoot.</p>
+  </div>
+  <div class="check">
+    <span class="label">Your turn</span>
+    <p>You monitor a canary release (new code sent a small share of traffic). H<sub>0</sub>: error rate 0.01. H<sub>1</sub>: error rate 0.05. With &alpha; = 0.05 and &beta; = 0.10, a = &minus;2.251 and b = 2.890. Here x = 1 means a request failed.</p>
+    <ol>
+      <li>Find the step for a failed request and for a clean one.</li>
+      <li>From the start, what is the fewest requests after which you could accept H<sub>0</sub>?</li>
+      <li>After 20 clean requests, how many errors in a row would make you reject H<sub>0</sub>?</li>
+    </ol>
+    <details>
+      <summary>Show a solution (try all three, and recheck, first)</summary>
+      <p>1. Error: ln(0.05/0.01) = +1.609. Clean: ln(0.95/0.99) = &minus;0.0412. Errors are rare under both hypotheses but five times likelier under H<sub>1</sub>, so one error says a lot and one success says little.</p>
+      <p>2. The fastest route down is all clean: 2.251 / 0.0412 = 54.6, so 55 requests. Round up, because 54 have not yet crossed the line.</p>
+      <p>3. After 20 clean requests S = 20(&minus;0.0412) = &minus;0.825. The distance to b is 2.890 + 0.825 = 3.715. Divided by 1.609 that is 2.31, so 3 errors. Two would leave S at 2.39, still below b.</p>
+      <p>Grade yourself: swapped likelihoods (flipped signs) or measuring from 0 rather than from the current S are concept errors. Rounding 54.6 down is a smaller slip, but it changes the decision.</p>
+    </details>
+  </div>
+</section>
+
+<section id="challenge">
+  <h2>On your own <span class="section-time">6.5 min</span></h2>
+  <div class="check">
+    <span class="label">Challenge</span>
+    <p>A new signup page is being tested against the old page's known 10% conversion rate. The team cares if the new one reaches 20%. Before launch they agreed on &alpha; = 0.05, &beta; = 0.20 and a sequential probability ratio test; they set no maximum sample size. After 30 visitors there are 7 conversions, and no sequential boundary was crossed at any earlier visitor.</p>
+    <p>A teammate ran an ordinary one-sided z-test on the 30 visitors, got p below 0.01, and wants to ship. Failing that, they propose stopping at 40 visitors and running that z-test at the 5% level.</p>
+    <p><strong>Write the reply you would send the team, with the numbers that justify it.</strong> Address what to do now, the teammate's p-value, and the 40-visitor proposal, with a reason for each. Check and revise your reply before opening the solution.</p>
+    <details>
+      <summary>Show a solution and what a good answer covers</summary>
+      <p><strong>Now: keep sampling.</strong> The lines are a = ln(0.20/0.95) = &minus;1.558 and b = ln(0.80/0.05) = 2.773. A conversion adds ln(0.20/0.10) = +0.693; a non-conversion adds ln(0.80/0.90) = &minus;0.118. So S = 7(0.693) + 23(&minus;0.118) = 2.14. That is inside the lines: evidence leans toward 20%, but not enough to stop. One more conversion would bring S to about 2.84, which crosses b.</p>
+      <p><strong>The p-value:</strong> it is computed as if 30 had been the single planned sample size. In fact the data have been watched at every visitor, and this test was picked after seeing them. A nominal p below 0.01 therefore does not carry its usual error guarantee, and it is not the rule the team agreed to.</p>
+      <p><strong>The cap:</strong> a z-test at 40 is an unplanned, unadjusted extra chance to reject, chosen while the walk looks promising. The clean choice is to continue until a line is crossed. If the budget truly forces a limit, say openly that it was added mid-test, choose a rule that adds no new way to reject (if 40 arrives with no crossing, report "inconclusive, H<sub>0</sub> not rejected"), and simulate the lost power. That rule cannot raise the false positive rate above the uncapped test's, because it only removes later rejections. A defensible alternative is a fresh, properly designed test with a cap and rule fixed in advance. Whatever happens, do not quote 7/30 = 23% at an early stop as an unbiased estimate of the new rate.</p>
+      <p><strong>Self-check (concept errors matter more than arithmetic):</strong></p>
+      <ul>
+        <li>You got both lines and S near 2.14, and concluded "continue". A wrong decimal with the right comparison is arithmetic.</li>
+        <li>You rejected the p-value because of repeated or unplanned looks, not because 0.01 is "not small enough".</li>
+        <li>You refused the unadjusted z-test at 40, and offered a rule that does not add rejections, or a new pre-planned design.</li>
+      </ul>
+    </details>
+  </div>
+</section>
+
+<section id="summary">
+  <h2>Summary <span class="section-time">1 min</span></h2>
+  <div class="box summary">
+    <ul>
+      <li>Peeking at a fixed-sample test inflates Type I error. A sequential test is built for looking.</li>
+      <li>Add log likelihood ratios; stop at b &asymp; ln((1&minus;&beta;)/&alpha;) for H<sub>1</sub> or at a &asymp; ln(&beta;/(1&minus;&alpha;)) for H<sub>0</sub>.</li>
+      <li>It often saves samples, but N is random; fix H<sub>1</sub>, the lines and any cap before the data.</li>
+    </ul>
+    <p><strong>Say it in your own words:</strong> without looking, why are there two lines, and why does the number of looks not enter either of them?</p>
+  </div>
+</section>
+
+<section id="further" class="go-further">
+  <h2>Go further</h2>
+  <p><strong>Read next:</strong> <a href="https://ar5iv.arxiv.org/html/1512.04922">Johari and colleagues, Always Valid Inference</a>, which connects sequential tests to A/B testing and develops the mSPRT.</p>
+  <ul>
+    <li><a href="https://en.wikipedia.org/wiki/Sequential_probability_ratio_test">Sequential probability ratio test (Wikipedia)</a>: the rule, thresholds and an exponential-data example, a good start on continuous data.</li>
+    <li><a href="https://confidence.spotify.com/glossary/peeking-problem">Spotify's glossary on the peeking problem</a>: group sequential versus always-valid methods.</li>
+  </ul>
+  <p>Natural next steps: the SPRT for a normal mean, group sequential boundaries, and writing your own simulation of error rates under truncation.</p>
+</section>
+
+<footer class="closing">
+  <p>Anything unclear? Ask me in the chat; I can explain any part again, another way, or go deeper.</p>
+</footer>
+
+</main>
+<script>
+  document.querySelectorAll("[data-check]").forEach(function (box) {
+    var buttons = box.querySelectorAll("button[data-correct]");
+    var out = box.querySelector(".feedback");
+    buttons.forEach(function (button) {
+      button.addEventListener("click", function () {
+        buttons.forEach(function (b) { b.classList.remove("right", "wrong"); });
+        var right = button.getAttribute("data-correct") === "true";
+        button.classList.add(right ? "right" : "wrong");
+        if (out) { out.textContent = (right ? "Yes. " : "Not quite. ") + button.getAttribute("data-why"); }
+      });
+    });
+  });
+</script>
+</body>
+</html>

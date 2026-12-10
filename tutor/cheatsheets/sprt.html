@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SPRT cheat sheet</title>
+<style>
+  body { max-width:40rem; margin:0 auto; padding:2rem 1rem; font-family:Georgia,serif; line-height:1.6; background:#fffdf8; color:#1f1d1a; }
+  @media (prefers-color-scheme: dark) { body { background:#171614; color:#e9e5dc; } }
+</style>
+</head>
+<body>
+<h1>Wald's SPRT</h1>
+<ol>
+  <li>Before data: fix H0, H1, &alpha;, &beta;, and any cap with its rule.</li>
+  <li>Lines: a = ln(&beta;/(1&minus;&alpha;)), b = ln((1&minus;&beta;)/&alpha;).</li>
+  <li>Update S += ln(f1(x)/f0(x)), starting at 0.</li>
+  <li>S &ge; b: accept H1. S &le; a: accept H0. Otherwise continue.</li>
+</ol>
+<p>Bernoulli step: success ln(p1/p0), failure ln((1&minus;p1)/(1&minus;p0)).</p>
+<p>Guarantees with these lines: &alpha;&prime; &le; &alpha;/(1&minus;&beta;), &beta;&prime; &le; &beta;/(1&minus;&alpha;).</p>
+<p>Rough average n: under H1, ((1&minus;&beta;)b + &beta;a) / E1[z]; under H0, (&alpha;b + (1&minus;&alpha;)a) / E0[z].</p>
+<p><a href="../lessons/0001-sequential-testing-sprt.html">Back to the lesson</a></p>
+</body>
+</html>
